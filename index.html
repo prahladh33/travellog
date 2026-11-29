@@ -1013,6 +1013,15 @@
       justify-content: center;
     }
 
+    .visually-hidden-file {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
     /* ==========================================================================
        10. MODALS, FLOATING MOBILE FAB & TOASTS
        ========================================================================== */
@@ -1996,7 +2005,6 @@
       updateCloudIndicator("syncing", "Connecting...");
       pullFromCloud(true);
 
-      // True sub-second real-time stream via Firebase REST EventSource (SSE)
       if (typeof EventSource !== "undefined") {
         try {
           cloudEventSource = new EventSource(getCloudEndpoint());
@@ -2017,13 +2025,10 @@
             const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
             updateCloudIndicator("connected", `Live (${timeStr})`);
           };
-          cloudEventSource.onerror = () => {
-            // Browser automatically reconnects EventSource; backup poll keeps it resilient
-          };
+          cloudEventSource.onerror = () => {};
         } catch (e) {}
       }
 
-      // Lightweight fallback heartbeat every 4s in case mobile background pauses SSE
       cloudPollTimer = setInterval(() => {
         if (!document.hidden) pullFromCloud(true);
       }, 4000);
@@ -2061,7 +2066,7 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (e) {
-        showToast("Storage limit reached for images — reduce image count if needed.", true);
+        showToast("Storage limit reached — try uploading smaller or fewer images.", true);
       }
       if (!skipCloudPush && cloudConfig.enabled && cloudConfig.dbUrl) {
         clearTimeout(cloudPushDebounce);
@@ -2787,7 +2792,8 @@
     function renderProofsGrid() {
       const grid = document.getElementById("proofsGrid");
       grid.innerHTML = "";
-      Object.entries(appState.proofs).forEach(([key, proof]) => {
+      Object.entries(appState.proofs).forEach(([key, proof], cardIdx) => {
+        const inputId = `proof_file_input_${cardIdx}`;
         const card = document.createElement("div");
         card.className = "proof-card";
         const imgsHtml = (proof.images || []).map((img, idx) => `
@@ -2810,10 +2816,10 @@
             <div>
               <label style="font-size: 0.78rem; font-weight: 600; color: var(--text-secondary); display: block; margin-bottom: 6px;">Receipt Images (Embedded in Excel Proofs Sheet)</label>
               <div class="proof-thumbs">${imgsHtml}</div>
-              <div style="margin-top: 8px; display: flex; gap: 8px; align-items: center;">
-                <label class="btn btn-outline btn-sm" style="cursor: pointer;">
+              <div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+                <input type="file" id="${inputId}" class="visually-hidden-file" accept="image/*" multiple data-upload-proof="${escapeHtml(key)}" />
+                <label for="${inputId}" class="btn btn-outline btn-sm" style="cursor: pointer;">
                   + Upload Receipt Images
-                  <input type="file" accept="image/*" multiple data-upload-proof="${escapeHtml(key)}" style="display: none;" />
                 </label>
                 <button type="button" class="btn btn-danger-ghost btn-sm" data-del-proof-loc="${escapeHtml(key)}">Remove Location</button>
               </div>
@@ -2841,7 +2847,7 @@
         reader.onload = () => {
           const img = new Image();
           img.onload = () => {
-            const maxDim = 920;
+            const maxDim = 760;
             let w = img.width;
             let h = img.height;
             if (w > maxDim || h > maxDim) {
@@ -2860,7 +2866,7 @@
             ctx.fillStyle = "#ffffff";
             ctx.fillRect(0, 0, w, h);
             ctx.drawImage(img, 0, 0, w, h);
-            const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.72);
             resolve({ name: file.name, dataUrl, width: w, height: h });
           };
           img.onerror = reject;
@@ -3694,18 +3700,26 @@
       if (e.target.matches("[data-upload-proof]")) {
         const key = e.target.dataset.uploadProof;
         const files = Array.from(e.target.files || []);
+        e.target.value = "";
         if (!files.length || !appState.proofs[key]) return;
+        if (!Array.isArray(appState.proofs[key].images)) {
+          appState.proofs[key].images = [];
+        }
+        let addedCount = 0;
         for (const f of files) {
           try {
             const compressed = await compressImageFile(f);
             appState.proofs[key].images.push(compressed);
+            addedCount++;
           } catch (err) {
             showToast(`Could not load ${f.name}`, true);
           }
         }
-        saveState();
-        renderAll();
-        showToast(`Attached ${files.length} receipt image(s) to ${key}!`);
+        if (addedCount > 0) {
+          saveState();
+          renderAll();
+          showToast(`Attached ${addedCount} receipt image(s) to ${key}!`);
+        }
       }
     });
 

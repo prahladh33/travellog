@@ -2,41 +2,52 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1d1f23" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="TravelLog Pro" />
   <title>TravelLog Pro — Monthly Travel Expense Sheet Generator</title>
+  <link id="dynamicManifest" rel="manifest" />
+  <link id="dynamicAppIcon" rel="apple-touch-icon" />
   <style>
     /* ==========================================================================
-       1. DESIGN SYSTEM & TOKENS (Slate-Navy Modern Theme, Zero External CDNs)
+       1. ATOM-INSPIRED CHARCOAL OBSIDIAN DARK THEME & DESIGN TOKENS
        ========================================================================== */
     :root {
-      --bg-app: #f1f5f9;
-      --bg-card: #ffffff;
-      --bg-subtle: #f8fafc;
-      --navy-900: #0f172a;
-      --navy-800: #1e293b;
-      --navy-700: #334155;
-      --navy-600: #475569;
-      --navy-100: #e2e8f0;
-      --border: #cbd5e1;
-      --border-light: #e2e8f0;
-      --text-main: #0f172a;
-      --text-muted: #64748b;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --accent-soft: #eff6ff;
-      --emerald: #059669;
-      --emerald-hover: #047857;
-      --emerald-soft: #ecfdf5;
-      --amber: #d97706;
-      --amber-soft: #fffbeb;
-      --danger: #dc2626;
-      --danger-soft: #fef2f2;
-      --radius-lg: 14px;
-      --radius-md: 10px;
-      --radius-sm: 7px;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
-      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.16);
+      --bg-app: #1d1f23;
+      --bg-card: #282c34;
+      --bg-subtle: #23262d;
+      --bg-elevated: #2f343e;
+      --navy-900: #181a1f;
+      --navy-800: #21252b;
+      --navy-700: #2c313a;
+      --navy-600: #3a404c;
+      --navy-100: #2f343e;
+      --border: #3a404c;
+      --border-light: #323742;
+      --text-main: #f3f4f6;
+      --text-soft: #cbd5e1;
+      --text-muted: #949ba8;
+      --gold: #f0b35a;
+      --gold-bright: #ffd166;
+      --gold-soft: rgba(240, 179, 90, 0.15);
+      --accent: #56b6c2;
+      --accent-hover: #46a3af;
+      --accent-soft: rgba(86, 182, 194, 0.14);
+      --emerald: #66c2a5;
+      --emerald-hover: #52b093;
+      --emerald-soft: rgba(102, 194, 165, 0.16);
+      --amber: #f0b35a;
+      --amber-soft: rgba(240, 179, 90, 0.15);
+      --danger: #e06c75;
+      --danger-soft: rgba(224, 108, 117, 0.16);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.42);
+      --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.65);
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
@@ -45,27 +56,85 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
       font-family: var(--font-sans);
       background-color: var(--bg-app);
+      background-image:
+        radial-gradient(circle at 18% 8%, rgba(240, 179, 90, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 82% 14%, rgba(86, 182, 194, 0.09) 0%, transparent 40%),
+        radial-gradient(circle at 50% 95%, rgba(102, 194, 165, 0.06) 0%, transparent 50%);
+      background-attachment: fixed;
       color: var(--text-main);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
-      padding-bottom: 48px;
+      padding-bottom: 84px;
+      overflow-x: hidden;
     }
 
     /* ==========================================================================
-       2. TOP HEADER & ACTION BAR
+       2. KEYFRAME ANIMATIONS (Atom Orbital HUD Rings, Floating Mascot, Glow)
+       ========================================================================== */
+    @keyframes spinClockwise {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes spinCounterClockwise {
+      0% { transform: rotate(360deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(-7px) rotate(3deg); }
+    }
+
+    @keyframes corePulse {
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(240, 179, 90, 0.45)); transform: scale(1); }
+      50% { filter: drop-shadow(0 0 16px rgba(86, 182, 194, 0.75)); transform: scale(1.04); }
+    }
+
+    @keyframes slideIn {
+      from { transform: translateY(12px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .orbit-cw {
+      transform-origin: 50% 50%;
+      animation: spinClockwise 18s linear infinite;
+    }
+
+    .orbit-ccw {
+      transform-origin: 50% 50%;
+      animation: spinCounterClockwise 12s linear infinite;
+    }
+
+    .orbit-core {
+      transform-origin: 50% 50%;
+      animation: corePulse 3.6s ease-in-out infinite;
+    }
+
+    /* ==========================================================================
+       3. TOP HEADER & ATOM HERO SHOWCASE
        ========================================================================== */
     .topbar {
-      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
+      background: rgba(24, 26, 31, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       color: #ffffff;
-      padding: 16px 20px;
+      padding: 12px 18px;
       position: sticky;
       top: 0;
       z-index: 40;
+      border-bottom: 1px solid var(--border);
       box-shadow: var(--shadow-md);
     }
 
@@ -76,7 +145,7 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand {
@@ -86,26 +155,32 @@
     }
 
     .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      width: 42px;
+      height: 42px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
+    .brand-icon svg {
+      width: 42px;
+      height: 42px;
+    }
+
     .brand h1 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #f3f4f6 0%, #f0b35a 55%, #56b6c2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .brand p {
-      font-size: 0.78rem;
-      color: #94a3b8;
+      font-size: 0.74rem;
+      color: var(--text-muted);
     }
 
     .topbar-actions {
@@ -115,8 +190,148 @@
       align-items: center;
     }
 
+    /* Atom Orbital Showcase Banner */
+    .atom-hero {
+      max-width: 1380px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+    }
+
+    .atom-hero-card {
+      background: linear-gradient(135deg, #23262d 0%, #1d1f23 60%, #252932 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .atom-hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 24% 50%, rgba(240, 179, 90, 0.11) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .hero-orbital-stage {
+      position: relative;
+      width: 148px;
+      height: 148px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-mascot {
+      position: absolute;
+      top: -4px;
+      left: -8px;
+      width: 44px;
+      height: 44px;
+      animation: floatBob 4s ease-in-out infinite;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
+      z-index: 3;
+    }
+
+    .hero-orbital-svg {
+      width: 148px;
+      height: 148px;
+    }
+
+    .hero-spec-panel {
+      flex: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      z-index: 2;
+    }
+
+    .hero-title-block {
+      max-width: 520px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .hero-title-block h2 {
+      font-size: 1.5rem;
+      font-weight: 300;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #f8fafc;
+      margin-bottom: 6px;
+    }
+
+    .hero-title-block p {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .atom-release-box {
+      background: rgba(24, 26, 31, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      min-width: 225px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .atom-release-head {
+      padding: 8px 14px;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 300;
+      letter-spacing: 0.34em;
+      color: var(--text-main);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .atom-release-meta {
+      padding: 8px 14px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .atom-release-meta .ver {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      font-family: var(--font-mono);
+    }
+
+    .atom-release-meta .sub {
+      font-size: 0.74rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .atom-release-cta {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
     /* ==========================================================================
-       3. BUTTONS & CONTROLS
+       4. BUTTONS & CONTROLS
        ========================================================================== */
     .btn {
       display: inline-flex;
@@ -124,15 +339,19 @@
       justify-content: center;
       gap: 6px;
       padding: 9px 14px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       border-radius: var(--radius-sm);
       border: 1px solid transparent;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.16s ease;
       font-family: inherit;
       white-space: nowrap;
       touch-action: manipulation;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
     }
 
     .btn:active {
@@ -140,53 +359,61 @@
     }
 
     .btn-primary {
-      background-color: var(--accent);
-      color: #ffffff;
+      background: linear-gradient(135deg, #56b6c2 0%, #3b9aa6 100%);
+      color: #0f172a;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(86, 182, 194, 0.25);
     }
     .btn-primary:hover {
-      background-color: var(--accent-hover);
+      filter: brightness(1.08);
     }
 
     .btn-emerald {
-      background-color: var(--emerald);
-      color: #ffffff;
-      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.3);
+      background: linear-gradient(135deg, #f0b35a 0%, #e09f3e 100%);
+      color: #181a1f;
+      font-weight: 700;
+      box-shadow: 0 4px 16px rgba(240, 179, 90, 0.32);
     }
     .btn-emerald:hover {
-      background-color: var(--emerald-hover);
+      background: linear-gradient(135deg, #ffd166 0%, #f0b35a 100%);
     }
 
     .btn-dark {
-      background-color: var(--navy-700);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.15);
+      background-color: var(--bg-elevated);
+      color: var(--text-main);
+      border-color: var(--border);
     }
     .btn-dark:hover {
-      background-color: var(--navy-600);
+      background-color: #383e4a;
+      border-color: var(--accent);
     }
 
     .btn-outline {
-      background-color: #ffffff;
-      color: var(--navy-800);
+      background-color: rgba(255, 255, 255, 0.03);
+      color: var(--text-soft);
       border-color: var(--border);
     }
     .btn-outline:hover {
-      background-color: var(--bg-subtle);
-      border-color: #94a3b8;
+      background-color: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold-bright);
     }
 
     .btn-ghost {
-      background-color: transparent;
-      color: var(--navy-700);
+      background-color: var(--bg-elevated);
+      color: var(--text-soft);
+      border-color: var(--border);
       padding: 6px 9px;
     }
     .btn-ghost:hover {
-      background-color: var(--navy-100);
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     .btn-danger-ghost {
       background-color: transparent;
       color: var(--danger);
+      border-color: rgba(224, 108, 117, 0.3);
       padding: 6px 9px;
     }
     .btn-danger-ghost:hover {
@@ -202,31 +429,27 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #94a3b8;
+      background: #949ba8;
       display: inline-block;
     }
     .sync-dot.connected {
-      background: #10b981;
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+      background: #66c2a5;
+      box-shadow: 0 0 0 3px rgba(102, 194, 165, 0.25);
     }
     .sync-dot.syncing {
-      background: #f59e0b;
+      background: #f0b35a;
       animation: pulseDot 1s infinite;
     }
     .sync-dot.error {
-      background: #ef4444;
-    }
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.35; }
+      background: #e06c75;
     }
 
     /* ==========================================================================
-       4. LAYOUT CONTAINER & CARDS
+       5. LAYOUT CONTAINER, CARDS & INPUTS
        ========================================================================== */
     .container {
       max-width: 1380px;
-      margin: 20px auto 0;
+      margin: 18px auto 0;
       padding: 0 16px;
       display: flex;
       flex-direction: column;
@@ -236,14 +459,14 @@
     .card {
       background: var(--bg-card);
       border-radius: var(--radius-lg);
-      border: 1px solid var(--border-light);
+      border: 1px solid var(--border);
       box-shadow: var(--shadow-sm);
       overflow: hidden;
     }
 
     .card-header {
       padding: 14px 18px;
-      border-bottom: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -255,7 +478,7 @@
     .card-title {
       font-size: 0.95rem;
       font-weight: 700;
-      color: var(--navy-800);
+      color: var(--text-main);
       display: flex;
       align-items: center;
       gap: 8px;
@@ -265,9 +488,6 @@
       padding: 18px;
     }
 
-    /* ==========================================================================
-       5. BILLING PERIOD & SUMMARY STRIP
-       ========================================================================== */
     .summary-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -276,7 +496,7 @@
 
     .stat-box {
       background: var(--bg-card);
-      border: 1px solid var(--border-light);
+      border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 14px 16px;
       box-shadow: var(--shadow-sm);
@@ -286,21 +506,22 @@
     }
 
     .stat-label {
-      font-size: 0.75rem;
-      font-weight: 600;
+      font-size: 0.74rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
       color: var(--text-muted);
     }
 
     .stat-value {
-      font-size: 1.45rem;
+      font-size: 1.5rem;
       font-weight: 800;
-      color: var(--navy-900);
+      color: var(--text-main);
     }
 
     .stat-value.emerald {
-      color: var(--emerald);
+      color: var(--gold);
+      text-shadow: 0 0 16px rgba(240, 179, 90, 0.25);
     }
 
     .billing-input-wrap {
@@ -321,7 +542,7 @@
       font-family: inherit;
       font-size: 0.9rem;
       color: var(--text-main);
-      background: #ffffff;
+      background: var(--navy-900);
       transition: border-color 0.15s, box-shadow 0.15s;
     }
 
@@ -329,22 +550,23 @@
     select:focus,
     textarea:focus {
       outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px var(--gold-soft);
     }
 
     /* ==========================================================================
        6. SMART NATURAL-LANGUAGE PROMPT PARSER BAR
        ========================================================================== */
     .prompt-box {
-      border: 2px solid var(--navy-800);
-      background: #ffffff;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
     }
 
     .prompt-header {
       background: var(--navy-800);
-      color: #ffffff;
+      color: var(--text-main);
       padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -362,20 +584,19 @@
 
     .badge-offline {
       font-size: 0.72rem;
-      background: rgba(16, 185, 129, 0.2);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      padding: 2px 8px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid rgba(102, 194, 165, 0.35);
+      padding: 3px 10px;
       border-radius: 999px;
       font-weight: 600;
     }
 
     .prompt-textarea {
-      min-height: 76px;
+      min-height: 78px;
       resize: vertical;
       font-size: 0.95rem;
       line-height: 1.5;
-      border-color: #94a3b8;
     }
 
     .prompt-controls {
@@ -396,8 +617,8 @@
 
     .chip {
       font-size: 0.75rem;
-      background: var(--bg-app);
-      color: var(--navy-700);
+      background: var(--navy-900);
+      color: var(--text-soft);
       border: 1px solid var(--border);
       padding: 4px 10px;
       border-radius: 999px;
@@ -411,8 +632,41 @@
       color: var(--accent);
     }
 
+    .quick-students-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 14px;
+      background: var(--navy-900);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+    }
+
+    .student-quick-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .student-quick-chip:hover {
+      background: var(--gold-soft);
+      color: var(--gold-bright);
+      border-color: var(--gold);
+    }
+
     /* ==========================================================================
-       7. TABS (EXPENSE TABLE | STUDENT PRESETS | PROOF ATTACHMENTS)
+       7. TABS
        ========================================================================== */
     .tabs-nav {
       display: flex;
@@ -423,7 +677,7 @@
     }
 
     .tab-btn {
-      padding: 11px 16px;
+      padding: 12px 16px;
       font-size: 0.88rem;
       font-weight: 600;
       color: var(--text-muted);
@@ -439,26 +693,28 @@
     }
 
     .tab-btn:hover {
-      color: var(--navy-900);
+      color: var(--text-main);
     }
 
     .tab-btn.active {
-      color: var(--navy-900);
-      border-bottom-color: var(--navy-800);
+      color: var(--gold);
+      border-bottom-color: var(--gold);
     }
 
     .tab-count {
-      background: var(--navy-100);
-      color: var(--navy-800);
+      background: var(--bg-elevated);
+      color: var(--text-soft);
       font-size: 0.72rem;
-      padding: 1px 7px;
+      padding: 1px 8px;
       border-radius: 999px;
       font-weight: 700;
+      border: 1px solid var(--border);
     }
 
     .tab-btn.active .tab-count {
-      background: var(--navy-800);
-      color: #ffffff;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: rgba(240, 179, 90, 0.35);
     }
 
     .tab-panel {
@@ -470,7 +726,7 @@
     }
 
     /* ==========================================================================
-       8. EXPENSE TABLE (Matches Modern Excel Sheet Preview)
+       8. EXPENSE TABLE (Desktop) & MOBILE NATIVE CARDS (Phone)
        ========================================================================== */
     .table-wrap {
       width: 100%;
@@ -486,12 +742,16 @@
     }
 
     thead th {
-      background-color: var(--navy-700);
-      color: #ffffff;
-      font-weight: 600;
+      background-color: var(--navy-900);
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       text-align: left;
-      padding: 11px 12px;
-      border-right: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 12px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
 
@@ -507,15 +767,16 @@
 
     tbody tr {
       border-bottom: 1px solid var(--border-light);
-      transition: background-color 0.1s;
+      transition: background-color 0.12s;
+      animation: slideIn 0.22s ease;
     }
 
     tbody tr:nth-child(even) {
-      background-color: var(--bg-subtle);
+      background-color: rgba(255, 255, 255, 0.015);
     }
 
     tbody tr:hover {
-      background-color: #eff6ff;
+      background-color: rgba(86, 182, 194, 0.06);
     }
 
     tbody td {
@@ -527,7 +788,7 @@
     .amount-cell {
       font-weight: 700;
       font-variant-numeric: tabular-nums;
-      color: var(--navy-900);
+      color: var(--gold);
     }
 
     .proof-badge {
@@ -540,30 +801,136 @@
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
-      border: 1px solid #bfdbfe;
+      border: 1px solid rgba(86, 182, 194, 0.35);
       cursor: pointer;
       text-decoration: none;
     }
 
     .proof-badge:hover {
-      background: #dbeafe;
+      background: rgba(86, 182, 194, 0.24);
     }
 
     .remark-text {
       font-size: 0.8rem;
-      color: var(--navy-700);
+      color: var(--text-soft);
       max-width: 240px;
       display: inline-block;
     }
 
     tfoot tr.subtotal-row {
-      background-color: #e2e8f0;
+      background-color: var(--navy-900);
       font-weight: 700;
-      border-top: 2px solid var(--navy-700);
+      border-top: 2px solid var(--gold);
     }
 
     tfoot td {
-      padding: 11px 12px;
+      padding: 12px;
+    }
+
+    /* Mobile Card Feed */
+    .mobile-cards-list {
+      display: none;
+      padding: 14px;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mobile-total-bar {
+      background: linear-gradient(135deg, #21252b 0%, #181a1f 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-md);
+      margin-top: 4px;
+    }
+
+    .mobile-total-bar .lbl {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-soft);
+    }
+
+    .mobile-total-bar .sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .mobile-total-bar .val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .m-entry-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      animation: slideIn 0.22s ease;
+    }
+
+    .m-entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .m-entry-child {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .m-entry-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .m-entry-cost {
+      background: var(--gold-soft);
+      border: 1px solid rgba(240, 179, 90, 0.4);
+      color: var(--gold-bright);
+      font-weight: 800;
+      font-size: 0.94rem;
+      padding: 4px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .m-entry-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .m-tag {
+      font-size: 0.74rem;
+      background: var(--bg-elevated);
+      color: var(--text-soft);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .m-entry-actions {
+      display: flex;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .m-entry-actions .btn {
+      flex: 1;
     }
 
     /* ==========================================================================
@@ -579,7 +946,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 14px;
-      background: #ffffff;
+      background: var(--bg-subtle);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -589,42 +956,9 @@
     }
 
     .preset-card:hover {
-      border-color: var(--accent);
+      border-color: var(--gold);
       box-shadow: var(--shadow-md);
-      transform: translateY(-1px);
-    }
-
-    .quick-students-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 7px;
-      padding: 10px 14px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      margin-bottom: 12px;
-    }
-
-    .student-quick-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      background: #ffffff;
-      color: var(--navy-800);
-      border: 1px solid var(--border);
-      padding: 5px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .student-quick-chip:hover {
-      background: var(--navy-800);
-      color: #ffffff;
-      border-color: var(--navy-800);
+      transform: translateY(-2px);
     }
 
     .preset-card-top {
@@ -637,36 +971,41 @@
     .preset-name {
       font-weight: 700;
       font-size: 1rem;
-      color: var(--navy-900);
+      color: var(--text-main);
     }
 
     .preset-meta {
       font-size: 0.82rem;
-      color: var(--navy-600);
+      color: var(--text-muted);
       display: flex;
       flex-direction: column;
       gap: 3px;
     }
 
+    .preset-meta strong {
+      color: var(--text-soft);
+    }
+
     .proofs-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
       gap: 16px;
     }
 
     .proof-card {
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      background: #ffffff;
+      background: var(--bg-subtle);
       overflow: hidden;
       display: flex;
       flex-direction: column;
     }
 
     .proof-card-header {
-      background: var(--navy-800);
-      color: #ffffff;
+      background: var(--navy-900);
+      color: var(--text-main);
       padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -683,7 +1022,7 @@
 
     .proof-thumbs {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
       gap: 8px;
     }
 
@@ -693,7 +1032,7 @@
       border-radius: 6px;
       overflow: hidden;
       aspect-ratio: 3/4;
-      background: var(--bg-subtle);
+      background: var(--navy-900);
     }
 
     .proof-thumb-item img {
@@ -707,7 +1046,7 @@
       position: absolute;
       top: 4px;
       right: 4px;
-      background: rgba(220, 38, 38, 0.9);
+      background: rgba(224, 108, 117, 0.92);
       color: #fff;
       border: none;
       border-radius: 4px;
@@ -721,17 +1060,17 @@
     }
 
     /* ==========================================================================
-       10. MODALS & TOAST NOTIFICATIONS
+       10. MODALS, PHONE FLOATING BUTTON & TOAST NOTIFICATIONS
        ========================================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.6);
-      backdrop-filter: blur(2px);
+      background: rgba(11, 13, 17, 0.78);
+      backdrop-filter: blur(5px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
       z-index: 100;
     }
 
@@ -740,7 +1079,7 @@
     }
 
     .modal {
-      background: #ffffff;
+      background: var(--bg-card);
       border-radius: var(--radius-lg);
       width: 100%;
       max-width: 580px;
@@ -748,12 +1087,14 @@
       overflow-y: auto;
       box-shadow: var(--shadow-lg);
       border: 1px solid var(--border);
+      animation: slideIn 0.2s ease;
     }
 
     .modal-header {
-      padding: 16px 20px;
-      background: var(--navy-800);
-      color: #ffffff;
+      padding: 15px 20px;
+      background: var(--navy-900);
+      color: var(--gold);
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -767,14 +1108,14 @@
     .modal-close {
       background: transparent;
       border: none;
-      color: #cbd5e1;
+      color: var(--text-muted);
       font-size: 1.4rem;
       line-height: 1;
       cursor: pointer;
     }
 
     .modal-body {
-      padding: 20px;
+      padding: 18px 20px;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -805,16 +1146,35 @@
     .form-group label {
       font-size: 0.78rem;
       font-weight: 600;
-      color: var(--navy-700);
+      color: var(--text-soft);
     }
 
     .modal-footer {
       padding: 14px 20px;
       background: var(--bg-subtle);
-      border-top: 1px solid var(--border-light);
+      border-top: 1px solid var(--border);
       display: flex;
       justify-content: flex-end;
       gap: 10px;
+    }
+
+    .phone-fab {
+      display: none;
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 45;
+      background: linear-gradient(135deg, #f0b35a 0%, #e09f3e 100%);
+      color: #181a1f;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 18px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      box-shadow: 0 10px 26px rgba(240, 179, 90, 0.42);
+      cursor: pointer;
+      align-items: center;
+      gap: 6px;
     }
 
     .toast-container {
@@ -829,8 +1189,9 @@
     }
 
     .toast {
-      background: var(--navy-900);
-      color: #ffffff;
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border);
       padding: 12px 16px;
       border-radius: var(--radius-md);
       font-size: 0.85rem;
@@ -844,24 +1205,63 @@
       border-left-color: var(--danger);
     }
 
-    @keyframes slideIn {
-      from { transform: translateY(12px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
+    @media (max-width: 820px) {
+      .topbar {
+        position: relative;
+        padding: 12px 14px;
+      }
+      .summary-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .summary-grid .stat-box:first-child {
+        grid-column: 1 / -1 !important;
+      }
+      .atom-hero-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 16px 14px;
+      }
+      .hero-spec-panel {
+        justify-content: center;
+      }
+      .atom-release-box {
+        width: 100%;
+      }
+      .table-wrap {
+        display: none;
+      }
+      .mobile-cards-list {
+        display: flex;
+      }
+      .phone-fab {
+        display: inline-flex;
+        bottom: 14px;
+        right: 14px;
+        padding: 11px 15px;
+        font-size: 0.84rem;
+      }
+      body {
+        padding-bottom: 92px;
+      }
     }
   </style>
 </head>
 <body>
 
   <!-- ========================================================================
-       TOP NAVIGATION BAR
+       TOP NAVIGATION BAR WITH ANIMATED ORBITAL LOGO
        ======================================================================== -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="18" height="18" rx="2"/>
-            <path d="M3 9h18M9 21V9"/>
+          <svg viewBox="0 0 100 100" fill="none">
+            <circle class="orbit-cw" cx="50" cy="50" r="42" stroke="#56b6c2" stroke-width="3.5" stroke-dasharray="32 14 10 14" stroke-linecap="round"/>
+            <circle class="orbit-ccw" cx="50" cy="50" r="32" stroke="#f0b35a" stroke-width="4" stroke-dasharray="45 18 14 18" stroke-linecap="round"/>
+            <g class="orbit-core">
+              <path d="M50 28C41.2 28 34 35.2 34 44C34 55.5 50 72 50 72C50 72 66 55.5 66 44C66 35.2 58.8 28 50 28Z" fill="#f0b35a"/>
+              <circle cx="50" cy="44" r="6" fill="#1d1f23"/>
+            </g>
           </svg>
         </div>
         <div>
@@ -871,24 +1271,32 @@
       </div>
 
       <div class="topbar-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="btnInstallPwa" style="display: none;" title="Install as Full-Screen Phone App">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          Install App
+        </button>
         <button type="button" class="btn btn-dark btn-sm" id="btnCloudSyncModal" title="Configure live PC & Phone Cloud Sync">
           <span class="sync-dot" id="syncStatusDot"></span>
           <span id="syncStatusText">Cloud Sync</span>
         </button>
         <button type="button" class="btn btn-dark btn-sm" id="btnLoadSample" title="Load the Oct–Nov 2026 sample sheet">
-          Load Oct–Nov Sample
+          Load Sample
         </button>
         <button type="button" class="btn btn-dark btn-sm" id="btnNewMonth" title="Clear rows and start a fresh month">
-          Start New Month
+          New Month
         </button>
         <button type="button" class="btn btn-dark btn-sm" id="btnExportBackup" title="Save JSON backup of presets and entries">
-          Export Backup
+          Backup
         </button>
         <button type="button" class="btn btn-dark btn-sm" id="btnImportBackup" title="Restore JSON backup">
-          Import Backup
+          Restore
         </button>
         <input type="file" id="importBackupFile" accept="application/json" style="display: none;" />
         <button type="button" class="btn btn-outline btn-sm" id="btnEmailModal">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
           Draft Email
         </button>
         <button type="button" class="btn btn-emerald" id="btnDownloadXlsx">
@@ -897,11 +1305,63 @@
             <polyline points="7 10 12 15 17 10"/>
             <line x1="12" y1="15" x2="12" y2="3"/>
           </svg>
-          Download Stylish Excel (.xlsx)
+          Download Excel (.xlsx)
         </button>
       </div>
     </div>
   </header>
+
+  <!-- ========================================================================
+       ATOM-INSPIRED ORBITAL HERO SHOWCASE
+       ======================================================================== -->
+  <section class="atom-hero">
+    <div class="atom-hero-card">
+      <div class="hero-orbital-stage" aria-hidden="true">
+        <svg class="hero-mascot" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="26" fill="#3b7a75" stroke="#66c2a5" stroke-width="2.5"/>
+          <path d="M18 14L24 22H14L18 14Z" fill="#66c2a5"/>
+          <path d="M46 14L50 22H40L46 14Z" fill="#66c2a5"/>
+          <rect x="17" y="23" width="30" height="18" rx="9" fill="#f0b35a" stroke="#ffd166" stroke-width="2"/>
+          <circle cx="26" cy="32" r="3" fill="#1d1f23"/>
+          <circle cx="38" cy="32" r="3" fill="#1d1f23"/>
+          <path d="M24 47C24 47 28 51 32 51C36 51 40 47 40 47" stroke="#ffd166" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+
+        <svg class="hero-orbital-svg" viewBox="0 0 200 200" fill="none">
+          <circle cx="100" cy="100" r="88" stroke="#3a404c" stroke-width="1" stroke-dasharray="3 6"/>
+          <circle class="orbit-cw" cx="100" cy="100" r="78" stroke="#56b6c2" stroke-width="3.5" stroke-dasharray="55 22 14 22 35 28" stroke-linecap="round"/>
+          <circle class="orbit-ccw" cx="100" cy="100" r="64" stroke="#f0b35a" stroke-width="5.5" stroke-dasharray="75 24 22 18 42 30" stroke-linecap="round"/>
+          <circle class="orbit-cw" cx="100" cy="100" r="51" stroke="#66c2a5" stroke-width="2.5" stroke-dasharray="28 16 10 16" stroke-linecap="round"/>
+          <circle cx="100" cy="100" r="42" fill="#1d1f23" stroke="#3a404c" stroke-width="1.5"/>
+          <g class="orbit-core">
+            <ellipse cx="100" cy="100" rx="22" ry="8" transform="rotate(-30 100 100)" stroke="#ffd166" stroke-width="2.2"/>
+            <ellipse cx="100" cy="100" rx="22" ry="8" transform="rotate(30 100 100)" stroke="#56b6c2" stroke-width="2.2"/>
+            <ellipse cx="100" cy="100" rx="22" ry="8" transform="rotate(90 100 100)" stroke="#66c2a5" stroke-width="2.2"/>
+            <circle cx="100" cy="100" r="4.5" fill="#ffd166"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="hero-spec-panel">
+        <div class="hero-title-block">
+          <div class="hero-kicker">⚡ Real-Time PC ↔ Phone Cloud Sync Active</div>
+          <h2>TRAVELLOG</h2>
+          <p>Log visits naturally on your phone or laptop—syncs live across devices, attaches location receipt proofs, and generates a formatted <strong style="color:var(--gold);">.xlsx</strong> sheet with live <code style="color:var(--accent);">=SUM()</code> formulas.</p>
+        </div>
+
+        <div class="atom-release-box">
+          <div class="atom-release-head">SHEET</div>
+          <div class="atom-release-meta">
+            <div class="ver" id="heroReleaseCount">26 Sessions</div>
+            <div class="sub" id="heroReleaseTotal">₹5,513 Total Claim</div>
+          </div>
+          <div class="atom-release-cta">
+            <button type="button" class="btn btn-emerald" id="btnHeroDownload" style="width:100%;">⬇ Download .xlsx</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <main class="container">
     <!-- ======================================================================
@@ -932,7 +1392,7 @@
     <section class="card prompt-box">
       <div class="prompt-header">
         <h2>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f0b35a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
           </svg>
           Quick Prompt Entry (Type or Paste One or Multiple Lines)
@@ -941,7 +1401,7 @@
       </div>
       <div class="card-body">
         <div class="quick-students-bar">
-          <span style="font-size: 0.76rem; color: var(--navy-700); font-weight: 700; margin-right: 2px;">⚡ Quick Select Student:</span>
+          <span style="font-size: 0.76rem; color: var(--gold); font-weight: 700; margin-right: 2px;">⚡ Quick Select Student:</span>
           <div id="quickStudentChips" style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center;"></div>
         </div>
 
@@ -956,9 +1416,9 @@
             <button type="button" class="chip" data-sample="20 nov 2026 argha amount 285 cancelled sleepy">+ Cancelled Session</button>
           </div>
 
-          <div style="display: flex; gap: 8px;">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
             <button type="button" class="btn btn-outline btn-sm" id="btnManualAdd">+ Add Row Manually</button>
-            <button type="button" class="btn btn-primary" id="btnParsePrompt">Add Entry from Prompt</button>
+            <button type="button" class="btn btn-emerald" id="btnParsePrompt">Add Entry from Prompt</button>
           </div>
         </div>
       </div>
@@ -982,15 +1442,19 @@
         </nav>
       </div>
 
-      <!-- TAB 1: EXPENSE TABLE -->
+      <!-- TAB 1: EXPENSE TABLE & MOBILE CARDS -->
       <div id="tabEntries" class="tab-panel active">
-        <div style="padding: 12px 18px; background: #f8fafc; border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;">
-          <span style="font-size: 0.82rem; color: var(--navy-600);">
+        <div style="padding: 12px 18px; background: var(--bg-subtle); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;">
+          <span style="font-size: 0.82rem; color: var(--text-muted);">
             Click any row's <strong>Edit</strong> button to tweak fields, or attach receipts in the <strong>Location Proofs</strong> tab (automatically linked to each location's first travel row).
           </span>
           <button type="button" class="btn btn-outline btn-sm" id="btnSortChrono">Sort Chronologically</button>
         </div>
 
+        <!-- Mobile-Native Card View (Automatically shown on Phones) -->
+        <div class="mobile-cards-list" id="mobileEntriesList"></div>
+
+        <!-- Desktop Table View -->
         <div class="table-wrap">
           <table>
             <thead>
@@ -1011,9 +1475,9 @@
             <tbody id="entriesTbody"></tbody>
             <tfoot>
               <tr class="subtotal-row">
-                <td colspan="7" style="text-align: right; color: var(--navy-800);">TOTAL TRAVELLING EXPENSE</td>
-                <td class="right" id="tableFooterTotal" style="font-size: 0.98rem; color: var(--emerald);">₹0</td>
-                <td colspan="3" style="font-size: 0.78rem; color: var(--navy-600); font-weight: 500;">Exports with live Excel =SUM() formula</td>
+                <td colspan="7" style="text-align: right; color: var(--text-soft);">TOTAL TRAVELLING EXPENSE</td>
+                <td class="right" id="tableFooterTotal" style="font-size: 0.98rem; color: var(--gold);">₹0</td>
+                <td colspan="3" style="font-size: 0.78rem; color: var(--text-muted); font-weight: 500;">Exports with live Excel =SUM() formula</td>
               </tr>
             </tfoot>
           </table>
@@ -1025,10 +1489,10 @@
         <div class="card-body">
           <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px;">
             <div>
-              <h3 style="font-size: 1rem; font-weight: 700; color: var(--navy-900);">Saved Student Profiles</h3>
+              <h3 style="font-size: 1rem; font-weight: 700; color: var(--text-main);">Saved Student Profiles</h3>
               <p style="font-size: 0.82rem; color: var(--text-muted);">When you type a student's name in the prompt bar, these defaults auto-fill Time, Track, Parent Name, Mode, and Location.</p>
             </div>
-            <button type="button" class="btn btn-primary btn-sm" id="btnAddPreset">+ Add Student Preset</button>
+            <button type="button" class="btn btn-emerald btn-sm" id="btnAddPreset">+ Add Student Preset</button>
           </div>
           <div class="presets-grid" id="presetsGrid"></div>
         </div>
@@ -1039,12 +1503,12 @@
         <div class="card-body">
           <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px;">
             <div>
-              <h3 style="font-size: 1rem; font-weight: 700; color: var(--navy-900);">Location Receipt Proofs &amp; Google Drive Links</h3>
-              <p style="font-size: 0.82rem; color: var(--text-muted);">Upload receipt images (JPG/PNG) or paste a Google Drive PDF link for each location. Images are embedded directly into a <strong>Proofs</strong> tab inside your Excel download and linked on the first travel row for that location.</p>
+              <h3 style="font-size: 1rem; font-weight: 700; color: var(--text-main);">Location Receipt Proofs &amp; Google Drive Links</h3>
+              <p style="font-size: 0.82rem; color: var(--text-muted);">Upload receipt images (JPG/PNG) or paste a Google Drive PDF link for each location. Images are embedded directly into a <strong style="color:var(--gold);">Proofs</strong> tab inside your Excel download and linked on the first travel row for that location.</p>
             </div>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
               <input type="text" id="newProofLocName" placeholder="Custom location (e.g. Mulund)" style="width: 210px;" />
-              <button type="button" class="btn btn-primary btn-sm" id="btnAddProofLocation">+ Add Location</button>
+              <button type="button" class="btn btn-emerald btn-sm" id="btnAddProofLocation">+ Add Location</button>
             </div>
           </div>
           <div class="proofs-grid" id="proofsGrid"></div>
@@ -1052,6 +1516,11 @@
       </div>
     </section>
   </main>
+
+  <!-- Floating Quick-Add Button on Phone -->
+  <button type="button" class="phone-fab" id="btnPhoneFab" title="Add New Travel Entry">
+    ＋ Log Visit
+  </button>
 
   <!-- ========================================================================
        MODAL 1: EDIT / ADD EXPENSE ROW
@@ -1109,7 +1578,7 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-outline" data-close="rowModalBackdrop">Cancel</button>
-        <button type="button" class="btn btn-primary" id="btnSaveRow">Save Entry</button>
+        <button type="button" class="btn btn-emerald" id="btnSaveRow">Save Entry</button>
       </div>
     </div>
   </div>
@@ -1154,7 +1623,7 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-outline" data-close="presetModalBackdrop">Cancel</button>
-        <button type="button" class="btn btn-primary" id="btnSavePreset">Save Student</button>
+        <button type="button" class="btn btn-emerald" id="btnSavePreset">Save Student</button>
       </div>
     </div>
   </div>
@@ -1169,10 +1638,10 @@
         <button type="button" class="modal-close" data-close="emailModalBackdrop">&times;</button>
       </div>
       <div class="modal-body">
-        <div style="background: var(--accent-soft); border: 1px solid #bfdbfe; color: var(--navy-800); padding: 10px 12px; border-radius: var(--radius-sm); font-size: 0.8rem; line-height: 1.45;">
-          <strong>How Gmail Compose &amp; Account Selection work:</strong> Gmail only pre-fills <em>To</em>, <em>Cc</em>, <em>Subject</em>, and <em>Body</em> in its dedicated compose window (<code>?view=cm&amp;fs=1</code>), where Google hides the top-right avatar. Keep <strong>Always Ask (Google Account Picker)</strong> selected below—or type your sender email—so Google explicitly asks you which account to use before opening the pre-filled draft!
+        <div style="background: var(--accent-soft); border: 1px solid rgba(86,182,194,0.35); color: var(--text-soft); padding: 10px 12px; border-radius: var(--radius-sm); font-size: 0.8rem; line-height: 1.45;">
+          <strong style="color:var(--accent);">How Gmail Compose &amp; Account Selection work:</strong> Keep <strong>Always Ask (Google Account Picker)</strong> selected below—or type your sender email—so Google asks which account to use before opening the pre-filled draft!
         </div>
-        <div class="form-grid" style="background: var(--bg-subtle); padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-light);">
+        <div class="form-grid" style="background: var(--bg-subtle); padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border);">
           <div class="form-group">
             <label>Your Sender Gmail (Optional — opens exact account)</label>
             <input type="text" id="emailFromAddress" placeholder="e.g. prahladhsivakumar@gmail.com" />
@@ -1208,12 +1677,10 @@
       <div class="modal-footer" style="flex-wrap: wrap; justify-content: space-between; gap: 8px;">
         <div style="display: flex; flex-wrap: wrap; gap: 6px;">
           <button type="button" class="btn btn-outline btn-sm" id="btnCopyEmail">Copy Email Body</button>
-          <button type="button" class="btn btn-outline btn-sm" id="btnOpenMailto">Open in Default Mail App</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnOpenMailto">Open Default Mail</button>
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-          <button type="button" class="btn btn-outline btn-sm" id="btnOpenGmailQuick" title="Opens empty full inbox with top-right account avatar">
-            Open Empty Inbox (Avatar View)
-          </button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnOpenGmailQuick">Empty Inbox</button>
           <button type="button" class="btn btn-emerald" id="btnOpenGmail">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
@@ -1236,38 +1703,32 @@
         <button type="button" class="modal-close" data-close="cloudSyncModalBackdrop">&times;</button>
       </div>
       <div class="modal-body">
-        <div style="background: var(--emerald-soft); border: 1px solid #a7f3d0; color: var(--navy-800); padding: 12px 14px; border-radius: var(--radius-sm); font-size: 0.82rem; line-height: 1.5;">
-          <strong>2-Minute Free Setup (Google Firebase Realtime Database):</strong><br/>
-          1. Open <strong>console.firebase.google.com</strong> → Click <em>Create a project</em> (any name).<br/>
-          2. In the left menu, open <strong>Build → Realtime Database</strong> → Click <em>Create Database</em> → Choose <strong>Start in test mode</strong>.<br/>
-          3. Copy the Database URL shown at the top (looks like <code>https://your-app-default-rtdb.firebaseio.com</code>) and paste it below on both your PC and Phone!
+        <div style="background: var(--emerald-soft); border: 1px solid rgba(102,194,165,0.35); color: var(--text-soft); padding: 12px 14px; border-radius: var(--radius-sm); font-size: 0.82rem; line-height: 1.5;">
+          <strong style="color:var(--emerald);">2-Minute Free Setup (Google Firebase Realtime Database):</strong><br/>
+          1. Open <strong>console.firebase.google.com</strong> → Create a project → Open <strong>Build → Realtime Database</strong>.<br/>
+          2. Paste your Database URL (<code>https://your-app-default-rtdb.firebaseio.com</code>) below on both your PC and Phone!
         </div>
 
         <div class="form-group">
           <label>Firebase Realtime Database URL</label>
-          <input type="text" id="cloudDbUrl" placeholder="https://your-project-default-rtdb.firebaseio.com" />
+          <input type="text" id="cloudDbUrl" placeholder="https://travellog-sync-default-rtdb.firebaseio.com" />
         </div>
 
         <div class="form-grid">
           <div class="form-group">
             <label>Private Sync Room / Secret PIN</label>
-            <input type="text" id="cloudSyncKey" placeholder="e.g. parumalakha-2026" />
+            <input type="text" id="cloudSyncKey" placeholder="e.g. travellog-default" />
           </div>
           <div class="form-group">
             <label>Sync Status</label>
-            <input type="text" id="cloudStatusDisplay" readonly value="Not connected (Offline mode)" style="background: var(--bg-subtle); font-weight: 600;" />
+            <input type="text" id="cloudStatusDisplay" readonly value="Not connected (Offline mode)" style="background: var(--bg-subtle); font-weight: 600; color: var(--gold);" />
           </div>
-        </div>
-
-        <div style="font-size: 0.78rem; color: var(--text-muted); line-height: 1.45;">
-          • Every entry you add or edit on your phone automatically pushes to the cloud and appears on your PC within 3 seconds (and vice versa).<br/>
-          • Your app remains 100% offline-safe—if internet drops, data stays saved locally and syncs automatically when back online.
         </div>
       </div>
       <div class="modal-footer" style="flex-wrap: wrap; justify-content: space-between; gap: 8px;">
         <div style="display: flex; gap: 6px;">
-          <button type="button" class="btn btn-outline btn-sm" id="btnCloudPullNow">Pull from Cloud</button>
-          <button type="button" class="btn btn-outline btn-sm" id="btnCloudPushNow">Push to Cloud</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnCloudPullNow">Pull Cloud</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnCloudPushNow">Push Cloud</button>
           <button type="button" class="btn btn-danger-ghost btn-sm" id="btnCloudDisconnect">Disconnect</button>
         </div>
         <div style="display: flex; gap: 8px;">
@@ -1282,6 +1743,61 @@
   <div class="toast-container" id="toastContainer"></div>
 
   <script>
+    /* ==========================================================================
+       0. INSTALLABLE PWA MANIFEST & CUSTOM SVG ICON GENERATOR
+       ========================================================================== */
+    (function setupInstallablePwa() {
+      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        <rect width="512" height="512" rx="116" fill="#1d1f23"/>
+        <circle cx="256" cy="256" r="196" fill="none" stroke="#56b6c2" stroke-width="14" stroke-dasharray="140 50 40 50" stroke-linecap="round"/>
+        <circle cx="256" cy="256" r="154" fill="none" stroke="#f0b35a" stroke-width="18" stroke-dasharray="180 60 55 45" stroke-linecap="round"/>
+        <circle cx="256" cy="256" r="118" fill="none" stroke="#66c2a5" stroke-width="10" stroke-dasharray="90 40" stroke-linecap="round"/>
+        <path d="M256 154C211.8 154 176 189.8 176 234C176 291.5 256 374 256 374C256 374 336 291.5 336 234C336 189.8 300.2 154 256 154Z" fill="#f0b35a"/>
+        <circle cx="256" cy="234" r="30" fill="#1d1f23"/>
+      </svg>`;
+      const iconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(iconSvg);
+      const appleIcon = document.getElementById("dynamicAppIcon");
+      if (appleIcon) appleIcon.href = iconUrl;
+
+      try {
+        const manifest = {
+          name: "TravelLog Pro — Travel Expense Ledger",
+          short_name: "TravelLog",
+          start_url: window.location.href,
+          display: "standalone",
+          background_color: "#1d1f23",
+          theme_color: "#1d1f23",
+          icons: [
+            { src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+            { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+          ]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        const manifestEl = document.getElementById("dynamicManifest");
+        if (manifestEl) manifestEl.href = URL.createObjectURL(manifestBlob);
+      } catch (e) {}
+
+      let deferredPrompt = null;
+      const installBtn = document.getElementById("btnInstallPwa");
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (installBtn) installBtn.style.display = "inline-flex";
+      });
+      if (installBtn) {
+        installBtn.addEventListener("click", async () => {
+          if (deferredPrompt) {
+            deferredPrompt.prompt();
+            await deferredPrompt.userChoice;
+            deferredPrompt = null;
+            installBtn.style.display = "none";
+          } else {
+            showToast("Tap Chrome ⋮ menu → 'Install app' or 'Add to Home screen'.");
+          }
+        });
+      }
+    })();
+
     /* ==========================================================================
        1. INITIAL SEED DATA & LOCAL STORAGE + CLOUD SYNC STATE MANAGEMENT
        ========================================================================== */
@@ -1378,9 +1894,7 @@
       const dot = document.getElementById("syncStatusDot");
       const label = document.getElementById("syncStatusText");
       const modalStatus = document.getElementById("cloudStatusDisplay");
-      if (dot) {
-        dot.className = "sync-dot" + (status ? " " + status : "");
-      }
+      if (dot) dot.className = "sync-dot" + (status ? " " + status : "");
       if (label) label.textContent = text;
       if (modalStatus) modalStatus.value = text;
     }
@@ -1447,7 +1961,6 @@
           const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
           updateCloudIndicator("connected", `Synced (${timeStr})`);
         } else if (!remote && !silent) {
-          // Cloud room is empty — push current state up
           isCloudBusy = false;
           await pushToCloud(false);
           return;
@@ -1533,18 +2046,10 @@
        ========================================================================== */
     const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     const MONTH_MAP = {
-      jan: 0, january: 0,
-      feb: 1, february: 1,
-      mar: 2, march: 2,
-      apr: 3, april: 3,
-      may: 4,
-      jun: 5, june: 5,
-      jul: 6, july: 6,
-      aug: 7, august: 7,
-      sep: 8, sept: 8, september: 8,
-      oct: 9, october: 9,
-      nov: 10, november: 10,
-      dec: 11, december: 11
+      jan: 0, january: 0, feb: 1, february: 1, mar: 2, march: 2,
+      apr: 3, april: 3, may: 4, jun: 5, june: 5, jul: 6, july: 6,
+      aug: 7, august: 7, sep: 8, sept: 8, september: 8,
+      oct: 9, october: 9, nov: 10, november: 10, dec: 11, december: 11
     };
 
     function getCurrentBillingPeriodHeader(refDate = new Date()) {
@@ -1637,44 +2142,14 @@
        3. OFFLINE NATURAL-LANGUAGE & LABELED PROMPT PARSER
        ========================================================================== */
     const FIELD_BOUNDARY_KEYWORDS = [
-      "date",
-      "time",
-      "track\\s+name",
-      "trak\\s+name",
-      "track",
-      "trak",
-      "parents?\\s+name",
-      "parants?\\s+name",
-      "parents?",
-      "parants?",
-      "child\\s+name",
-      "child",
-      "session\\s+no\\.?",
-      "sesson\\s+no\\.?",
-      "session",
-      "sesson",
-      "sess",
-      "mode\\s+of\\s+transportation",
-      "mode\\s+of\\s+transport",
-      "mode",
-      "cost\\s*\\(?amount\\)?",
-      "amount",
-      "amout",
-      "cost",
-      "location",
-      "locaton",
-      "loc",
-      "travelling\\s+proof",
-      "proof\\s+remark",
-      "proof",
-      "action",
-      "acton",
-      "remark",
-      "remak",
-      "reason",
-      "note",
-      "cancelled",
-      "canceled"
+      "date", "time", "track\\s+name", "trak\\s+name", "track", "trak",
+      "parents?\\s+name", "parants?\\s+name", "parents?", "parants?",
+      "child\\s+name", "child", "session\\s+no\\.?", "sesson\\s+no\\.?",
+      "session", "sesson", "sess", "mode\\s+of\\s+transportation",
+      "mode\\s+of\\s+transport", "mode", "cost\\s*\\(?amount\\)?",
+      "amount", "amout", "cost", "location", "locaton", "loc",
+      "travelling\\s+proof", "proof\\s+remark", "proof", "action",
+      "acton", "remark", "remak", "reason", "note", "cancelled", "canceled"
     ].join("|");
 
     function buildLabeledFieldRegex(labelPattern) {
@@ -1985,7 +2460,7 @@
     }
 
     /* ==========================================================================
-       4. UI RENDERING (TABLE, PRESETS, PROOFS, TOTALS)
+       4. UI RENDERING (TABLE, MOBILE CARDS, PRESETS, PROOFS, TOTALS)
        ========================================================================== */
     function renderAll() {
       document.getElementById("billingPeriodInput").value = appState.billingPeriod;
@@ -2065,7 +2540,7 @@
         btn.className = "student-quick-chip";
         btn.dataset.quickPreset = p.id;
         btn.title = `${p.track} • ${p.time} • ${p.location}`;
-        btn.innerHTML = `+ ${escapeHtml(p.child)} <span style="opacity: 0.65; font-weight: 500;">(${escapeHtml(p.location.split(",")[0])})</span>`;
+        btn.innerHTML = `<span style="color:var(--gold);">+</span> ${escapeHtml(p.child)} <span style="opacity: 0.65; font-weight: 500;">(${escapeHtml(p.location.split(",")[0])})</span>`;
         host.appendChild(btn);
       });
     }
@@ -2079,6 +2554,11 @@
       document.getElementById("badgeEntries").textContent = appState.entries.length;
       document.getElementById("badgePresets").textContent = appState.presets.length;
 
+      const heroCount = document.getElementById("heroReleaseCount");
+      const heroTotal = document.getElementById("heroReleaseTotal");
+      if (heroCount) heroCount.textContent = `${appState.entries.length} Session${appState.entries.length === 1 ? "" : "s"}`;
+      if (heroTotal) heroTotal.textContent = `${formatted} Total Claim`;
+
       let totalProofs = 0;
       Object.values(appState.proofs).forEach(p => {
         if ((p.images && p.images.length) || (p.driveLink && p.driveLink.trim())) totalProofs++;
@@ -2088,13 +2568,18 @@
 
     function renderEntriesTable() {
       const tbody = document.getElementById("entriesTbody");
+      const mobileHost = document.getElementById("mobileEntriesList");
       tbody.innerHTML = "";
+      if (mobileHost) mobileHost.innerHTML = "";
       const proofAssignments = computeFirstLocationProofAssignments();
 
       if (appState.entries.length === 0) {
         const tr = document.createElement("tr");
         tr.innerHTML = `<td colspan="11" class="center" style="padding: 28px; color: var(--text-muted);">No sessions logged yet. Type a prompt above or click <strong>+ Add Row Manually</strong>.</td>`;
         tbody.appendChild(tr);
+        if (mobileHost) {
+          mobileHost.innerHTML = `<div style="text-align:center; padding: 28px 14px; color: var(--text-muted);">No sessions logged yet. Tap a student chip above or tap <strong>＋ Log Visit</strong>.</div>`;
+        }
         return;
       }
 
@@ -2111,15 +2596,15 @@
             : `View ${autoProof.label} Link`;
           proofCellHtml = `<button type="button" class="proof-badge" data-jump-proof="${escapeHtml(autoProof.key)}">📎 ${escapeHtml(tag)}</button>`;
         } else {
-          proofCellHtml = `<span style="color: #cbd5e1;">—</span>`;
+          proofCellHtml = `<span style="color: var(--text-muted);">—</span>`;
         }
 
         tr.innerHTML = `
-          <td class="center" style="white-space: nowrap; font-weight: 500;">${escapeHtml(row.date)}</td>
+          <td class="center" style="white-space: nowrap; font-weight: 600;">${escapeHtml(row.date)}</td>
           <td class="center" style="white-space: nowrap;">${escapeHtml(row.time)}</td>
           <td>${escapeHtml(row.track)}</td>
           <td>${escapeHtml(row.parent)}</td>
-          <td style="font-weight: 600;">${escapeHtml(row.child)}</td>
+          <td style="font-weight: 700;">${escapeHtml(row.child)}</td>
           <td class="center">${escapeHtml(row.session)}</td>
           <td class="center">${escapeHtml(row.mode)}</td>
           <td class="right amount-cell">₹${(Number(row.cost) || 0).toLocaleString("en-IN")}</td>
@@ -2132,7 +2617,48 @@
           </td>
         `;
         tbody.appendChild(tr);
+
+        if (mobileHost) {
+          const mCard = document.createElement("div");
+          mCard.className = "m-entry-card";
+          mCard.innerHTML = `
+            <div class="m-entry-top">
+              <div>
+                <div class="m-entry-child">${escapeHtml(row.child)}</div>
+                <div class="m-entry-sub">${escapeHtml(row.date)} • ${escapeHtml(row.time)}</div>
+              </div>
+              <div class="m-entry-cost">₹${(Number(row.cost) || 0).toLocaleString("en-IN")}</div>
+            </div>
+            <div class="m-entry-tags">
+              <span class="m-tag">Session: ${escapeHtml(row.session || "Cancelled")}</span>
+              <span class="m-tag">📍 ${escapeHtml(row.location)}</span>
+              <span class="m-tag">${escapeHtml(row.track)}</span>
+              <span class="m-tag">${escapeHtml(row.mode)}</span>
+            </div>
+            ${row.remark ? `<div style="font-size:0.78rem; color:var(--accent); margin-bottom:10px;">📝 ${escapeHtml(row.remark)}</div>` : ""}
+            <div class="m-entry-actions">
+              <button type="button" class="btn btn-ghost btn-sm" data-edit-row="${row.id}">✏️ Edit</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-dup-row="${row.id}">📋 Copy</button>
+              <button type="button" class="btn btn-danger-ghost btn-sm" data-del-row="${row.id}">✕</button>
+            </div>
+          `;
+          mobileHost.appendChild(mCard);
+        }
       });
+
+      if (mobileHost && appState.entries.length > 0) {
+        const totalSum = appState.entries.reduce((sum, r) => sum + (Number(r.cost) || 0), 0);
+        const totalBar = document.createElement("div");
+        totalBar.className = "mobile-total-bar";
+        totalBar.innerHTML = `
+          <div>
+            <div class="lbl">Total Travelling Expense</div>
+            <div class="sub">${appState.entries.length} session(s) • Exports with =SUM()</div>
+          </div>
+          <div class="val">₹${totalSum.toLocaleString("en-IN")}</div>
+        `;
+        mobileHost.appendChild(totalBar);
+      }
     }
 
     function renderPresetsGrid() {
@@ -2147,7 +2673,7 @@
           <div>
             <div class="preset-card-top">
               <span class="preset-name">${escapeHtml(p.child)}</span>
-              <span style="font-size: 0.74rem; background: var(--navy-100); padding: 2px 8px; border-radius: 999px; font-weight: 600;">${escapeHtml(p.track)}</span>
+              <span style="font-size: 0.74rem; background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(240,179,90,0.35); padding: 2px 8px; border-radius: 999px; font-weight: 600;">${escapeHtml(p.track)}</span>
             </div>
             <div class="preset-meta" style="margin-top: 8px;">
               <span><strong>Time:</strong> ${escapeHtml(p.time)} &bull; <strong>Mode:</strong> ${escapeHtml(p.mode)}</span>
@@ -2157,12 +2683,12 @@
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-light); padding-top: 10px;">
             <div style="display: flex; gap: 6px;">
-              <button type="button" class="btn btn-primary btn-sm" data-use-preset="${p.id}">+ Quick Add Entry</button>
-              <button type="button" class="btn btn-outline btn-sm" data-prompt-preset="${p.id}">Insert into Prompt</button>
+              <button type="button" class="btn btn-emerald btn-sm" data-use-preset="${p.id}">+ Quick Add</button>
+              <button type="button" class="btn btn-outline btn-sm" data-prompt-preset="${p.id}">Prompt</button>
             </div>
             <div style="display: flex; gap: 4px;">
-              <button type="button" class="btn btn-ghost btn-sm" data-edit-preset="${p.id}">Edit Preset</button>
-              <button type="button" class="btn btn-danger-ghost btn-sm" data-del-preset="${p.id}">Delete</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-edit-preset="${p.id}">Edit</button>
+              <button type="button" class="btn btn-danger-ghost btn-sm" data-del-preset="${p.id}">Del</button>
             </div>
           </div>
         `;
@@ -2186,7 +2712,7 @@
         card.innerHTML = `
           <div class="proof-card-header">
             <span>📍 ${escapeHtml(proof.label || key)}</span>
-            <span style="font-size: 0.74rem; font-weight: 500; color: #cbd5e1;">${(proof.images || []).length} image(s)</span>
+            <span style="font-size: 0.74rem; font-weight: 500; color: var(--accent);">${(proof.images || []).length} image(s)</span>
           </div>
           <div class="proof-card-body">
             <div class="form-group">
@@ -2194,7 +2720,7 @@
               <input type="text" data-proof-link="${escapeHtml(key)}" value="${escapeHtml(proof.driveLink || "")}" placeholder="https://drive.google.com/file/d/..." />
             </div>
             <div>
-              <label style="font-size: 0.78rem; font-weight: 600; color: var(--navy-700); display: block; margin-bottom: 6px;">Receipt Images (Embedded in Excel Proofs Sheet)</label>
+              <label style="font-size: 0.78rem; font-weight: 600; color: var(--text-soft); display: block; margin-bottom: 6px;">Receipt Images (Embedded in Excel Proofs Sheet)</label>
               <div class="proof-thumbs">${imgsHtml}</div>
               <div style="margin-top: 8px; display: flex; gap: 8px; align-items: center;">
                 <label class="btn btn-outline btn-sm" style="cursor: pointer;">
@@ -2260,7 +2786,7 @@
     /* ==========================================================================
        6. ZERO-DEPENDENCY STYLISH .XLSX (OPENXML ZIP) GENERATOR WITH EMBEDDED IMAGES
        ========================================================================== */
-    function generateAndDownloadXlsx() {
+    async function generateAndDownloadXlsx() {
       if (appState.entries.length === 0) {
         showToast("Add at least one row before downloading Excel.", true);
         return;
@@ -2673,17 +3199,55 @@
       const zipBlob = buildZipBlob(zipEntries);
       const safeName = appState.billingPeriod.replace(/[^a-zA-Z0-9]+/g, "_").replace(/^_|_$/g, "");
       const fileName = `Travel_Expense_${safeName || "Sheet"}.xlsx`;
+      const xlsxMime = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 
-      const url = URL.createObjectURL(zipBlob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = fileName;
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(() => {
-        URL.revokeObjectURL(url);
-        a.remove();
-      }, 1000);
+      const isMobileDevice = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      const isStandalonePwa = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+
+      // On Android/iOS standalone PWAs, blob downloads are often swallowed silently;
+      // use Native Share Sheet (Save to Files / Drive / Gmail / WhatsApp) first!
+      if ((isMobileDevice || isStandalonePwa) && navigator.share && navigator.canShare) {
+        try {
+          const shareFile = new File([zipBlob], fileName, { type: xlsxMime });
+          if (navigator.canShare({ files: [shareFile] })) {
+            await navigator.share({
+              files: [shareFile],
+              title: fileName,
+              text: `Travelling Expense Sheet (${appState.billingPeriod})`
+            });
+            showToast(`Shared / Saved ${fileName}!`);
+            return;
+          }
+        } catch (shareErr) {
+          if (shareErr && shareErr.name === "AbortError") return;
+        }
+      }
+
+      // Standard Desktop & Mobile Browser Download (with Data-URI fallback for Android WebView/PWA)
+      if (isStandalonePwa && isMobileDevice) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const a = document.createElement("a");
+          a.href = reader.result;
+          a.download = fileName;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        };
+        reader.readAsDataURL(zipBlob);
+      } else {
+        const url = URL.createObjectURL(zipBlob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = fileName;
+        a.rel = "noopener";
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          URL.revokeObjectURL(url);
+          a.remove();
+        }, 4000);
+      }
 
       showToast(`Downloaded ${fileName} (${mediaFiles.length} embedded receipt image(s))!`);
     }
@@ -2865,10 +3429,10 @@
       showToast("Sorted rows chronologically by Date & Time!");
     });
 
-    document.getElementById("btnManualAdd").addEventListener("click", () => {
+    function openManualRowModal() {
       document.getElementById("rowModalTitle").textContent = "Add Expense Entry";
       document.getElementById("editRowId").value = "";
-      document.getElementById("fieldDate").value = appState.entries.length ? appState.entries[appState.entries.length - 1].date : "26-Nov-26";
+      document.getElementById("fieldDate").value = appState.entries.length ? appState.entries[appState.entries.length - 1].date : getTodayShortDate();
       document.getElementById("fieldTime").value = "11:00 AM";
       document.getElementById("fieldChild").value = "";
       document.getElementById("fieldParent").value = "";
@@ -2879,7 +3443,10 @@
       document.getElementById("fieldLocation").value = "";
       document.getElementById("fieldRemark").value = "";
       openModal("rowModalBackdrop");
-    });
+    }
+
+    document.getElementById("btnManualAdd").addEventListener("click", openManualRowModal);
+    document.getElementById("btnPhoneFab").addEventListener("click", openManualRowModal);
 
     document.getElementById("btnSaveRow").addEventListener("click", () => {
       const id = document.getElementById("editRowId").value;
@@ -2910,7 +3477,7 @@
       showToast(id ? "Entry updated!" : "New entry added!");
     });
 
-    document.getElementById("entriesTbody").addEventListener("click", e => {
+    function handleEntryActionsClick(e) {
       const editBtn = e.target.closest("[data-edit-row]");
       const dupBtn = e.target.closest("[data-dup-row]");
       const delBtn = e.target.closest("[data-del-row]");
@@ -2949,7 +3516,10 @@
       } else if (jumpBtn) {
         document.querySelector('[data-tab="tabProofs"]').click();
       }
-    });
+    }
+
+    document.getElementById("entriesTbody").addEventListener("click", handleEntryActionsClick);
+    document.getElementById("mobileEntriesList").addEventListener("click", handleEntryActionsClick);
 
     document.getElementById("btnAddPreset").addEventListener("click", () => {
       document.getElementById("presetModalTitle").textContent = "Add New Student Preset";
@@ -3130,7 +3700,6 @@
     });
 
     document.getElementById("btnNewMonth").addEventListener("click", () => {
-      if (!confirm("Clear current table rows to start a new month? (Your Student Presets will be kept!)")) return;
       appState.entries = [];
       appState.billingPeriod = getCurrentBillingPeriodHeader();
       saveState();
@@ -3187,8 +3756,8 @@
 Please find attached the Travelling Expense Sheet for the billing period ${period}.
 
 Summary:
-• Total Sessions Logged: ${appState.entries.length}
-• Total Travelling Expense Claim: ₹${total.toLocaleString("en-IN")}
+- Total Sessions Logged: ${appState.entries.length}
+- Total Travelling Expense Claim: ₹${total.toLocaleString("en-IN")}
 
 Travelling proofs have been linked inside the attached Excel sheet (and Proofs tab). Please let me know if any additional details are required.
 
@@ -3254,6 +3823,7 @@ Warm regards,`;
     });
 
     document.getElementById("btnDownloadXlsx").addEventListener("click", generateAndDownloadXlsx);
+    document.getElementById("btnHeroDownload").addEventListener("click", generateAndDownloadXlsx);
 
     // Initialize on load
     loadState();

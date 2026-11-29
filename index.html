@@ -1,0 +1,3265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TravelLog Pro — Monthly Travel Expense Sheet Generator</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN SYSTEM & TOKENS (Slate-Navy Modern Theme, Zero External CDNs)
+       ========================================================================== */
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --navy-700: #334155;
+      --navy-600: #475569;
+      --navy-100: #e2e8f0;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --emerald: #059669;
+      --emerald-hover: #047857;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 7px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.16);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 48px;
+    }
+
+    /* ==========================================================================
+       2. TOP HEADER & ACTION BAR
+       ========================================================================== */
+    .topbar {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
+      color: #ffffff;
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-md);
+    }
+
+    .topbar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* ==========================================================================
+       3. BUTTONS & CONTROLS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-emerald {
+      background-color: var(--emerald);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.3);
+    }
+    .btn-emerald:hover {
+      background-color: var(--emerald-hover);
+    }
+
+    .btn-dark {
+      background-color: var(--navy-700);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+    .btn-dark:hover {
+      background-color: var(--navy-600);
+    }
+
+    .btn-outline {
+      background-color: #ffffff;
+      color: var(--navy-800);
+      border-color: var(--border);
+    }
+    .btn-outline:hover {
+      background-color: var(--bg-subtle);
+      border-color: #94a3b8;
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--navy-700);
+      padding: 6px 9px;
+    }
+    .btn-ghost:hover {
+      background-color: var(--navy-100);
+    }
+
+    .btn-danger-ghost {
+      background-color: transparent;
+      color: var(--danger);
+      padding: 6px 9px;
+    }
+    .btn-danger-ghost:hover {
+      background-color: var(--danger-soft);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94a3b8;
+      display: inline-block;
+    }
+    .sync-dot.connected {
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+    }
+    .sync-dot.syncing {
+      background: #f59e0b;
+      animation: pulseDot 1s infinite;
+    }
+    .sync-dot.error {
+      background: #ef4444;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    /* ==========================================================================
+       4. LAYOUT CONTAINER & CARDS
+       ========================================================================== */
+    .container {
+      max-width: 1380px;
+      margin: 20px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-subtle);
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy-800);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-body {
+      padding: 18px;
+    }
+
+    /* ==========================================================================
+       5. BILLING PERIOD & SUMMARY STRIP
+       ========================================================================== */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    .stat-value.emerald {
+      color: var(--emerald);
+    }
+
+    .billing-input-wrap {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 2px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      background: #ffffff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    /* ==========================================================================
+       6. SMART NATURAL-LANGUAGE PROMPT PARSER BAR
+       ========================================================================== */
+    .prompt-box {
+      border: 2px solid var(--navy-800);
+      background: #ffffff;
+    }
+
+    .prompt-header {
+      background: var(--navy-800);
+      color: #ffffff;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .prompt-header h2 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-offline {
+      font-size: 0.72rem;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .prompt-textarea {
+      min-height: 76px;
+      resize: vertical;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      border-color: #94a3b8;
+    }
+
+    .prompt-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .example-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .chip {
+      font-size: 0.75rem;
+      background: var(--bg-app);
+      color: var(--navy-700);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ==========================================================================
+       7. TABS (EXPENSE TABLE | STUDENT PRESETS | PROOF ATTACHMENTS)
+       ========================================================================== */
+    .tabs-nav {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding: 0 4px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      padding: 11px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s;
+    }
+
+    .tab-btn:hover {
+      color: var(--navy-900);
+    }
+
+    .tab-btn.active {
+      color: var(--navy-900);
+      border-bottom-color: var(--navy-800);
+    }
+
+    .tab-count {
+      background: var(--navy-100);
+      color: var(--navy-800);
+      font-size: 0.72rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .tab-btn.active .tab-count {
+      background: var(--navy-800);
+      color: #ffffff;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* ==========================================================================
+       8. EXPENSE TABLE (Matches Modern Excel Sheet Preview)
+       ========================================================================== */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      min-width: 1040px;
+    }
+
+    thead th {
+      background-color: var(--navy-700);
+      color: #ffffff;
+      font-weight: 600;
+      text-align: left;
+      padding: 11px 12px;
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+      white-space: nowrap;
+    }
+
+    thead th.center,
+    tbody td.center {
+      text-align: center;
+    }
+
+    thead th.right,
+    tbody td.right {
+      text-align: right;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border-light);
+      transition: background-color 0.1s;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: var(--bg-subtle);
+    }
+
+    tbody tr:hover {
+      background-color: #eff6ff;
+    }
+
+    tbody td {
+      padding: 10px 12px;
+      vertical-align: middle;
+      color: var(--text-main);
+    }
+
+    .amount-cell {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--navy-900);
+    }
+
+    .proof-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #bfdbfe;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .proof-badge:hover {
+      background: #dbeafe;
+    }
+
+    .remark-text {
+      font-size: 0.8rem;
+      color: var(--navy-700);
+      max-width: 240px;
+      display: inline-block;
+    }
+
+    tfoot tr.subtotal-row {
+      background-color: #e2e8f0;
+      font-weight: 700;
+      border-top: 2px solid var(--navy-700);
+    }
+
+    tfoot td {
+      padding: 11px 12px;
+    }
+
+    /* ==========================================================================
+       9. STUDENT PRESETS & PROOF CARDS
+       ========================================================================== */
+    .presets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .preset-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+
+    .preset-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+    }
+
+    .quick-students-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+    }
+
+    .student-quick-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: #ffffff;
+      color: var(--navy-800);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .student-quick-chip:hover {
+      background: var(--navy-800);
+      color: #ffffff;
+      border-color: var(--navy-800);
+    }
+
+    .preset-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .preset-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--navy-900);
+    }
+
+    .preset-meta {
+      font-size: 0.82rem;
+      color: var(--navy-600);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .proofs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .proof-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .proof-card-header {
+      background: var(--navy-800);
+      color: #ffffff;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .proof-card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .proof-thumbs {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+      gap: 8px;
+    }
+
+    .proof-thumb-item {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      background: var(--bg-subtle);
+    }
+
+    .proof-thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .proof-thumb-del {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      background: rgba(220, 38, 38, 0.9);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      width: 22px;
+      height: 22px;
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==========================================================================
+       10. MODALS & TOAST NOTIFICATIONS
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 580px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      background: var(--navy-800);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h3 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 540px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--navy-700);
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 360px;
+    }
+
+    .toast {
+      background: var(--navy-900);
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      border-left: 4px solid var(--emerald);
+      animation: slideIn 0.2s ease;
+    }
+
+    .toast.error {
+      border-left-color: var(--danger);
+    }
+
+    @keyframes slideIn {
+      from { transform: translateY(12px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       TOP NAVIGATION BAR
+       ======================================================================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <path d="M3 9h18M9 21V9"/>
+          </svg>
+        </div>
+        <div>
+          <h1>TravelLog Pro</h1>
+          <p>Travel Expense &amp; Stylish Excel (.xlsx) Generator</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-dark btn-sm" id="btnCloudSyncModal" title="Configure live PC & Phone Cloud Sync">
+          <span class="sync-dot" id="syncStatusDot"></span>
+          <span id="syncStatusText">Cloud Sync</span>
+        </button>
+        <button type="button" class="btn btn-dark btn-sm" id="btnLoadSample" title="Load the Oct–Nov 2026 sample sheet">
+          Load Oct–Nov Sample
+        </button>
+        <button type="button" class="btn btn-dark btn-sm" id="btnNewMonth" title="Clear rows and start a fresh month">
+          Start New Month
+        </button>
+        <button type="button" class="btn btn-dark btn-sm" id="btnExportBackup" title="Save JSON backup of presets and entries">
+          Export Backup
+        </button>
+        <button type="button" class="btn btn-dark btn-sm" id="btnImportBackup" title="Restore JSON backup">
+          Import Backup
+        </button>
+        <input type="file" id="importBackupFile" accept="application/json" style="display: none;" />
+        <button type="button" class="btn btn-outline btn-sm" id="btnEmailModal">
+          Draft Email
+        </button>
+        <button type="button" class="btn btn-emerald" id="btnDownloadXlsx">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Download Stylish Excel (.xlsx)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ======================================================================
+         BILLING PERIOD & LIVE TOTALS STRIP
+         ====================================================================== -->
+    <section class="summary-grid">
+      <div class="stat-box" style="grid-column: span 2;">
+        <span class="stat-label">Billing Period Header (Row 1 Banner)</span>
+        <div class="billing-input-wrap">
+          <input type="text" id="billingPeriodInput" value="From 26th Oct 2026 to 25th Nov 2026" placeholder="e.g. From 26th Nov 2026 to 25th Dec 2026" />
+        </div>
+      </div>
+
+      <div class="stat-box">
+        <span class="stat-label">Total Sessions Logged</span>
+        <span class="stat-value" id="statCount">0</span>
+      </div>
+
+      <div class="stat-box">
+        <span class="stat-label">Total Claim Amount (=SUM)</span>
+        <span class="stat-value emerald" id="statTotal">₹0</span>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SMART NATURAL-LANGUAGE PROMPT BAR
+         ====================================================================== -->
+    <section class="card prompt-box">
+      <div class="prompt-header">
+        <h2>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+          Quick Prompt Entry (Type or Paste One or Multiple Lines)
+        </h2>
+        <span class="badge-offline" id="parserModeBadge">Offline-First + Live Cloud Sync Ready</span>
+      </div>
+      <div class="card-body">
+        <div class="quick-students-bar">
+          <span style="font-size: 0.76rem; color: var(--navy-700); font-weight: 700; margin-right: 2px;">⚡ Quick Select Student:</span>
+          <div id="quickStudentChips" style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center;"></div>
+        </div>
+
+        <textarea id="promptInput" class="prompt-textarea" placeholder="Type naturally or with field labels — supports multiple lines at once!&#10;Examples:&#10;• 23 nov 2026 pransh session 5 amount 183&#10;• 24 nov 2026 child name aarav track infant parent sindhi ansh mode auto time 11am session 3 amount 100 location mulund action he was sleeping at that time&#10;• 17 nov krit 21 124 and viraj 6 300"></textarea>
+
+        <div class="prompt-controls">
+          <div class="example-chips">
+            <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">Try:</span>
+            <button type="button" class="chip" data-sample="23 nov 2026 pransh session 5 amount 183">+ Pransh 23 Nov</button>
+            <button type="button" class="chip" data-sample="24 nov 2026 child name aarav track infant parent sindhi ansh mode auto time 11am session 3 amount 100 location mulund action he was sleeping at that time">+ Labeled + Action Remark</button>
+            <button type="button" class="chip" data-sample="17 nov krit 21 124 and viraj 6 300">+ Krit &amp; Viraj (Multi)</button>
+            <button type="button" class="chip" data-sample="20 nov 2026 argha amount 285 cancelled sleepy">+ Cancelled Session</button>
+          </div>
+
+          <div style="display: flex; gap: 8px;">
+            <button type="button" class="btn btn-outline btn-sm" id="btnManualAdd">+ Add Row Manually</button>
+            <button type="button" class="btn btn-primary" id="btnParsePrompt">Add Entry from Prompt</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         MAIN WORKSPACE TABS
+         ====================================================================== -->
+    <section class="card">
+      <div class="card-header" style="padding-bottom: 0; border-bottom: none;">
+        <nav class="tabs-nav" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="tabEntries">
+            Expense Sheet Preview <span class="tab-count" id="badgeEntries">0</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="tabPresets">
+            Student Presets <span class="tab-count" id="badgePresets">0</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="tabProofs">
+            Location Proofs (Images / PDFs / Links) <span class="tab-count" id="badgeProofs">0</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- TAB 1: EXPENSE TABLE -->
+      <div id="tabEntries" class="tab-panel active">
+        <div style="padding: 12px 18px; background: #f8fafc; border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;">
+          <span style="font-size: 0.82rem; color: var(--navy-600);">
+            Click any row's <strong>Edit</strong> button to tweak fields, or attach receipts in the <strong>Location Proofs</strong> tab (automatically linked to each location's first travel row).
+          </span>
+          <button type="button" class="btn btn-outline btn-sm" id="btnSortChrono">Sort Chronologically</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="center">Date of the session / Day</th>
+                <th class="center">Time of the session</th>
+                <th>Track name</th>
+                <th>Parents Name</th>
+                <th>Child name</th>
+                <th class="center">Session No.</th>
+                <th class="center">Mode of transportation</th>
+                <th class="right">Cost (Amount)</th>
+                <th>Location</th>
+                <th>Travelling proof</th>
+                <th class="center">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="entriesTbody"></tbody>
+            <tfoot>
+              <tr class="subtotal-row">
+                <td colspan="7" style="text-align: right; color: var(--navy-800);">TOTAL TRAVELLING EXPENSE</td>
+                <td class="right" id="tableFooterTotal" style="font-size: 0.98rem; color: var(--emerald);">₹0</td>
+                <td colspan="3" style="font-size: 0.78rem; color: var(--navy-600); font-weight: 500;">Exports with live Excel =SUM() formula</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: STUDENT PRESETS MANAGER -->
+      <div id="tabPresets" class="tab-panel">
+        <div class="card-body">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px;">
+            <div>
+              <h3 style="font-size: 1rem; font-weight: 700; color: var(--navy-900);">Saved Student Profiles</h3>
+              <p style="font-size: 0.82rem; color: var(--text-muted);">When you type a student's name in the prompt bar, these defaults auto-fill Time, Track, Parent Name, Mode, and Location.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="btnAddPreset">+ Add Student Preset</button>
+          </div>
+          <div class="presets-grid" id="presetsGrid"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: LOCATION PROOFS MANAGER -->
+      <div id="tabProofs" class="tab-panel">
+        <div class="card-body">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px;">
+            <div>
+              <h3 style="font-size: 1rem; font-weight: 700; color: var(--navy-900);">Location Receipt Proofs &amp; Google Drive Links</h3>
+              <p style="font-size: 0.82rem; color: var(--text-muted);">Upload receipt images (JPG/PNG) or paste a Google Drive PDF link for each location. Images are embedded directly into a <strong>Proofs</strong> tab inside your Excel download and linked on the first travel row for that location.</p>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <input type="text" id="newProofLocName" placeholder="Custom location (e.g. Mulund)" style="width: 210px;" />
+              <button type="button" class="btn btn-primary btn-sm" id="btnAddProofLocation">+ Add Location</button>
+            </div>
+          </div>
+          <div class="proofs-grid" id="proofsGrid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       MODAL 1: EDIT / ADD EXPENSE ROW
+       ======================================================================== -->
+  <div class="modal-backdrop" id="rowModalBackdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="rowModalTitle">Edit Expense Entry</h3>
+        <button type="button" class="modal-close" data-close="rowModalBackdrop">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="editRowId" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Date of the session (e.g. 23-Nov-26)</label>
+            <input type="text" id="fieldDate" placeholder="23-Nov-26" />
+          </div>
+          <div class="form-group">
+            <label>Time of the session</label>
+            <input type="text" id="fieldTime" placeholder="11:00 AM" />
+          </div>
+          <div class="form-group">
+            <label>Child name</label>
+            <input type="text" id="fieldChild" placeholder="Pransh Devkar" />
+          </div>
+          <div class="form-group">
+            <label>Parents Name (optional)</label>
+            <input type="text" id="fieldParent" placeholder="Bhavya Shah" />
+          </div>
+          <div class="form-group">
+            <label>Track name</label>
+            <input type="text" id="fieldTrack" placeholder="Infant / Toddler / Pre-Nursery M3" />
+          </div>
+          <div class="form-group">
+            <label>Session No. (leave blank if cancelled)</label>
+            <input type="text" id="fieldSession" placeholder="5 or Starter" />
+          </div>
+          <div class="form-group">
+            <label>Mode of transportation</label>
+            <input type="text" id="fieldMode" value="Auto" />
+          </div>
+          <div class="form-group">
+            <label>Cost (Amount in ₹)</label>
+            <input type="number" id="fieldCost" placeholder="183" />
+          </div>
+          <div class="form-group full">
+            <label>Location</label>
+            <input type="text" id="fieldLocation" placeholder="Kalyan West, Pisavli Village" />
+          </div>
+          <div class="form-group full">
+            <label>Travelling proof / Cancellation Remark (optional)</label>
+            <input type="text" id="fieldRemark" placeholder="Leave blank to auto-link location proof, or enter remark" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close="rowModalBackdrop">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btnSaveRow">Save Entry</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: ADD / EDIT STUDENT PRESET
+       ======================================================================== -->
+  <div class="modal-backdrop" id="presetModalBackdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="presetModalTitle">Student Preset</h3>
+        <button type="button" class="modal-close" data-close="presetModalBackdrop">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="editPresetId" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Child Full Name</label>
+            <input type="text" id="presetChild" placeholder="Pransh Devkar" />
+          </div>
+          <div class="form-group">
+            <label>Default Time</label>
+            <input type="text" id="presetTime" placeholder="11:00 AM" />
+          </div>
+          <div class="form-group">
+            <label>Track Name</label>
+            <input type="text" id="presetTrack" placeholder="Pre-Nursery M3" />
+          </div>
+          <div class="form-group">
+            <label>Parents Name (optional)</label>
+            <input type="text" id="presetParent" placeholder="" />
+          </div>
+          <div class="form-group">
+            <label>Mode of Transport</label>
+            <input type="text" id="presetMode" value="Auto" />
+          </div>
+          <div class="form-group">
+            <label>Location</label>
+            <input type="text" id="presetLocation" placeholder="Kalyan West, Pisavli Village" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close="presetModalBackdrop">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btnSavePreset">Save Student</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 3: SUBMISSION EMAIL GENERATOR
+       ======================================================================== -->
+  <div class="modal-backdrop" id="emailModalBackdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Submission Email Draft — Choose Sender &amp; Open Gmail</h3>
+        <button type="button" class="modal-close" data-close="emailModalBackdrop">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="background: var(--accent-soft); border: 1px solid #bfdbfe; color: var(--navy-800); padding: 10px 12px; border-radius: var(--radius-sm); font-size: 0.8rem; line-height: 1.45;">
+          <strong>How Gmail Compose &amp; Account Selection work:</strong> Gmail only pre-fills <em>To</em>, <em>Cc</em>, <em>Subject</em>, and <em>Body</em> in its dedicated compose window (<code>?view=cm&amp;fs=1</code>), where Google hides the top-right avatar. Keep <strong>Always Ask (Google Account Picker)</strong> selected below—or type your sender email—so Google explicitly asks you which account to use before opening the pre-filled draft!
+        </div>
+        <div class="form-grid" style="background: var(--bg-subtle); padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-light);">
+          <div class="form-group">
+            <label>Your Sender Gmail (Optional — opens exact account)</label>
+            <input type="text" id="emailFromAddress" placeholder="e.g. prahladhsivakumar@gmail.com" />
+          </div>
+          <div class="form-group">
+            <label>Or Gmail Account Slot</label>
+            <select id="emailAccountSlot">
+              <option value="chooser">Always Ask (Google Account Picker)</option>
+              <option value="0">Default Account (/u/0/)</option>
+              <option value="1">Account 2 (/u/1/)</option>
+              <option value="2">Account 3 (/u/2/)</option>
+              <option value="3">Account 4 (/u/3/)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>To</label>
+          <input type="text" id="emailTo" value="savage.palmer@raisingsuperstars.in" />
+        </div>
+        <div class="form-group">
+          <label>Cc</label>
+          <input type="text" id="emailCc" value="isha.parekh@raisingsuperstars.in, vishal.gaikwad@raisingsuperstars.in, mp7208399612@gmail.com" />
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <input type="text" id="emailSubject" />
+        </div>
+        <div class="form-group">
+          <label>Email Body</label>
+          <textarea id="emailBody" rows="9" style="font-size: 0.88rem;"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer" style="flex-wrap: wrap; justify-content: space-between; gap: 8px;">
+        <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+          <button type="button" class="btn btn-outline btn-sm" id="btnCopyEmail">Copy Email Body</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnOpenMailto">Open in Default Mail App</button>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <button type="button" class="btn btn-outline btn-sm" id="btnOpenGmailQuick" title="Opens empty full inbox with top-right account avatar">
+            Open Empty Inbox (Avatar View)
+          </button>
+          <button type="button" class="btn btn-emerald" id="btnOpenGmail">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+            Open Pre-Filled Gmail Draft
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 4: LIVE CLOUD SYNC (PC <-> PHONE REAL-TIME SYNC)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="cloudSyncModalBackdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>☁️ Live Cloud Sync (PC ↔ Phone Real-Time Sync)</h3>
+        <button type="button" class="modal-close" data-close="cloudSyncModalBackdrop">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="background: var(--emerald-soft); border: 1px solid #a7f3d0; color: var(--navy-800); padding: 12px 14px; border-radius: var(--radius-sm); font-size: 0.82rem; line-height: 1.5;">
+          <strong>2-Minute Free Setup (Google Firebase Realtime Database):</strong><br/>
+          1. Open <strong>console.firebase.google.com</strong> → Click <em>Create a project</em> (any name).<br/>
+          2. In the left menu, open <strong>Build → Realtime Database</strong> → Click <em>Create Database</em> → Choose <strong>Start in test mode</strong>.<br/>
+          3. Copy the Database URL shown at the top (looks like <code>https://your-app-default-rtdb.firebaseio.com</code>) and paste it below on both your PC and Phone!
+        </div>
+
+        <div class="form-group">
+          <label>Firebase Realtime Database URL</label>
+          <input type="text" id="cloudDbUrl" placeholder="https://your-project-default-rtdb.firebaseio.com" />
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Private Sync Room / Secret PIN</label>
+            <input type="text" id="cloudSyncKey" placeholder="e.g. parumalakha-2026" />
+          </div>
+          <div class="form-group">
+            <label>Sync Status</label>
+            <input type="text" id="cloudStatusDisplay" readonly value="Not connected (Offline mode)" style="background: var(--bg-subtle); font-weight: 600;" />
+          </div>
+        </div>
+
+        <div style="font-size: 0.78rem; color: var(--text-muted); line-height: 1.45;">
+          • Every entry you add or edit on your phone automatically pushes to the cloud and appears on your PC within 3 seconds (and vice versa).<br/>
+          • Your app remains 100% offline-safe—if internet drops, data stays saved locally and syncs automatically when back online.
+        </div>
+      </div>
+      <div class="modal-footer" style="flex-wrap: wrap; justify-content: space-between; gap: 8px;">
+        <div style="display: flex; gap: 6px;">
+          <button type="button" class="btn btn-outline btn-sm" id="btnCloudPullNow">Pull from Cloud</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnCloudPushNow">Push to Cloud</button>
+          <button type="button" class="btn btn-danger-ghost btn-sm" id="btnCloudDisconnect">Disconnect</button>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button type="button" class="btn btn-outline" data-close="cloudSyncModalBackdrop">Close</button>
+          <button type="button" class="btn btn-emerald" id="btnSaveCloudSync">Connect &amp; Sync Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Host -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    /* ==========================================================================
+       1. INITIAL SEED DATA & LOCAL STORAGE + CLOUD SYNC STATE MANAGEMENT
+       ========================================================================== */
+    const STORAGE_KEY = "travellog_pro_state_v1";
+    const CLOUD_CFG_KEY = "travellog_pro_cloud_cfg_v1";
+
+    let cloudConfig = {
+      dbUrl: "",
+      syncKey: "travellog-default",
+      enabled: false
+    };
+    let lastSyncedTimestamp = 0;
+    let cloudPollTimer = null;
+    let cloudPushDebounce = null;
+    let isCloudBusy = false;
+
+    const DEFAULT_PRESETS = [
+      { id: "p1", child: "Krit", time: "11:30 AM", track: "Infant", parent: "Bhavya Shah", mode: "Auto", location: "Mulund" },
+      { id: "p2", child: "Viraj", time: "3:00 PM", track: "Toddler", parent: "Rahul Jaykar", mode: "Auto", location: "Thane" },
+      { id: "p3", child: "Meher Gatta", time: "4:30 PM", track: "Toddler T3", parent: "", mode: "Auto", location: "Dombivli East" },
+      { id: "p4", child: "Avantika", time: "11:00 AM", track: "Infant", parent: "", mode: "Auto", location: "Thane" },
+      { id: "p5", child: "Eshanvi Singh", time: "4:30 PM", track: "Toddler", parent: "", mode: "Auto", location: "Runwal Garden, Dombivli East" },
+      { id: "p6", child: "Pransh Devkar", time: "11:00 AM", track: "Pre-Nursery M3", parent: "", mode: "Auto", location: "Kalyan West, Pisavli Village" },
+      { id: "p7", child: "Argha", time: "4:00 PM", track: "Infant", parent: "", mode: "Auto", location: "Runwal Garden, Dombivli" },
+      { id: "p8", child: "Saishaa Siddhartha", time: "5:00 PM", track: "Cradle-Starter", parent: "", mode: "Auto", location: "Dombivli East" }
+    ];
+
+    const SAMPLE_OCT_NOV_ENTRIES = [
+      { id: "e1", date: "27-Oct-26", time: "11:30 AM", track: "Infant", parent: "Bhavya Shah", child: "Krit", session: "17", mode: "Auto", cost: 124, location: "Mulund", remark: "" },
+      { id: "e2", date: "27-Oct-26", time: "3:00 PM", track: "Toddler", parent: "Rahul Jaykar", child: "Viraj", session: "2", mode: "Auto", cost: 267, location: "Thane", remark: "" },
+      { id: "e3", date: "28-Oct-26", time: "4:30 PM", track: "Toddler T3", parent: "", child: "Meher Gatta", session: "Starter", mode: "Auto", cost: 306, location: "Dombivli East", remark: "" },
+      { id: "e4", date: "29-Oct-26", time: "11:30 AM", track: "Infant", parent: "Bhavya Shah", child: "Krit", session: "18", mode: "Auto", cost: 124, location: "Mulund", remark: "" },
+      { id: "e5", date: "29-Oct-26", time: "3:00 PM", track: "Toddler", parent: "Rahul Jaykar", child: "Viraj", session: "3", mode: "Auto", cost: 300, location: "Thane", remark: "" },
+      { id: "e6", date: "31-Oct-26", time: "11:00 AM", track: "Infant", parent: "", child: "Avantika", session: "4", mode: "Auto", cost: 100, location: "Thane", remark: "" },
+      { id: "e7", date: "31-Oct-26", time: "4:30 PM", track: "Toddler", parent: "", child: "Eshanvi Singh", session: "Starter", mode: "Auto", cost: 268, location: "Runwal Garden, Dombivli East", remark: "" },
+      { id: "e8", date: "2-Nov-26", time: "11:00 AM", track: "Pre-Nursery M3", parent: "", child: "Pransh Devkar", session: "1", mode: "Auto", cost: 284, location: "Kalyan West, Pisavli Village", remark: "" },
+      { id: "e9", date: "4-Nov-26", time: "4:00 PM", track: "Infant", parent: "", child: "Argha", session: "", mode: "Auto", cost: 288, location: "Runwal Garden, Dombivli", remark: "" },
+      { id: "e10", date: "6-Nov-26", time: "11:00 AM", track: "Infant", parent: "", child: "Avantika", session: "5", mode: "Auto", cost: 150, location: "Thane", remark: "" },
+      { id: "e11", date: "6-Nov-26", time: "4:00 PM", track: "Infant", parent: "", child: "Argha", session: "2", mode: "Auto", cost: 288, location: "Runwal Garden, Dombivli", remark: "" },
+      { id: "e12", date: "14-Nov-26", time: "11:00 AM", track: "Infant", parent: "", child: "Avantika", session: "6", mode: "Auto", cost: 110, location: "Thane", remark: "" },
+      { id: "e13", date: "14-Nov-26", time: "4:00 PM", track: "Infant", parent: "", child: "Argha", session: "3", mode: "Auto", cost: 287, location: "Runwal Garden, Dombivli", remark: "" },
+      { id: "e14", date: "16-Nov-26", time: "11:00 AM", track: "Pre-Nursery M3", parent: "", child: "Pransh Devkar", session: "3", mode: "Auto", cost: 190, location: "Kalyan West, Pisavli Village", remark: "" },
+      { id: "e15", date: "17-Nov-26", time: "11:30 AM", track: "Infant", parent: "Bhavya Shah", child: "Krit", session: "21", mode: "Auto", cost: 124, location: "Mulund", remark: "" },
+      { id: "e16", date: "17-Nov-26", time: "3:00 PM", track: "Toddler", parent: "Rahul Jaykar", child: "Viraj", session: "6", mode: "Auto", cost: 300, location: "Thane", remark: "" },
+      { id: "e17", date: "18-Nov-26", time: "11:00 AM", track: "Pre-Nursery M3", parent: "", child: "Pransh Devkar", session: "4", mode: "Auto", cost: 216, location: "Kalyan West, Pisavli Village", remark: "" },
+      { id: "e18", date: "18-Nov-26", time: "4:00 PM", track: "Infant", parent: "", child: "Argha", session: "4", mode: "Auto", cost: 291, location: "Runwal Garden, Dombivli", remark: "" },
+      { id: "e19", date: "19-Nov-26", time: "11:30 AM", track: "Infant", parent: "Bhavya Shah", child: "Krit", session: "22", mode: "Auto", cost: 126, location: "Mulund", remark: "" },
+      { id: "e20", date: "19-Nov-26", time: "3:00 PM", track: "Toddler", parent: "Rahul Jaykar", child: "Viraj", session: "7", mode: "Auto", cost: 302, location: "Thane", remark: "" },
+      { id: "e21", date: "20-Nov-26", time: "11:30 AM", track: "Infant", parent: "Bhavya Shah", child: "Krit", session: "20", mode: "Auto", cost: 122, location: "Mulund", remark: "" },
+      { id: "e22", date: "20-Nov-26", time: "4:00 PM", track: "Infant", parent: "", child: "Argha", session: "", mode: "Auto", cost: 285, location: "Runwal Garden, Dombivli", remark: "Coach attended the session, but it had to be cancelled because the child was feeling sleepy and could not stay engaged." },
+      { id: "e23", date: "21-Nov-26", time: "11:00 AM", track: "Infant", parent: "", child: "Avantika", session: "7", mode: "Auto", cost: 115, location: "Thane", remark: "" },
+      { id: "e24", date: "23-Nov-26", time: "11:00 AM", track: "Pre-Nursery M3", parent: "", child: "Pransh Devkar", session: "5", mode: "Auto", cost: 183, location: "Kalyan West, Pisavli Village", remark: "" },
+      { id: "e25", date: "23-Nov-26", time: "5:00 PM", track: "Cradle-Starter", parent: "", child: "Saishaa Siddhartha", session: "1", mode: "Auto", cost: 177, location: "Dombivli East", remark: "" },
+      { id: "e26", date: "25-Nov-26", time: "11:00 AM", track: "Pre-Nursery M3", parent: "", child: "Pransh Devkar", session: "6", mode: "Auto", cost: 186, location: "Kalyan West, Pisavli Village", remark: "" }
+    ];
+
+    let appState = {
+      updatedAt: 0,
+      billingPeriod: "From 26th Oct 2026 to 25th Nov 2026",
+      senderEmail: "",
+      gmailSlot: "chooser",
+      presets: [...DEFAULT_PRESETS],
+      entries: [...SAMPLE_OCT_NOV_ENTRIES],
+      proofs: {
+        "Thane": { label: "Thane", driveLink: "", images: [] },
+        "Runwal Garden": { label: "Runwal Garden", driveLink: "", images: [] },
+        "Pisavli Village": { label: "Pisavli Village", driveLink: "", images: [] },
+        "Mulund": { label: "Mulund", driveLink: "", images: [] },
+        "Dombivli East": { label: "Dombivli East", driveLink: "", images: [] }
+      }
+    };
+
+    function loadCloudConfig() {
+      try {
+        const raw = localStorage.getItem(CLOUD_CFG_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          cloudConfig = {
+            dbUrl: (parsed.dbUrl || "").trim().replace(/\/+$/, ""),
+            syncKey: (parsed.syncKey || "travellog-default").trim().replace(/[^a-zA-Z0-9_-]/g, "_"),
+            enabled: Boolean(parsed.enabled && parsed.dbUrl)
+          };
+        }
+      } catch (e) {}
+    }
+
+    function saveCloudConfig() {
+      try {
+        localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudConfig));
+      } catch (e) {}
+    }
+
+    function updateCloudIndicator(status, text) {
+      const dot = document.getElementById("syncStatusDot");
+      const label = document.getElementById("syncStatusText");
+      const modalStatus = document.getElementById("cloudStatusDisplay");
+      if (dot) {
+        dot.className = "sync-dot" + (status ? " " + status : "");
+      }
+      if (label) label.textContent = text;
+      if (modalStatus) modalStatus.value = text;
+    }
+
+    function getCloudEndpoint() {
+      const cleanUrl = cloudConfig.dbUrl.trim().replace(/\/+$/, "");
+      const cleanKey = (cloudConfig.syncKey || "travellog-default").trim().replace(/[^a-zA-Z0-9_-]/g, "_");
+      return `${cleanUrl}/travellog_rooms/${encodeURIComponent(cleanKey)}.json`;
+    }
+
+    async function pushToCloud(silent = true) {
+      if (!cloudConfig.enabled || !cloudConfig.dbUrl) return;
+      if (isCloudBusy) return;
+      isCloudBusy = true;
+      updateCloudIndicator("syncing", "Syncing...");
+      try {
+        if (!appState.updatedAt) appState.updatedAt = Date.now();
+        const res = await fetch(getCloudEndpoint(), {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(appState)
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        lastSyncedTimestamp = appState.updatedAt;
+        const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        updateCloudIndicator("connected", `Synced (${timeStr})`);
+        if (!silent) showToast("Pushed latest entries to Cloud!");
+      } catch (err) {
+        updateCloudIndicator("error", "Sync Offline");
+        if (!silent) showToast("Cloud sync failed — check Database URL & Test Mode rules.", true);
+      } finally {
+        isCloudBusy = false;
+      }
+    }
+
+    async function pullFromCloud(silent = true) {
+      if (!cloudConfig.enabled || !cloudConfig.dbUrl) return;
+      if (isCloudBusy) return;
+      isCloudBusy = true;
+      try {
+        const res = await fetch(getCloudEndpoint());
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const remote = await res.json();
+        if (remote && Array.isArray(remote.entries)) {
+          const remoteTs = Number(remote.updatedAt) || 0;
+          const localTs = Number(appState.updatedAt) || 0;
+          if (remoteTs > localTs) {
+            appState = {
+              updatedAt: remoteTs,
+              billingPeriod: remote.billingPeriod || appState.billingPeriod,
+              senderEmail: remote.senderEmail || appState.senderEmail,
+              gmailSlot: remote.gmailSlot || appState.gmailSlot,
+              presets: Array.isArray(remote.presets) && remote.presets.length ? remote.presets : appState.presets,
+              entries: remote.entries,
+              proofs: remote.proofs || appState.proofs
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            renderAll();
+            if (!silent) showToast("Updated from Cloud!");
+            else showToast("Synced new update from other device!");
+          } else if (!silent) {
+            showToast("Already up to date with Cloud.");
+          }
+          const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+          updateCloudIndicator("connected", `Synced (${timeStr})`);
+        } else if (!remote && !silent) {
+          // Cloud room is empty — push current state up
+          isCloudBusy = false;
+          await pushToCloud(false);
+          return;
+        } else {
+          const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+          updateCloudIndicator("connected", `Synced (${timeStr})`);
+        }
+      } catch (err) {
+        updateCloudIndicator("error", "Sync Offline");
+        if (!silent) showToast("Could not reach Cloud — check URL or internet.", true);
+      } finally {
+        isCloudBusy = false;
+      }
+    }
+
+    function startCloudAutoSync() {
+      if (cloudPollTimer) clearInterval(cloudPollTimer);
+      if (!cloudConfig.enabled || !cloudConfig.dbUrl) {
+        updateCloudIndicator("", "Cloud Sync");
+        return;
+      }
+      updateCloudIndicator("syncing", "Connecting...");
+      pullFromCloud(true);
+      cloudPollTimer = setInterval(() => {
+        if (!document.hidden) pullFromCloud(true);
+      }, 4000);
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.entries)) {
+            appState = {
+              updatedAt: Number(parsed.updatedAt) || 0,
+              billingPeriod: parsed.billingPeriod || appState.billingPeriod,
+              senderEmail: parsed.senderEmail || "",
+              gmailSlot: parsed.gmailSlot || "chooser",
+              presets: Array.isArray(parsed.presets) && parsed.presets.length ? parsed.presets : [...DEFAULT_PRESETS],
+              entries: parsed.entries,
+              proofs: parsed.proofs || appState.proofs
+            };
+          }
+        }
+      } catch (e) {
+        console.warn("Could not read localStorage:", e);
+      }
+    }
+
+    function saveState(skipCloudPush = false) {
+      appState.updatedAt = Date.now();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast("Storage limit reached for images — reduce image count if needed.", true);
+      }
+      if (!skipCloudPush && cloudConfig.enabled && cloudConfig.dbUrl) {
+        clearTimeout(cloudPushDebounce);
+        cloudPushDebounce = setTimeout(() => pushToCloud(true), 450);
+      }
+    }
+
+    function showToast(msg, isError = false) {
+      const host = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      el.className = "toast" + (isError ? " error" : "");
+      el.textContent = msg;
+      host.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 0.25s";
+        setTimeout(() => el.remove(), 260);
+      }, 3200);
+    }
+
+    function uid(prefix = "id") {
+      return prefix + "_" + Math.random().toString(36).slice(2, 9);
+    }
+
+    /* ==========================================================================
+       2. DATE & LOCATION HELPERS
+       ========================================================================== */
+    const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const MONTH_MAP = {
+      jan: 0, january: 0,
+      feb: 1, february: 1,
+      mar: 2, march: 2,
+      apr: 3, april: 3,
+      may: 4,
+      jun: 5, june: 5,
+      jul: 6, july: 6,
+      aug: 7, august: 7,
+      sep: 8, sept: 8, september: 8,
+      oct: 9, october: 9,
+      nov: 10, november: 10,
+      dec: 11, december: 11
+    };
+
+    function getCurrentBillingPeriodHeader(refDate = new Date()) {
+      const day = refDate.getDate();
+      let startMonth = refDate.getMonth();
+      let startYear = refDate.getFullYear();
+
+      if (day < 26) {
+        startMonth -= 1;
+        if (startMonth < 0) {
+          startMonth = 11;
+          startYear -= 1;
+        }
+      }
+
+      let endMonth = startMonth + 1;
+      let endYear = startYear;
+      if (endMonth > 11) {
+        endMonth = 0;
+        endYear += 1;
+      }
+
+      return `From 26th ${MONTHS[startMonth]} ${startYear} to 25th ${MONTHS[endMonth]} ${endYear}`;
+    }
+
+    function parseDateToTimestamp(dateStr) {
+      if (!dateStr) return 0;
+      const m = String(dateStr).trim().match(/^(\d{1,2})[-\/\s]([A-Za-z]+|\d{1,2})[-\/\s](\d{2,4})$/);
+      if (!m) return 0;
+      const day = parseInt(m[1], 10);
+      let mon = 0;
+      if (/^\d+$/.test(m[2])) {
+        mon = parseInt(m[2], 10) - 1;
+      } else {
+        mon = MONTH_MAP[m[2].toLowerCase()] ?? 0;
+      }
+      let yr = parseInt(m[3], 10);
+      if (yr < 100) yr += 2000;
+      return new Date(yr, mon, day).getTime();
+    }
+
+    function parseTimeToMinutes(timeStr) {
+      if (!timeStr) return 0;
+      const m = String(timeStr).trim().match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)?$/i);
+      if (!m) return 0;
+      let hr = parseInt(m[1], 10);
+      const min = m[2] ? parseInt(m[2], 10) : 0;
+      const mer = (m[3] || "").toLowerCase();
+      if (mer === "pm" && hr < 12) hr += 12;
+      if (mer === "am" && hr === 12) hr = 0;
+      return hr * 60 + min;
+    }
+
+    function matchLocationProofKey(entryLocation) {
+      const loc = (entryLocation || "").toLowerCase();
+      if (!loc) return null;
+      const keys = Object.keys(appState.proofs);
+      const sortedKeys = [...keys].sort((a, b) => b.length - a.length);
+      for (const k of sortedKeys) {
+        const kl = k.toLowerCase();
+        if (loc.includes(kl)) return k;
+        if (kl.includes("dombivli") && loc.includes("dombivali")) return k;
+      }
+      return null;
+    }
+
+    function computeFirstLocationProofAssignments() {
+      const assignedLocations = new Set();
+      const map = {};
+      for (const entry of appState.entries) {
+        const key = matchLocationProofKey(entry.location);
+        if (!key || assignedLocations.has(key)) continue;
+        const proofObj = appState.proofs[key];
+        const hasProof = proofObj && ((proofObj.images && proofObj.images.length > 0) || (proofObj.driveLink && proofObj.driveLink.trim() !== ""));
+        if (hasProof) {
+          assignedLocations.add(key);
+          map[entry.id] = {
+            key,
+            label: proofObj.label || key,
+            hasImages: proofObj.images && proofObj.images.length > 0,
+            imageCount: proofObj.images ? proofObj.images.length : 0,
+            driveLink: (proofObj.driveLink || "").trim()
+          };
+        }
+      }
+      return map;
+    }
+
+    /* ==========================================================================
+       3. OFFLINE NATURAL-LANGUAGE & LABELED PROMPT PARSER
+       ========================================================================== */
+    const FIELD_BOUNDARY_KEYWORDS = [
+      "date",
+      "time",
+      "track\\s+name",
+      "trak\\s+name",
+      "track",
+      "trak",
+      "parents?\\s+name",
+      "parants?\\s+name",
+      "parents?",
+      "parants?",
+      "child\\s+name",
+      "child",
+      "session\\s+no\\.?",
+      "sesson\\s+no\\.?",
+      "session",
+      "sesson",
+      "sess",
+      "mode\\s+of\\s+transportation",
+      "mode\\s+of\\s+transport",
+      "mode",
+      "cost\\s*\\(?amount\\)?",
+      "amount",
+      "amout",
+      "cost",
+      "location",
+      "locaton",
+      "loc",
+      "travelling\\s+proof",
+      "proof\\s+remark",
+      "proof",
+      "action",
+      "acton",
+      "remark",
+      "remak",
+      "reason",
+      "note",
+      "cancelled",
+      "canceled"
+    ].join("|");
+
+    function buildLabeledFieldRegex(labelPattern) {
+      return new RegExp(
+        `(?:^|\\s)(?:${labelPattern})\\s*[:\\-]?\\s*(.+?)(?=\\s+(?:${FIELD_BOUNDARY_KEYWORDS})(?:\\s*[:\\-]|\\s|$)|$)`,
+        "i"
+      );
+    }
+
+    function polishRemarkText(rawNote, isCancelledFlag) {
+      let note = String(rawNote || "").trim().replace(/^[.:\-\s]+|[.\s]+$/g, "");
+      const lower = note.toLowerCase();
+
+      if (!note && isCancelledFlag) {
+        return "Coach attended the session, but it had to be cancelled.";
+      }
+      if (!note) return "";
+
+      if (/\bsleeping\b/.test(lower)) {
+        if (isCancelledFlag) {
+          return "Coach attended the session, but it had to be cancelled because the child was sleeping at that time.";
+        }
+        return "Coach attended the session, but it could not be conducted as the child was sleeping at that time.";
+      }
+      if (/\b(sleepy|not engaged|unengaged)\b/.test(lower)) {
+        return "Coach attended the session, but it had to be cancelled because the child was feeling sleepy and could not stay engaged.";
+      }
+      if (/\b(child\s+(?:was\s+)?not\s+available|child\s+unavailable|not\s+at\s+home)\b/.test(lower)) {
+        return "Coach attended the session, but it could not be conducted as the child was unavailable.";
+      }
+      if (/\b(parent\s+(?:was\s+)?not\s+available|parent\s+unavailable)\b/.test(lower)) {
+        return "Coach attended the session, but it could not be conducted as the parent was unavailable.";
+      }
+      if (/\breschedul(e|ed|ing)\b/.test(lower)) {
+        return "Coach attended the session, and it was rescheduled at the parent's request.";
+      }
+
+      let cleaned = note
+        .replace(/\bi\b/g, "I")
+        .replace(/\bchild\s+was\s+sleep\b/gi, "child was sleeping")
+        .replace(/\bhe\s+was\s+sleep\b/gi, "he was sleeping")
+        .replace(/\bshe\s+was\s+sleep\b/gi, "she was sleeping")
+        .replace(/\s+/g, " ")
+        .trim();
+
+      cleaned = cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+      if (!/[.!?]$/.test(cleaned)) cleaned += ".";
+      return cleaned;
+    }
+
+    function normalizeLocationName(rawLoc) {
+      let loc = toTitleCase(String(rawLoc || "").trim().replace(/\s+/g, " "));
+      loc = loc.replace(/\bDombivali\b/gi, "Dombivli");
+      if (/^runwal\s+garden\s+dombivli\s+east$/i.test(loc)) return "Runwal Garden, Dombivli East";
+      if (/^runwal\s+garden\s+dombivli$/i.test(loc)) return "Runwal Garden, Dombivli";
+      if (/^kalyan\s+west\s+pisavli\s+village$/i.test(loc)) return "Kalyan West, Pisavli Village";
+      return loc;
+    }
+
+    function normalizeTimeString(rawTime) {
+      const m = String(rawTime || "").trim().match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)?$/i);
+      if (!m) return rawTime;
+      let hr = parseInt(m[1], 10);
+      const min = m[2] ? m[2] : "00";
+      let mer = (m[3] || "").toUpperCase();
+      if (!mer) {
+        if (hr >= 12) {
+          mer = "PM";
+          if (hr > 12) hr -= 12;
+        } else {
+          mer = "AM";
+        }
+      }
+      return `${hr}:${min} ${mer}`;
+    }
+
+    function parseNaturalPrompt(rawText) {
+      const lines = rawText
+        .split(/\n+/)
+        .map(l => l.trim())
+        .filter(Boolean);
+
+      const createdEntries = [];
+      const currentYear = new Date().getFullYear();
+
+      for (const line of lines) {
+        let formattedDate = "";
+        let workingText = line;
+
+        const dmyRegex = /\b(?:date\s*[:\-]?\s*)?(\d{1,2})\s*[-\/]?\s*(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s*[-\/]?\s*(\d{2,4})?\b/i;
+        const numDateRegex = /\b(?:date\s*[:\-]?\s*)?(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})\b/i;
+        const mdyRegex = /\b(?:date\s*[:\-]?\s*)?(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s*(\d{2,4}))?\b/i;
+
+        let dateMatch = workingText.match(dmyRegex);
+        if (dateMatch) {
+          const d = parseInt(dateMatch[1], 10);
+          const monIdx = MONTH_MAP[dateMatch[2].toLowerCase()] ?? 0;
+          let y = dateMatch[3] ? parseInt(dateMatch[3], 10) : currentYear;
+          if (y > 2000) y = y % 100;
+          formattedDate = `${d}-${MONTHS[monIdx]}-${String(y).padStart(2, "0")}`;
+          workingText = workingText.replace(dateMatch[0], " ");
+        } else if ((dateMatch = workingText.match(numDateRegex))) {
+          const d = parseInt(dateMatch[1], 10);
+          const monIdx = Math.max(0, Math.min(11, parseInt(dateMatch[2], 10) - 1));
+          let y = parseInt(dateMatch[3], 10);
+          if (y > 2000) y = y % 100;
+          formattedDate = `${d}-${MONTHS[monIdx]}-${String(y).padStart(2, "0")}`;
+          workingText = workingText.replace(dateMatch[0], " ");
+        } else if ((dateMatch = workingText.match(mdyRegex))) {
+          const monIdx = MONTH_MAP[dateMatch[1].toLowerCase()] ?? 0;
+          const d = parseInt(dateMatch[2], 10);
+          let y = dateMatch[3] ? parseInt(dateMatch[3], 10) : currentYear;
+          if (y > 2000) y = y % 100;
+          formattedDate = `${d}-${MONTHS[monIdx]}-${String(y).padStart(2, "0")}`;
+          workingText = workingText.replace(dateMatch[0], " ");
+        } else if (appState.entries.length > 0) {
+          formattedDate = appState.entries[appState.entries.length - 1].date;
+        } else {
+          const now = new Date();
+          formattedDate = `${now.getDate()}-${MONTHS[now.getMonth()]}-${String(now.getFullYear() % 100).padStart(2, "0")}`;
+        }
+
+        const hasActionClause = /\b(?:action|acton|remark|remak|reason|note|travelling\s+proof|proof)\b/i.test(workingText);
+        const segments = hasActionClause ? [workingText] : workingText.split(/\s+and\s+/i);
+
+        for (const seg of segments) {
+          const entry = parseSingleSegment(seg, formattedDate);
+          if (entry) createdEntries.push(entry);
+        }
+      }
+
+      return createdEntries;
+    }
+
+    function parseSingleSegment(segText, formattedDate) {
+      let text = " " + segText.trim().replace(/\s+/g, " ") + " ";
+
+      let rawRemark = "";
+      const remarkMatch = text.match(
+        /(?:^|\s)(?:travelling\s+proof|proof\s+remark|action|acton|remark|remak|reason|note)\s*[:\-]?\s*(.+?)(?=\s+(?:date|time|track|trak|parents?|parants?|child|session|sesson|mode|amount|amout|cost|location|locaton|loc)(?:\s*[:\-]|\\s|$)|$)/i
+      );
+      if (remarkMatch) {
+        rawRemark = remarkMatch[1].trim();
+        text = text.replace(remarkMatch[0], " ");
+      }
+
+      const isCancelled = /\b(cancel|cancelled|canceled|sleepy|sleeping|not engaged|unavailable)\b/i.test(text + " " + rawRemark);
+      const keepSessionBlank = /\b(keep\s+session\s+(?:collum|coloum|column\s+)?blank|session\s+blank|no\s+session)\b/i.test(text);
+      text = text.replace(/\b(keep\s+session\s+(?:collum|coloum|column\s+)?blank|session\s+blank|no\s+session)\b/gi, " ");
+
+      let explicitParent = "";
+      const parentMatch = text.match(buildLabeledFieldRegex("parents?\\s+name|parants?\\s+name|parents?|parants?"));
+      if (parentMatch) {
+        explicitParent = toTitleCase(parentMatch[1].trim());
+        text = text.replace(parentMatch[0], " ");
+      }
+
+      let explicitChild = "";
+      const childMatch = text.match(buildLabeledFieldRegex("child\\s+name|child"));
+      if (childMatch) {
+        explicitChild = toTitleCase(childMatch[1].trim());
+        text = text.replace(childMatch[0], " ");
+      }
+
+      let explicitTrack = "";
+      const trackMatch = text.match(buildLabeledFieldRegex("track\\s+name|trak\\s+name|track|trak"));
+      if (trackMatch) {
+        explicitTrack = toTitleCase(trackMatch[1].trim());
+        text = text.replace(trackMatch[0], " ");
+      } else {
+        const standaloneTrack = text.match(/\b(pre-nursery\s*m3|cradle-starter|toddler\s*t3|toddler|infant)\b/i);
+        if (standaloneTrack) {
+          explicitTrack = toTitleCase(standaloneTrack[1].trim());
+          text = text.replace(standaloneTrack[0], " ");
+        }
+      }
+
+      let explicitMode = "";
+      const modeMatch = text.match(buildLabeledFieldRegex("mode\\s+of\\s+transportation|mode\\s+of\\s+transport|mode"));
+      if (modeMatch) {
+        explicitMode = toTitleCase(modeMatch[1].trim());
+        text = text.replace(modeMatch[0], " ");
+      } else {
+        const standaloneMode = text.match(/\b(?:by\s+)?(auto|cab|uber|rapido|ola|train|bus|metro)\b/i);
+        if (standaloneMode) {
+          explicitMode = toTitleCase(standaloneMode[1].trim());
+          text = text.replace(standaloneMode[0], " ");
+        }
+      }
+
+      let explicitLocation = "";
+      const locMatch = text.match(buildLabeledFieldRegex("location|locaton|loc"));
+      if (locMatch) {
+        explicitLocation = normalizeLocationName(locMatch[1]);
+        text = text.replace(locMatch[0], " ");
+      } else {
+        const knownLocRegex = /\b(runwal\s+garden(?:,?\s*dombiv[li]i(?:\s+east)?)?|kalyan\s+west(?:,?\s*pisavli\s+village)?|pisavli\s+village|dombiv[li]i\s+east|mulund|thane)\b/i;
+        const knownLocMatch = text.match(knownLocRegex);
+        if (knownLocMatch) {
+          explicitLocation = normalizeLocationName(knownLocMatch[1]);
+          text = text.replace(knownLocMatch[0], " ");
+        }
+      }
+
+      let explicitTime = "";
+      const labeledTimeMatch = text.match(/\btime\s*[:\-]?\s*(\d{1,2}(?::\d{2})?\s*(?:am|pm)?)\b/i);
+      if (labeledTimeMatch) {
+        explicitTime = normalizeTimeString(labeledTimeMatch[1]);
+        text = text.replace(labeledTimeMatch[0], " ");
+      } else {
+        const bareTimeMatch = text.match(/\b(?:at\s+)?(\d{1,2}(?::\d{2})?\s*(?:am|pm))\b/i);
+        if (bareTimeMatch) {
+          explicitTime = normalizeTimeString(bareTimeMatch[1]);
+          text = text.replace(bareTimeMatch[0], " ");
+        }
+      }
+
+      let cost = null;
+      const amtMatch = text.match(/\b(?:cost\s*\(?amount\)?|amount|amout|cost|rs\.?|₹)\s*[:\-]?\s*(\d+(?:\.\d+)?)\b/i);
+      if (amtMatch) {
+        cost = Math.round(parseFloat(amtMatch[1]));
+        text = text.replace(amtMatch[0], " ");
+      }
+
+      let sessionNo = null;
+      const sessMatch = text.match(/\b(?:session\s+no\.?|sesson\s+no\.?|session|sesson|sess)\s*[:\-]?\s*(starter|\d+)\b/i);
+      if (sessMatch) {
+        sessionNo = toTitleCase(sessMatch[1]);
+        text = text.replace(sessMatch[0], " ");
+      }
+
+      const remainingNums = [...text.matchAll(/\b(\d+)\b/g)].map(m => parseInt(m[1], 10));
+      if (cost === null && sessionNo === null) {
+        if (remainingNums.length >= 2) {
+          sessionNo = String(remainingNums[0]);
+          cost = remainingNums[1];
+        } else if (remainingNums.length === 1) {
+          cost = remainingNums[0];
+          if (isCancelled || keepSessionBlank) sessionNo = "";
+        }
+      } else if (cost === null && remainingNums.length >= 1) {
+        cost = remainingNums[remainingNums.length - 1];
+      } else if (sessionNo === null && !isCancelled && !keepSessionBlank && remainingNums.length >= 1) {
+        sessionNo = String(remainingNums[0]);
+      }
+
+      let matchedPreset = null;
+      const sortedPresets = [...appState.presets].sort((a, b) => b.child.length - a.child.length);
+      const searchTarget = (explicitChild || text).toLowerCase();
+      for (const p of sortedPresets) {
+        const firstName = p.child.split(/\s+/)[0].toLowerCase();
+        const fullName = p.child.toLowerCase();
+        if (searchTarget.includes(fullName) || new RegExp(`\\b${escapeRegExp(firstName)}\\b`, "i").test(searchTarget)) {
+          matchedPreset = p;
+          break;
+        }
+      }
+
+      let childName = explicitChild || (matchedPreset ? matchedPreset.child : "");
+      if (!childName) {
+        const cleanedName = text
+          .replace(new RegExp(`\\b(${FIELD_BOUNDARY_KEYWORDS})\\b`, "gi"), " ")
+          .replace(/\b(rest|all|same|as|before|previous|which|was|on|the|is|for|there|of|cancel|cancelled|canceled|sleepy|sleeping|at|that|he|she|it|in|to|from)\b/gi, " ")
+          .replace(/\d+/g, " ")
+          .replace(/[^a-zA-Z\s]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+        childName = cleanedName ? toTitleCase(cleanedName) : "Student";
+      }
+
+      if (cost === null) {
+        const prevSameChild = [...appState.entries].reverse().find(e => e.child.toLowerCase() === childName.toLowerCase());
+        cost = prevSameChild ? prevSameChild.cost : 0;
+      }
+
+      if (sessionNo === null) {
+        if (isCancelled || keepSessionBlank) {
+          sessionNo = "";
+        } else {
+          const prevSameChild = [...appState.entries].reverse().find(e => e.child.toLowerCase() === childName.toLowerCase() && /^\d+$/.test(String(e.session)));
+          sessionNo = prevSameChild ? String(parseInt(prevSameChild.session, 10) + 1) : "1";
+        }
+      }
+
+      const finalRemark = polishRemarkText(rawRemark, isCancelled);
+
+      return {
+        id: uid("row"),
+        date: formattedDate,
+        time: explicitTime || (matchedPreset ? matchedPreset.time : "11:00 AM"),
+        track: explicitTrack || (matchedPreset ? matchedPreset.track : "Infant"),
+        parent: explicitParent || (matchedPreset ? matchedPreset.parent : ""),
+        child: childName,
+        session: (isCancelled || keepSessionBlank) && !sessMatch ? "" : sessionNo,
+        mode: explicitMode || (matchedPreset ? matchedPreset.mode : "Auto"),
+        cost: cost,
+        location: explicitLocation || (matchedPreset ? matchedPreset.location : "Dombivli East"),
+        remark: finalRemark
+      };
+    }
+
+    function toTitleCase(str) {
+      return str.replace(/\w\S*/g, w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
+    }
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    /* ==========================================================================
+       4. UI RENDERING (TABLE, PRESETS, PROOFS, TOTALS)
+       ========================================================================== */
+    function renderAll() {
+      document.getElementById("billingPeriodInput").value = appState.billingPeriod;
+      renderQuickStudentChips();
+      renderEntriesTable();
+      renderPresetsGrid();
+      renderProofsGrid();
+      updateSummaryStats();
+    }
+
+    function getTodayShortDate() {
+      const now = new Date();
+      return `${now.getDate()}-${MONTHS[now.getMonth()]}-${String(now.getFullYear() % 100).padStart(2, "0")}`;
+    }
+
+    function openQuickAddFromPreset(presetId) {
+      const p = appState.presets.find(x => x.id === presetId);
+      if (!p) return;
+
+      const prevRows = appState.entries.filter(e => e.child.toLowerCase() === p.child.toLowerCase());
+      const lastRow = prevRows[prevRows.length - 1];
+      let nextSession = "1";
+      if (lastRow && /^\d+$/.test(String(lastRow.session))) {
+        nextSession = String(parseInt(lastRow.session, 10) + 1);
+      } else if (lastRow && lastRow.session) {
+        nextSession = lastRow.session;
+      }
+
+      document.getElementById("rowModalTitle").textContent = `Quick Add Session — ${p.child}`;
+      document.getElementById("editRowId").value = "";
+      document.getElementById("fieldDate").value = getTodayShortDate();
+      document.getElementById("fieldTime").value = p.time || "11:00 AM";
+      document.getElementById("fieldChild").value = p.child;
+      document.getElementById("fieldParent").value = p.parent || "";
+      document.getElementById("fieldTrack").value = p.track || "Infant";
+      document.getElementById("fieldSession").value = nextSession;
+      document.getElementById("fieldMode").value = p.mode || "Auto";
+      document.getElementById("fieldCost").value = lastRow ? lastRow.cost : "";
+      document.getElementById("fieldLocation").value = p.location || "";
+      document.getElementById("fieldRemark").value = "";
+      openModal("rowModalBackdrop");
+      setTimeout(() => document.getElementById("fieldCost").focus(), 60);
+    }
+
+    function insertPresetIntoPrompt(presetId) {
+      const p = appState.presets.find(x => x.id === presetId);
+      if (!p) return;
+
+      const prevRows = appState.entries.filter(e => e.child.toLowerCase() === p.child.toLowerCase());
+      const lastRow = prevRows[prevRows.length - 1];
+      const nextSession = (lastRow && /^\d+$/.test(String(lastRow.session)))
+        ? String(parseInt(lastRow.session, 10) + 1)
+        : "1";
+      const amtHint = lastRow && lastRow.cost ? ` amount ${lastRow.cost}` : " amount ";
+
+      const promptLine = `${getTodayShortDate().toLowerCase()} ${p.child.toLowerCase()} session ${nextSession}${amtHint}`;
+      const inp = document.getElementById("promptInput");
+      inp.value = inp.value.trim() ? inp.value.trim() + "\n" + promptLine : promptLine;
+
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach(panel => panel.classList.remove("active"));
+      document.querySelector('.tab-btn[data-tab="tabEntries"]').classList.add("active");
+      document.getElementById("tabEntries").classList.add("active");
+
+      inp.focus();
+      inp.setSelectionRange(inp.value.length, inp.value.length);
+      showToast(`Inserted ${p.child} into prompt — adjust session/amount and click Add!`);
+    }
+
+    function renderQuickStudentChips() {
+      const host = document.getElementById("quickStudentChips");
+      if (!host) return;
+      host.innerHTML = "";
+      appState.presets.forEach(p => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "student-quick-chip";
+        btn.dataset.quickPreset = p.id;
+        btn.title = `${p.track} • ${p.time} • ${p.location}`;
+        btn.innerHTML = `+ ${escapeHtml(p.child)} <span style="opacity: 0.65; font-weight: 500;">(${escapeHtml(p.location.split(",")[0])})</span>`;
+        host.appendChild(btn);
+      });
+    }
+
+    function updateSummaryStats() {
+      const total = appState.entries.reduce((sum, r) => sum + (Number(r.cost) || 0), 0);
+      const formatted = "₹" + total.toLocaleString("en-IN");
+      document.getElementById("statCount").textContent = appState.entries.length;
+      document.getElementById("statTotal").textContent = formatted;
+      document.getElementById("tableFooterTotal").textContent = formatted;
+      document.getElementById("badgeEntries").textContent = appState.entries.length;
+      document.getElementById("badgePresets").textContent = appState.presets.length;
+
+      let totalProofs = 0;
+      Object.values(appState.proofs).forEach(p => {
+        if ((p.images && p.images.length) || (p.driveLink && p.driveLink.trim())) totalProofs++;
+      });
+      document.getElementById("badgeProofs").textContent = totalProofs;
+    }
+
+    function renderEntriesTable() {
+      const tbody = document.getElementById("entriesTbody");
+      tbody.innerHTML = "";
+      const proofAssignments = computeFirstLocationProofAssignments();
+
+      if (appState.entries.length === 0) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td colspan="11" class="center" style="padding: 28px; color: var(--text-muted);">No sessions logged yet. Type a prompt above or click <strong>+ Add Row Manually</strong>.</td>`;
+        tbody.appendChild(tr);
+        return;
+      }
+
+      appState.entries.forEach((row) => {
+        const tr = document.createElement("tr");
+        const autoProof = proofAssignments[row.id];
+
+        let proofCellHtml = "";
+        if (row.remark && row.remark.trim()) {
+          proofCellHtml = `<span class="remark-text">${escapeHtml(row.remark)}</span>`;
+        } else if (autoProof) {
+          const tag = autoProof.hasImages
+            ? `View ${autoProof.label} Proof (${autoProof.imageCount} img)`
+            : `View ${autoProof.label} Link`;
+          proofCellHtml = `<button type="button" class="proof-badge" data-jump-proof="${escapeHtml(autoProof.key)}">📎 ${escapeHtml(tag)}</button>`;
+        } else {
+          proofCellHtml = `<span style="color: #cbd5e1;">—</span>`;
+        }
+
+        tr.innerHTML = `
+          <td class="center" style="white-space: nowrap; font-weight: 500;">${escapeHtml(row.date)}</td>
+          <td class="center" style="white-space: nowrap;">${escapeHtml(row.time)}</td>
+          <td>${escapeHtml(row.track)}</td>
+          <td>${escapeHtml(row.parent)}</td>
+          <td style="font-weight: 600;">${escapeHtml(row.child)}</td>
+          <td class="center">${escapeHtml(row.session)}</td>
+          <td class="center">${escapeHtml(row.mode)}</td>
+          <td class="right amount-cell">₹${(Number(row.cost) || 0).toLocaleString("en-IN")}</td>
+          <td>${escapeHtml(row.location)}</td>
+          <td>${proofCellHtml}</td>
+          <td class="center" style="white-space: nowrap;">
+            <button type="button" class="btn btn-ghost btn-sm" data-edit-row="${row.id}" title="Edit row">Edit</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-dup-row="${row.id}" title="Duplicate row">Copy</button>
+            <button type="button" class="btn btn-danger-ghost btn-sm" data-del-row="${row.id}" title="Delete row">✕</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderPresetsGrid() {
+      const grid = document.getElementById("presetsGrid");
+      grid.innerHTML = "";
+      appState.presets.forEach(p => {
+        const div = document.createElement("div");
+        div.className = "preset-card";
+        div.dataset.cardPreset = p.id;
+        div.title = "Click to Quick Add a session for " + p.child;
+        div.innerHTML = `
+          <div>
+            <div class="preset-card-top">
+              <span class="preset-name">${escapeHtml(p.child)}</span>
+              <span style="font-size: 0.74rem; background: var(--navy-100); padding: 2px 8px; border-radius: 999px; font-weight: 600;">${escapeHtml(p.track)}</span>
+            </div>
+            <div class="preset-meta" style="margin-top: 8px;">
+              <span><strong>Time:</strong> ${escapeHtml(p.time)} &bull; <strong>Mode:</strong> ${escapeHtml(p.mode)}</span>
+              <span><strong>Parent:</strong> ${p.parent ? escapeHtml(p.parent) : "<em>(blank)</em>"}</span>
+              <span><strong>Location:</strong> ${escapeHtml(p.location)}</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-light); padding-top: 10px;">
+            <div style="display: flex; gap: 6px;">
+              <button type="button" class="btn btn-primary btn-sm" data-use-preset="${p.id}">+ Quick Add Entry</button>
+              <button type="button" class="btn btn-outline btn-sm" data-prompt-preset="${p.id}">Insert into Prompt</button>
+            </div>
+            <div style="display: flex; gap: 4px;">
+              <button type="button" class="btn btn-ghost btn-sm" data-edit-preset="${p.id}">Edit Preset</button>
+              <button type="button" class="btn btn-danger-ghost btn-sm" data-del-preset="${p.id}">Delete</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(div);
+      });
+    }
+
+    function renderProofsGrid() {
+      const grid = document.getElementById("proofsGrid");
+      grid.innerHTML = "";
+      Object.entries(appState.proofs).forEach(([key, proof]) => {
+        const card = document.createElement("div");
+        card.className = "proof-card";
+        const imgsHtml = (proof.images || []).map((img, idx) => `
+          <div class="proof-thumb-item">
+            <img src="${img.dataUrl}" alt="${escapeHtml(img.name)}" />
+            <button type="button" class="proof-thumb-del" data-del-proof-img="${escapeHtml(key)}|${idx}" title="Remove image">✕</button>
+          </div>
+        `).join("");
+
+        card.innerHTML = `
+          <div class="proof-card-header">
+            <span>📍 ${escapeHtml(proof.label || key)}</span>
+            <span style="font-size: 0.74rem; font-weight: 500; color: #cbd5e1;">${(proof.images || []).length} image(s)</span>
+          </div>
+          <div class="proof-card-body">
+            <div class="form-group">
+              <label>Google Drive / PDF Proof Link (optional)</label>
+              <input type="text" data-proof-link="${escapeHtml(key)}" value="${escapeHtml(proof.driveLink || "")}" placeholder="https://drive.google.com/file/d/..." />
+            </div>
+            <div>
+              <label style="font-size: 0.78rem; font-weight: 600; color: var(--navy-700); display: block; margin-bottom: 6px;">Receipt Images (Embedded in Excel Proofs Sheet)</label>
+              <div class="proof-thumbs">${imgsHtml}</div>
+              <div style="margin-top: 8px; display: flex; gap: 8px; align-items: center;">
+                <label class="btn btn-outline btn-sm" style="cursor: pointer;">
+                  + Upload Receipt Images
+                  <input type="file" accept="image/*" multiple data-upload-proof="${escapeHtml(key)}" style="display: none;" />
+                </label>
+                <button type="button" class="btn btn-danger-ghost btn-sm" data-del-proof-loc="${escapeHtml(key)}">Remove Location</button>
+              </div>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* ==========================================================================
+       5. IMAGE COMPRESSION FOR EMBEDDED EXCEL PROOFS
+       ========================================================================== */
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 920;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+            resolve({ name: file.name, dataUrl, width: w, height: h });
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    /* ==========================================================================
+       6. ZERO-DEPENDENCY STYLISH .XLSX (OPENXML ZIP) GENERATOR WITH EMBEDDED IMAGES
+       ========================================================================== */
+    function generateAndDownloadXlsx() {
+      if (appState.entries.length === 0) {
+        showToast("Add at least one row before downloading Excel.", true);
+        return;
+      }
+
+      const proofAssignments = computeFirstLocationProofAssignments();
+      const locationsWithImages = [];
+      const locationProofTargetCell = {};
+
+      let currentProofRow = 2;
+      Object.entries(appState.proofs).forEach(([key, proof]) => {
+        const hasImgs = proof.images && proof.images.length > 0;
+        const hasLink = proof.driveLink && proof.driveLink.trim() !== "";
+        if (hasImgs || hasLink) {
+          locationProofTargetCell[key] = `Proofs!A${currentProofRow}`;
+          locationsWithImages.push({
+            key,
+            label: proof.label || key,
+            driveLink: (proof.driveLink || "").trim(),
+            images: proof.images || [],
+            startRow: currentProofRow
+          });
+          currentProofRow += hasImgs ? 26 : 4;
+        }
+      });
+
+      const hasProofsSheet = locationsWithImages.length > 0;
+
+      const sharedStrings = [];
+      const sharedStringMap = new Map();
+      function sIdx(str) {
+        const s = String(str ?? "");
+        if (sharedStringMap.has(s)) return sharedStringMap.get(s);
+        const idx = sharedStrings.length;
+        sharedStrings.push(s);
+        sharedStringMap.set(s, idx);
+        return idx;
+      }
+
+      function colLetter(n) {
+        let s = "";
+        while (n > 0) {
+          const m = (n - 1) % 26;
+          s = String.fromCharCode(65 + m) + s;
+          n = Math.floor((n - 1) / 26);
+        }
+        return s;
+      }
+
+      function xmlEsc(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&apos;");
+      }
+
+      const headers = [
+        "Date of the session / Day",
+        "Time of the session",
+        "Track name",
+        "Parents Name",
+        "Child name",
+        "Session No.",
+        "Mode of transportation",
+        "Cost (Amount)",
+        "Location",
+        "Travelling proof"
+      ];
+
+      let sheet1RowsXml = "";
+      const hyperlinksXml = [];
+      const sheetRels = [];
+      let relCounter = 1;
+
+      const bannerIdx = sIdx(appState.billingPeriod);
+      sheet1RowsXml += `<row r="1" ht="30" customHeight="1">`;
+      sheet1RowsXml += `<c r="A1" t="s" s="1"><v>${bannerIdx}</v></c>`;
+      for (let c = 2; c <= 10; c++) {
+        sheet1RowsXml += `<c r="${colLetter(c)}1" s="1"/>`;
+      }
+      sheet1RowsXml += `</row>`;
+
+      sheet1RowsXml += `<row r="2" ht="26" customHeight="1">`;
+      headers.forEach((h, i) => {
+        const ref = `${colLetter(i + 1)}2`;
+        sheet1RowsXml += `<c r="${ref}" t="s" s="2"><v>${sIdx(h)}</v></c>`;
+      });
+      sheet1RowsXml += `</row>`;
+
+      appState.entries.forEach((entry, idx) => {
+        const rNum = idx + 3;
+        const isEven = idx % 2 === 1;
+        const sCenter = isEven ? 4 : 3;
+        const sLeft = isEven ? 6 : 5;
+        const sCurr = isEven ? 8 : 7;
+        const sLink = isEven ? 10 : 9;
+
+        const autoProof = proofAssignments[entry.id];
+        let proofText = "";
+        let proofStyle = sLeft;
+
+        if (entry.remark && entry.remark.trim()) {
+          proofText = entry.remark.trim();
+        } else if (autoProof) {
+          proofText = `View ${autoProof.label} Proof`;
+          proofStyle = sLink;
+          const cellRef = `J${rNum}`;
+          if (autoProof.hasImages && locationProofTargetCell[autoProof.key]) {
+            hyperlinksXml.push(`<hyperlink ref="${cellRef}" location="${xmlEsc(locationProofTargetCell[autoProof.key])}" display="${xmlEsc(proofText)}"/>`);
+          } else if (autoProof.driveLink) {
+            const rId = `rId${relCounter++}`;
+            sheetRels.push(`<Relationship Id="${rId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="${xmlEsc(autoProof.driveLink)}" TargetMode="External"/>`);
+            hyperlinksXml.push(`<hyperlink ref="${cellRef}" r:id="${rId}" display="${xmlEsc(proofText)}"/>`);
+          } else if (locationProofTargetCell[autoProof.key]) {
+            hyperlinksXml.push(`<hyperlink ref="${cellRef}" location="${xmlEsc(locationProofTargetCell[autoProof.key])}" display="${xmlEsc(proofText)}"/>`);
+          }
+        }
+
+        const sessStr = String(entry.session ?? "").trim();
+        const isSessNum = /^\d+$/.test(sessStr);
+
+        sheet1RowsXml += `<row r="${rNum}" ht="22" customHeight="1">`;
+        sheet1RowsXml += `<c r="A${rNum}" t="s" s="${sCenter}"><v>${sIdx(entry.date)}</v></c>`;
+        sheet1RowsXml += `<c r="B${rNum}" t="s" s="${sCenter}"><v>${sIdx(entry.time)}</v></c>`;
+        sheet1RowsXml += `<c r="C${rNum}" t="s" s="${sLeft}"><v>${sIdx(entry.track)}</v></c>`;
+        sheet1RowsXml += `<c r="D${rNum}" t="s" s="${sLeft}"><v>${sIdx(entry.parent)}</v></c>`;
+        sheet1RowsXml += `<c r="E${rNum}" t="s" s="${sLeft}"><v>${sIdx(entry.child)}</v></c>`;
+        if (isSessNum) {
+          sheet1RowsXml += `<c r="F${rNum}" s="${sCenter}"><v>${Number(sessStr)}</v></c>`;
+        } else {
+          sheet1RowsXml += `<c r="F${rNum}" t="s" s="${sCenter}"><v>${sIdx(sessStr)}</v></c>`;
+        }
+        sheet1RowsXml += `<c r="G${rNum}" t="s" s="${sCenter}"><v>${sIdx(entry.mode)}</v></c>`;
+        sheet1RowsXml += `<c r="H${rNum}" s="${sCurr}"><v>${Number(entry.cost) || 0}</v></c>`;
+        sheet1RowsXml += `<c r="I${rNum}" t="s" s="${sLeft}"><v>${sIdx(entry.location)}</v></c>`;
+        sheet1RowsXml += `<c r="J${rNum}" t="s" s="${proofStyle}"><v>${sIdx(proofText)}</v></c>`;
+        sheet1RowsXml += `</row>`;
+      });
+
+      const lastDataRow = appState.entries.length + 2;
+      const totalRow = lastDataRow + 1;
+      const totalSumVal = appState.entries.reduce((acc, r) => acc + (Number(r.cost) || 0), 0);
+
+      sheet1RowsXml += `<row r="${totalRow}" ht="25" customHeight="1">`;
+      sheet1RowsXml += `<c r="A${totalRow}" t="s" s="11"><v>${sIdx("TOTAL TRAVELLING EXPENSE")}</v></c>`;
+      for (let c = 2; c <= 7; c++) {
+        sheet1RowsXml += `<c r="${colLetter(c)}${totalRow}" s="11"/>`;
+      }
+      sheet1RowsXml += `<c r="H${totalRow}" s="12"><f>SUM(H3:H${lastDataRow})</f><v>${totalSumVal}</v></c>`;
+      sheet1RowsXml += `<c r="I${totalRow}" s="11"/>`;
+      sheet1RowsXml += `<c r="J${totalRow}" s="11"/>`;
+      sheet1RowsXml += `</row>`;
+
+      const sheet1Xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheetViews>
+    <sheetView workbookViewId="0">
+      <pane ySplit="2" topLeftCell="A3" activePane="bottomLeft" state="frozen"/>
+    </sheetView>
+  </sheetViews>
+  <sheetFormatPr defaultRowHeight="21"/>
+  <cols>
+    <col min="1" max="1" width="22" customWidth="1"/>
+    <col min="2" max="2" width="17" customWidth="1"/>
+    <col min="3" max="3" width="18" customWidth="1"/>
+    <col min="4" max="4" width="18" customWidth="1"/>
+    <col min="5" max="5" width="21" customWidth="1"/>
+    <col min="6" max="6" width="13" customWidth="1"/>
+    <col min="7" max="7" width="22" customWidth="1"/>
+    <col min="8" max="8" width="16" customWidth="1"/>
+    <col min="9" max="9" width="28" customWidth="1"/>
+    <col min="10" max="10" width="38" customWidth="1"/>
+  </cols>
+  <sheetData>${sheet1RowsXml}</sheetData>
+  <mergeCells count="2">
+    <mergeCell ref="A1:J1"/>
+    <mergeCell ref="A${totalRow}:G${totalRow}"/>
+  </mergeCells>
+  ${hyperlinksXml.length ? `<hyperlinks>${hyperlinksXml.join("")}</hyperlinks>` : ""}
+  <pageSetup paperSize="9" orientation="landscape"/>
+</worksheet>`;
+
+      let sheet2Xml = "";
+      let drawingXml = "";
+      let drawingRelsXml = "";
+      let sheet2RelsXml = "";
+      const mediaFiles = [];
+
+      if (hasProofsSheet) {
+        let s2Rows = "";
+        const s2Links = [];
+        const s2RelsList = [];
+        let s2RelId = 1;
+        const anchors = [];
+        let imgCounter = 1;
+
+        locationsWithImages.forEach(locBlock => {
+          const rHeader = locBlock.startRow;
+          s2Rows += `<row r="${rHeader}" ht="26" customHeight="1">`;
+          s2Rows += `<c r="A${rHeader}" t="s" s="1"><v>${sIdx("LOCATION PROOF: " + locBlock.label.toUpperCase())}</v></c>`;
+          for (let c = 2; c <= 8; c++) s2Rows += `<c r="${colLetter(c)}${rHeader}" s="1"/>`;
+          s2Rows += `</row>`;
+
+          const rSub = rHeader + 1;
+          s2Rows += `<row r="${rSub}" ht="21" customHeight="1">`;
+          s2Rows += `<c r="A${rSub}" t="s" s="9"><v>${sIdx("← Back to Travel Expense Sheet")}</v></c>`;
+          s2Links.push(`<hyperlink ref="A${rSub}" location="'Travel Expenses'!A1" display="Back to Travel Expense Sheet"/>`);
+
+          if (locBlock.driveLink) {
+            const rId = `rId${s2RelId++}`;
+            s2RelsList.push(`<Relationship Id="${rId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="${xmlEsc(locBlock.driveLink)}" TargetMode="External"/>`);
+            s2Rows += `<c r="D${rSub}" t="s" s="9"><v>${sIdx("Open Google Drive PDF / Folder Link")}</v></c>`;
+            s2Links.push(`<hyperlink ref="D${rSub}" r:id="${rId}" display="Open Google Drive PDF / Folder Link"/>`);
+          }
+          s2Rows += `</row>`;
+
+          locBlock.images.forEach((imgObj, iIdx) => {
+            const mediaName = `image${imgCounter}.jpg`;
+            const drawRelId = `rId${imgCounter}`;
+            imgCounter++;
+
+            const base64Data = imgObj.dataUrl.split(",")[1];
+            mediaFiles.push({ path: `xl/media/${mediaName}`, bytes: base64ToUint8Array(base64Data) });
+            drawingRelsXml += `<Relationship Id="${drawRelId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/${mediaName}"/>`;
+
+            const startCol = iIdx * 4;
+            const endCol = startCol + 3;
+            const startRowZeroBased = rHeader + 1;
+            const endRowZeroBased = startRowZeroBased + 22;
+
+            anchors.push(`
+              <xdr:twoCellAnchor editAs="oneCell">
+                <xdr:from><xdr:col>${startCol}</xdr:col><xdr:colOff>38100</xdr:colOff><xdr:row>${startRowZeroBased}</xdr:row><xdr:rowOff>38100</xdr:rowOff></xdr:from>
+                <xdr:to><xdr:col>${endCol}</xdr:col><xdr:colOff>571500</xdr:colOff><xdr:row>${endRowZeroBased}</xdr:row><xdr:rowOff>152400</xdr:rowOff></xdr:to>
+                <xdr:pic>
+                  <xdr:nvPicPr>
+                    <xdr:cNvPr id="${imgCounter + 10}" name="${xmlEsc(imgObj.name || mediaName)}"/>
+                    <xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr>
+                  </xdr:nvPicPr>
+                  <xdr:blipFill>
+                    <a:blip r:embed="${drawRelId}"/>
+                    <a:stretch><a:fillRect/></a:stretch>
+                  </xdr:blipFill>
+                  <xdr:spPr>
+                    <a:xfrm><a:off x="0" y="0"/><a:ext cx="2400000" cy="3200000"/></a:xfrm>
+                    <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                  </xdr:spPr>
+                </xdr:pic>
+                <xdr:clientData/>
+              </xdr:twoCellAnchor>
+            `);
+          });
+        });
+
+        const drawRelIdOnSheet = `rId${s2RelId++}`;
+        if (mediaFiles.length > 0) {
+          s2RelsList.push(`<Relationship Id="${drawRelIdOnSheet}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing" Target="../drawings/drawing1.xml"/>`);
+        }
+
+        const mergeList = locationsWithImages.map(b => `<mergeCell ref="A${b.startRow}:H${b.startRow}"/>`).join("");
+
+        sheet2Xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheetFormatPr defaultRowHeight="20"/>
+  <cols><col min="1" max="12" width="16" customWidth="1"/></cols>
+  <sheetData>${s2Rows}</sheetData>
+  <mergeCells count="${locationsWithImages.length}">${mergeList}</mergeCells>
+  ${s2Links.length ? `<hyperlinks>${s2Links.join("")}</hyperlinks>` : ""}
+  ${mediaFiles.length > 0 ? `<drawing r:id="${drawRelIdOnSheet}"/>` : ""}
+</worksheet>`;
+
+        if (s2RelsList.length > 0) {
+          sheet2RelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${s2RelsList.join("")}</Relationships>`;
+        }
+
+        if (mediaFiles.length > 0) {
+          drawingXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  ${anchors.join("")}
+</xdr:wsDr>`;
+          drawingRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${drawingRelsXml}</Relationships>`;
+        }
+      }
+
+      const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <numFmts count="1">
+    <numFmt numFmtId="164" formatCode="₹#,##0"/>
+  </numFmts>
+  <fonts count="6">
+    <font><sz val="11"/><color rgb="FF0F172A"/><name val="Calibri"/></font>
+    <font><b/><sz val="13"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>
+    <font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>
+    <font><b/><sz val="11"/><color rgb="FF0F172A"/><name val="Calibri"/></font>
+    <font><u/><sz val="11"/><color rgb="FF1D4ED8"/><name val="Calibri"/></font>
+    <font><b/><sz val="11"/><color rgb="FF065F46"/><name val="Calibri"/></font>
+  </fonts>
+  <fills count="6">
+    <fill><patternFill patternType="none"/></fill>
+    <fill><patternFill patternType="gray125"/></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF1E293B"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF334155"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFF8FAFC"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFE2E8F0"/></patternFill></fill>
+  </fills>
+  <borders count="3">
+    <border><left/><right/><top/><bottom/><diagonal/></border>
+    <border>
+      <left style="thin"><color rgb="FFCBD5E1"/></left>
+      <right style="thin"><color rgb="FFCBD5E1"/></right>
+      <top style="thin"><color rgb="FFCBD5E1"/></top>
+      <bottom style="thin"><color rgb="FFCBD5E1"/></bottom>
+    </border>
+    <border>
+      <left style="thin"><color rgb="FF94A3B8"/></left>
+      <right style="thin"><color rgb="FF94A3B8"/></right>
+      <top style="medium"><color rgb="FF1E293B"/></top>
+      <bottom style="double"><color rgb="FF1E293B"/></bottom>
+    </border>
+  </borders>
+  <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+  <cellXfs count="13">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+    <xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="2" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="4" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="4" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="164" fontId="3" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+    <xf numFmtId="164" fontId="3" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="4" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="4" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="3" fillId="5" borderId="2" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+    <xf numFmtId="164" fontId="5" fillId="5" borderId="2" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+  </cellXfs>
+</styleSheet>`;
+
+      const sharedStringsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" count="${sharedStrings.length}" uniqueCount="${sharedStrings.length}">
+  ${sharedStrings.map(s => `<si><t xml:space="preserve">${xmlEsc(s)}</t></si>`).join("")}
+</sst>`;
+
+      const workbookXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheets>
+    <sheet name="Travel Expenses" sheetId="1" r:id="rId1"/>
+    ${hasProofsSheet ? `<sheet name="Proofs" sheetId="2" r:id="rId2"/>` : ""}
+  </sheets>
+</workbook>`;
+
+      const workbookRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+  ${hasProofsSheet ? `<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/>` : ""}
+  <Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+  <Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings" Target="sharedStrings.xml"/>
+</Relationships>`;
+
+      const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`;
+
+      const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  ${mediaFiles.length > 0 ? `<Default Extension="jpg" ContentType="image/jpeg"/>` : ""}
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+  ${hasProofsSheet ? `<Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>` : ""}
+  ${mediaFiles.length > 0 ? `<Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>` : ""}
+  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+  <Override PartName="/xl/sharedStrings.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml"/>
+</Types>`;
+
+      const zipEntries = [
+        { name: "[Content_Types].xml", data: strToUint8Array(contentTypesXml) },
+        { name: "_rels/.rels", data: strToUint8Array(rootRelsXml) },
+        { name: "xl/workbook.xml", data: strToUint8Array(workbookXml) },
+        { name: "xl/_rels/workbook.xml.rels", data: strToUint8Array(workbookRelsXml) },
+        { name: "xl/styles.xml", data: strToUint8Array(stylesXml) },
+        { name: "xl/sharedStrings.xml", data: strToUint8Array(sharedStringsXml) },
+        { name: "xl/worksheets/sheet1.xml", data: strToUint8Array(sheet1Xml) }
+      ];
+
+      if (sheetRels.length > 0) {
+        const s1Rels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheetRels.join("")}</Relationships>`;
+        zipEntries.push({ name: "xl/worksheets/_rels/sheet1.xml.rels", data: strToUint8Array(s1Rels) });
+      }
+
+      if (hasProofsSheet) {
+        zipEntries.push({ name: "xl/worksheets/sheet2.xml", data: strToUint8Array(sheet2Xml) });
+        if (sheet2RelsXml) {
+          zipEntries.push({ name: "xl/worksheets/_rels/sheet2.xml.rels", data: strToUint8Array(sheet2RelsXml) });
+        }
+        if (mediaFiles.length > 0) {
+          zipEntries.push({ name: "xl/drawings/drawing1.xml", data: strToUint8Array(drawingXml) });
+          zipEntries.push({ name: "xl/drawings/_rels/drawing1.xml.rels", data: strToUint8Array(drawingRelsXml) });
+          mediaFiles.forEach(mf => zipEntries.push({ name: mf.path, data: mf.bytes }));
+        }
+      }
+
+      const zipBlob = buildZipBlob(zipEntries);
+      const safeName = appState.billingPeriod.replace(/[^a-zA-Z0-9]+/g, "_").replace(/^_|_$/g, "");
+      const fileName = `Travel_Expense_${safeName || "Sheet"}.xlsx`;
+
+      const url = URL.createObjectURL(zipBlob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        URL.revokeObjectURL(url);
+        a.remove();
+      }, 1000);
+
+      showToast(`Downloaded ${fileName} (${mediaFiles.length} embedded receipt image(s))!`);
+    }
+
+    function strToUint8Array(str) {
+      return new TextEncoder().encode(str);
+    }
+
+    function base64ToUint8Array(base64) {
+      const bin = atob(base64);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return arr;
+    }
+
+    const CRC32_TABLE = (() => {
+      const t = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+        t[i] = c;
+      }
+      return t;
+    })();
+
+    function crc32(bytes) {
+      let crc = 0xffffffff;
+      for (let i = 0; i < bytes.length; i++) {
+        crc = CRC32_TABLE[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+      }
+      return (crc ^ 0xffffffff) >>> 0;
+    }
+
+    function buildZipBlob(files) {
+      const localChunks = [];
+      const centralChunks = [];
+      let offset = 0;
+
+      for (const f of files) {
+        const nameBytes = strToUint8Array(f.name);
+        const data = f.data;
+        const crc = crc32(data);
+
+        const localHeader = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(localHeader.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true);
+        lv.setUint16(8, 0, true);
+        lv.setUint16(10, 0, true);
+        lv.setUint16(12, 0, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, data.length, true);
+        lv.setUint32(22, data.length, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lv.setUint16(28, 0, true);
+        localHeader.set(nameBytes, 30);
+
+        localChunks.push(localHeader, data);
+
+        const centralHeader = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(centralHeader.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, data.length, true);
+        cv.setUint32(24, data.length, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        centralHeader.set(nameBytes, 46);
+
+        centralChunks.push(centralHeader);
+        offset += localHeader.length + data.length;
+      }
+
+      const centralSize = centralChunks.reduce((s, c) => s + c.length, 0);
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, files.length, true);
+      ev.setUint16(10, files.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+
+      return new Blob([...localChunks, ...centralChunks, eocd], {
+        type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      });
+    }
+
+    /* ==========================================================================
+       7. MODAL & EVENT WIRING
+       ========================================================================== */
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    document.querySelectorAll("[data-close]").forEach(btn => {
+      btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close")));
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.getAttribute("data-tab")).classList.add("active");
+      });
+    });
+
+    document.getElementById("billingPeriodInput").addEventListener("input", e => {
+      appState.billingPeriod = e.target.value;
+      saveState();
+    });
+
+    document.getElementById("quickStudentChips").addEventListener("click", e => {
+      const btn = e.target.closest("[data-quick-preset]");
+      if (btn) openQuickAddFromPreset(btn.dataset.quickPreset);
+    });
+
+    document.querySelectorAll(".chip[data-sample]").forEach(chip => {
+      chip.addEventListener("click", () => {
+        const inp = document.getElementById("promptInput");
+        inp.value = inp.value.trim() ? inp.value.trim() + "\n" + chip.dataset.sample : chip.dataset.sample;
+        inp.focus();
+      });
+    });
+
+    document.getElementById("btnParsePrompt").addEventListener("click", () => {
+      const text = document.getElementById("promptInput").value.trim();
+      if (!text) {
+        showToast("Type or paste a session prompt first.", true);
+        return;
+      }
+      const newRows = parseNaturalPrompt(text);
+      if (newRows.length === 0) {
+        showToast("Could not parse entries from prompt.", true);
+        return;
+      }
+      appState.entries.push(...newRows);
+      document.getElementById("promptInput").value = "";
+      saveState();
+      renderAll();
+      showToast(`Added ${newRows.length} session row(s)!`);
+    });
+
+    document.getElementById("promptInput").addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+        e.preventDefault();
+        document.getElementById("btnParsePrompt").click();
+      }
+    });
+
+    document.getElementById("btnSortChrono").addEventListener("click", () => {
+      appState.entries.sort((a, b) => {
+        const da = parseDateToTimestamp(a.date);
+        const db = parseDateToTimestamp(b.date);
+        if (da !== db) return da - db;
+        return parseTimeToMinutes(a.time) - parseTimeToMinutes(b.time);
+      });
+      saveState();
+      renderAll();
+      showToast("Sorted rows chronologically by Date & Time!");
+    });
+
+    document.getElementById("btnManualAdd").addEventListener("click", () => {
+      document.getElementById("rowModalTitle").textContent = "Add Expense Entry";
+      document.getElementById("editRowId").value = "";
+      document.getElementById("fieldDate").value = appState.entries.length ? appState.entries[appState.entries.length - 1].date : "26-Nov-26";
+      document.getElementById("fieldTime").value = "11:00 AM";
+      document.getElementById("fieldChild").value = "";
+      document.getElementById("fieldParent").value = "";
+      document.getElementById("fieldTrack").value = "Infant";
+      document.getElementById("fieldSession").value = "1";
+      document.getElementById("fieldMode").value = "Auto";
+      document.getElementById("fieldCost").value = "";
+      document.getElementById("fieldLocation").value = "";
+      document.getElementById("fieldRemark").value = "";
+      openModal("rowModalBackdrop");
+    });
+
+    document.getElementById("btnSaveRow").addEventListener("click", () => {
+      const id = document.getElementById("editRowId").value;
+      const rowData = {
+        id: id || uid("row"),
+        date: document.getElementById("fieldDate").value.trim(),
+        time: document.getElementById("fieldTime").value.trim(),
+        track: document.getElementById("fieldTrack").value.trim(),
+        parent: document.getElementById("fieldParent").value.trim(),
+        child: document.getElementById("fieldChild").value.trim() || "Student",
+        session: document.getElementById("fieldSession").value.trim(),
+        mode: document.getElementById("fieldMode").value.trim() || "Auto",
+        cost: Number(document.getElementById("fieldCost").value) || 0,
+        location: document.getElementById("fieldLocation").value.trim(),
+        remark: document.getElementById("fieldRemark").value.trim()
+      };
+
+      if (id) {
+        const idx = appState.entries.findIndex(r => r.id === id);
+        if (idx !== -1) appState.entries[idx] = rowData;
+      } else {
+        appState.entries.push(rowData);
+      }
+
+      saveState();
+      renderAll();
+      closeModal("rowModalBackdrop");
+      showToast(id ? "Entry updated!" : "New entry added!");
+    });
+
+    document.getElementById("entriesTbody").addEventListener("click", e => {
+      const editBtn = e.target.closest("[data-edit-row]");
+      const dupBtn = e.target.closest("[data-dup-row]");
+      const delBtn = e.target.closest("[data-del-row]");
+      const jumpBtn = e.target.closest("[data-jump-proof]");
+
+      if (editBtn) {
+        const row = appState.entries.find(r => r.id === editBtn.dataset.editRow);
+        if (!row) return;
+        document.getElementById("rowModalTitle").textContent = "Edit Expense Entry";
+        document.getElementById("editRowId").value = row.id;
+        document.getElementById("fieldDate").value = row.date;
+        document.getElementById("fieldTime").value = row.time;
+        document.getElementById("fieldChild").value = row.child;
+        document.getElementById("fieldParent").value = row.parent;
+        document.getElementById("fieldTrack").value = row.track;
+        document.getElementById("fieldSession").value = row.session;
+        document.getElementById("fieldMode").value = row.mode;
+        document.getElementById("fieldCost").value = row.cost;
+        document.getElementById("fieldLocation").value = row.location;
+        document.getElementById("fieldRemark").value = row.remark;
+        openModal("rowModalBackdrop");
+      } else if (dupBtn) {
+        const row = appState.entries.find(r => r.id === dupBtn.dataset.dupRow);
+        if (!row) return;
+        const copy = { ...row, id: uid("row") };
+        appState.entries.push(copy);
+        saveState();
+        renderAll();
+        showToast(`Copied ${row.child}'s row!`);
+      } else if (delBtn) {
+        const id = delBtn.dataset.delRow;
+        appState.entries = appState.entries.filter(r => r.id !== id);
+        saveState();
+        renderAll();
+        showToast("Row deleted.");
+      } else if (jumpBtn) {
+        document.querySelector('[data-tab="tabProofs"]').click();
+      }
+    });
+
+    document.getElementById("btnAddPreset").addEventListener("click", () => {
+      document.getElementById("presetModalTitle").textContent = "Add New Student Preset";
+      document.getElementById("editPresetId").value = "";
+      document.getElementById("presetChild").value = "";
+      document.getElementById("presetTime").value = "11:00 AM";
+      document.getElementById("presetTrack").value = "Infant";
+      document.getElementById("presetParent").value = "";
+      document.getElementById("presetMode").value = "Auto";
+      document.getElementById("presetLocation").value = "";
+      openModal("presetModalBackdrop");
+    });
+
+    document.getElementById("btnSavePreset").addEventListener("click", () => {
+      const id = document.getElementById("editPresetId").value;
+      const child = document.getElementById("presetChild").value.trim();
+      if (!child) {
+        showToast("Please enter the child's name.", true);
+        return;
+      }
+      const presetData = {
+        id: id || uid("preset"),
+        child,
+        time: document.getElementById("presetTime").value.trim() || "11:00 AM",
+        track: document.getElementById("presetTrack").value.trim() || "Infant",
+        parent: document.getElementById("presetParent").value.trim(),
+        mode: document.getElementById("presetMode").value.trim() || "Auto",
+        location: document.getElementById("presetLocation").value.trim()
+      };
+
+      if (id) {
+        const idx = appState.presets.findIndex(p => p.id === id);
+        if (idx !== -1) appState.presets[idx] = presetData;
+      } else {
+        appState.presets.push(presetData);
+      }
+      saveState();
+      renderAll();
+      closeModal("presetModalBackdrop");
+      showToast("Student preset saved!");
+    });
+
+    document.getElementById("presetsGrid").addEventListener("click", e => {
+      const useBtn = e.target.closest("[data-use-preset]");
+      const promptBtn = e.target.closest("[data-prompt-preset]");
+      const editBtn = e.target.closest("[data-edit-preset]");
+      const delBtn = e.target.closest("[data-del-preset]");
+      const cardEl = e.target.closest("[data-card-preset]");
+
+      if (useBtn) {
+        openQuickAddFromPreset(useBtn.dataset.usePreset);
+      } else if (promptBtn) {
+        insertPresetIntoPrompt(promptBtn.dataset.promptPreset);
+      } else if (editBtn) {
+        const p = appState.presets.find(x => x.id === editBtn.dataset.editPreset);
+        if (!p) return;
+        document.getElementById("presetModalTitle").textContent = "Edit Student Preset";
+        document.getElementById("editPresetId").value = p.id;
+        document.getElementById("presetChild").value = p.child;
+        document.getElementById("presetTime").value = p.time;
+        document.getElementById("presetTrack").value = p.track;
+        document.getElementById("presetParent").value = p.parent;
+        document.getElementById("presetMode").value = p.mode;
+        document.getElementById("presetLocation").value = p.location;
+        openModal("presetModalBackdrop");
+      } else if (delBtn) {
+        appState.presets = appState.presets.filter(x => x.id !== delBtn.dataset.delPreset);
+        saveState();
+        renderAll();
+        showToast("Student preset removed.");
+      } else if (cardEl) {
+        openQuickAddFromPreset(cardEl.dataset.cardPreset);
+      }
+    });
+
+    document.getElementById("btnAddProofLocation").addEventListener("click", () => {
+      const inp = document.getElementById("newProofLocName");
+      const name = inp.value.trim();
+      if (!name) return;
+      if (!appState.proofs[name]) {
+        appState.proofs[name] = { label: name, driveLink: "", images: [] };
+      }
+      inp.value = "";
+      saveState();
+      renderAll();
+      showToast(`Added location "${name}" to proofs.`);
+    });
+
+    document.getElementById("proofsGrid").addEventListener("input", e => {
+      if (e.target.matches("[data-proof-link]")) {
+        const key = e.target.dataset.proofLink;
+        if (appState.proofs[key]) {
+          appState.proofs[key].driveLink = e.target.value;
+          saveState();
+          renderEntriesTable();
+          updateSummaryStats();
+        }
+      }
+    });
+
+    document.getElementById("proofsGrid").addEventListener("change", async e => {
+      if (e.target.matches("[data-upload-proof]")) {
+        const key = e.target.dataset.uploadProof;
+        const files = Array.from(e.target.files || []);
+        if (!files.length || !appState.proofs[key]) return;
+        for (const f of files) {
+          try {
+            const compressed = await compressImageFile(f);
+            appState.proofs[key].images.push(compressed);
+          } catch (err) {
+            showToast(`Could not load ${f.name}`, true);
+          }
+        }
+        saveState();
+        renderAll();
+        showToast(`Attached ${files.length} receipt image(s) to ${key}!`);
+      }
+    });
+
+    document.getElementById("proofsGrid").addEventListener("click", e => {
+      const delImg = e.target.closest("[data-del-proof-img]");
+      const delLoc = e.target.closest("[data-del-proof-loc]");
+      if (delImg) {
+        const [key, idxStr] = delImg.dataset.delProofImg.split("|");
+        const idx = parseInt(idxStr, 10);
+        if (appState.proofs[key]) {
+          appState.proofs[key].images.splice(idx, 1);
+          saveState();
+          renderAll();
+        }
+      } else if (delLoc) {
+        const key = delLoc.dataset.delProofLoc;
+        delete appState.proofs[key];
+        saveState();
+        renderAll();
+        showToast(`Removed location "${key}".`);
+      }
+    });
+
+    // Cloud Sync Modal Controls
+    document.getElementById("btnCloudSyncModal").addEventListener("click", () => {
+      document.getElementById("cloudDbUrl").value = cloudConfig.dbUrl || "";
+      document.getElementById("cloudSyncKey").value = cloudConfig.syncKey || "travellog-default";
+      openModal("cloudSyncModalBackdrop");
+    });
+
+    document.getElementById("btnSaveCloudSync").addEventListener("click", async () => {
+      const urlVal = document.getElementById("cloudDbUrl").value.trim().replace(/\/+$/, "");
+      const keyVal = document.getElementById("cloudSyncKey").value.trim().replace(/[^a-zA-Z0-9_-]/g, "_") || "travellog-default";
+      if (!urlVal || !urlVal.startsWith("https://")) {
+        showToast("Please paste your valid https:// Firebase Realtime Database URL.", true);
+        return;
+      }
+      cloudConfig = { dbUrl: urlVal, syncKey: keyVal, enabled: true };
+      saveCloudConfig();
+      startCloudAutoSync();
+      await pullFromCloud(false);
+      closeModal("cloudSyncModalBackdrop");
+    });
+
+    document.getElementById("btnCloudPullNow").addEventListener("click", () => pullFromCloud(false));
+    document.getElementById("btnCloudPushNow").addEventListener("click", () => pushToCloud(false));
+
+    document.getElementById("btnCloudDisconnect").addEventListener("click", () => {
+      cloudConfig.enabled = false;
+      saveCloudConfig();
+      if (cloudPollTimer) clearInterval(cloudPollTimer);
+      updateCloudIndicator("", "Cloud Sync");
+      showToast("Disconnected from Cloud Sync (Offline mode active).");
+    });
+
+    document.getElementById("btnLoadSample").addEventListener("click", () => {
+      appState.billingPeriod = "From 26th Oct 2026 to 25th Nov 2026";
+      appState.entries = SAMPLE_OCT_NOV_ENTRIES.map(e => ({ ...e, id: uid("e") }));
+      saveState();
+      renderAll();
+      showToast("Loaded 26 sample sessions (Oct–Nov 2026)!");
+    });
+
+    document.getElementById("btnNewMonth").addEventListener("click", () => {
+      if (!confirm("Clear current table rows to start a new month? (Your Student Presets will be kept!)")) return;
+      appState.entries = [];
+      appState.billingPeriod = getCurrentBillingPeriodHeader();
+      saveState();
+      renderAll();
+      showToast(`Started new month (${appState.billingPeriod})! Student presets kept.`);
+    });
+
+    document.getElementById("btnExportBackup").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `TravelLog_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Exported JSON backup!");
+    });
+
+    document.getElementById("btnImportBackup").addEventListener("click", () => {
+      document.getElementById("importBackupFile").click();
+    });
+
+    document.getElementById("importBackupFile").addEventListener("change", e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed && Array.isArray(parsed.entries)) {
+            appState = parsed;
+            saveState();
+            renderAll();
+            showToast("Backup restored successfully!");
+          } else {
+            showToast("Invalid backup file format.", true);
+          }
+        } catch (err) {
+          showToast("Could not read backup JSON.", true);
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("btnEmailModal").addEventListener("click", () => {
+      const total = appState.entries.reduce((s, r) => s + (Number(r.cost) || 0), 0);
+      const period = appState.billingPeriod;
+      document.getElementById("emailFromAddress").value = appState.senderEmail || "";
+      document.getElementById("emailAccountSlot").value = appState.gmailSlot || "chooser";
+      document.getElementById("emailSubject").value = `Travelling Expense Sheet — ${period}`;
+      document.getElementById("emailBody").value =
+`Dear Ma'am / Sir,
+
+Please find attached the Travelling Expense Sheet for the billing period ${period}.
+
+Summary:
+• Total Sessions Logged: ${appState.entries.length}
+• Total Travelling Expense Claim: ₹${total.toLocaleString("en-IN")}
+
+Travelling proofs have been linked inside the attached Excel sheet (and Proofs tab). Please let me know if any additional details are required.
+
+Warm regards,`;
+      openModal("emailModalBackdrop");
+    });
+
+    document.getElementById("emailFromAddress").addEventListener("input", e => {
+      appState.senderEmail = e.target.value.trim();
+      saveState();
+    });
+
+    document.getElementById("emailAccountSlot").addEventListener("change", e => {
+      appState.gmailSlot = e.target.value;
+      saveState();
+    });
+
+    document.getElementById("btnCopyEmail").addEventListener("click", () => {
+      const text = document.getElementById("emailBody").value;
+      navigator.clipboard?.writeText(text);
+      showToast("Email text copied to clipboard!");
+    });
+
+    function buildGmailComposeUrl() {
+      const to = encodeURIComponent(document.getElementById("emailTo").value.trim());
+      const cc = encodeURIComponent(document.getElementById("emailCc").value.trim());
+      const su = encodeURIComponent(document.getElementById("emailSubject").value.trim());
+      const body = encodeURIComponent(document.getElementById("emailBody").value);
+      const senderEmail = document.getElementById("emailFromAddress").value.trim();
+      const slot = document.getElementById("emailAccountSlot").value || "chooser";
+
+      const composePath = `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&cc=${cc}&su=${su}&body=${body}`;
+
+      if (senderEmail) {
+        return `https://accounts.google.com/AccountChooser?Email=${encodeURIComponent(senderEmail)}&continue=${encodeURIComponent(composePath)}`;
+      }
+      if (slot === "chooser") {
+        return `https://accounts.google.com/AccountChooser?service=mail&continue=${encodeURIComponent(composePath)}`;
+      }
+      return `https://mail.google.com/mail/u/${encodeURIComponent(slot)}/?view=cm&fs=1&to=${to}&cc=${cc}&su=${su}&body=${body}`;
+    }
+
+    document.getElementById("btnOpenGmail").addEventListener("click", () => {
+      window.open(buildGmailComposeUrl(), "_blank", "noopener");
+      showToast("Opening Gmail — select your sender account and attach the .xlsx file!");
+    });
+
+    document.getElementById("btnOpenGmailQuick").addEventListener("click", () => {
+      const slot = document.getElementById("emailAccountSlot").value || "chooser";
+      const baseInbox = slot === "chooser"
+        ? "https://mail.google.com/mail/u/0/#inbox?compose=new"
+        : `https://mail.google.com/mail/u/${encodeURIComponent(slot)}/#inbox?compose=new`;
+      window.open(baseInbox, "_blank", "noopener");
+      showToast("Opened Gmail Inbox with account switcher in top-right corner!");
+    });
+
+    document.getElementById("btnOpenMailto").addEventListener("click", () => {
+      const to = encodeURIComponent(document.getElementById("emailTo").value);
+      const cc = encodeURIComponent(document.getElementById("emailCc").value);
+      const su = encodeURIComponent(document.getElementById("emailSubject").value);
+      const body = encodeURIComponent(document.getElementById("emailBody").value);
+      window.open(`mailto:${to}?cc=${cc}&subject=${su}&body=${body}`, "_blank");
+    });
+
+    document.getElementById("btnDownloadXlsx").addEventListener("click", generateAndDownloadXlsx);
+
+    // Initialize on load
+    loadState();
+    loadCloudConfig();
+    renderAll();
+    startCloudAutoSync();
+  </script>
+</body>
+</html>

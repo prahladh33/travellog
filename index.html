@@ -154,21 +154,30 @@
       background: linear-gradient(180deg, #252932 0%, #1f2229 100%);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 22px 20px;
+      padding: 28px 36px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-around;
-      gap: 22px;
+      justify-content: space-between;
+      gap: 28px;
       box-shadow: var(--shadow-md);
       position: relative;
       overflow: hidden;
     }
 
+    .atom-hero-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 32px;
+      flex: 1;
+      min-width: 280px;
+    }
+
     .atom-orbital-stage {
       position: relative;
-      width: 180px;
-      height: 180px;
+      width: 210px;
+      height: 210px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -176,8 +185,8 @@
     }
 
     .orbital-svg {
-      width: 180px;
-      height: 180px;
+      width: 196px;
+      height: 196px;
       overflow: visible;
     }
 
@@ -203,38 +212,66 @@
 
     .floating-mascot {
       position: absolute;
-      top: 4px;
-      left: 4px;
-      width: 42px;
-      height: 42px;
+      top: 2px;
+      left: 2px;
+      width: 44px;
+      height: 44px;
       animation: floatBob 3.6s ease-in-out infinite;
       filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
     }
 
     .atom-hero-info {
-      max-width: 430px;
+      flex: 1;
+      min-width: 240px;
+      max-width: 460px;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      text-align: center;
-    }
-
-    .atom-title-spaced {
-      font-size: 1.5rem;
-      font-weight: 400;
-      letter-spacing: 0.34em;
-      color: var(--text-main);
-      padding-left: 0.34em;
+      text-align: left;
     }
 
     .atom-version-box {
-      background: rgba(24, 26, 31, 0.65);
+      background: rgba(24, 26, 31, 0.72);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 14px 18px;
+      padding: 22px 28px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      align-items: center;
+      gap: 14px;
+      min-width: 300px;
+      margin-left: auto;
+    }
+
+    @media (max-width: 860px) {
+      .atom-hero {
+        padding: 22px 16px;
+        justify-content: center;
+        gap: 20px;
+      }
+      .atom-hero-left {
+        justify-content: center;
+        gap: 18px;
+      }
+      .atom-hero-info {
+        text-align: center;
+      }
+      .atom-version-box {
+        width: 100%;
+        margin-left: 0;
+      }
+      .atom-orbital-stage,
+      .orbital-svg {
+        width: 170px;
+        height: 170px;
+      }
+    }
+
+    .atom-title-spaced {
+      font-size: 1.55rem;
+      font-weight: 400;
+      letter-spacing: 0.36em;
+      color: var(--text-main);
     }
 
     @keyframes spinSlow {
@@ -1215,49 +1252,52 @@
          ATOM-INSPIRED ORBITAL HERO BANNER
          ====================================================================== -->
     <section class="atom-hero">
-      <div class="atom-orbital-stage" aria-hidden="true">
-        <svg class="floating-mascot" viewBox="0 0 64 64" fill="none">
-          <circle cx="32" cy="34" r="22" fill="#56b6c2" opacity="0.22"/>
-          <path d="M18 22 L14 10 L25 16 Q32 14 39 16 L50 10 L46 22 Q52 28 50 38 Q48 48 32 48 Q16 48 14 38 Q12 28 18 22 Z" fill="#66c2a5"/>
-          <rect x="20" y="25" width="24" height="14" rx="7" fill="#f0b35a"/>
-          <circle cx="26" cy="32" r="2.5" fill="#1d1f23"/>
-          <circle cx="38" cy="32" r="2.5" fill="#1d1f23"/>
-        </svg>
+      <div class="atom-hero-left">
+        <div class="atom-orbital-stage" aria-hidden="true">
+          <svg class="floating-mascot" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="34" r="22" fill="#56b6c2" opacity="0.22"/>
+            <path d="M18 22 L14 10 L25 16 Q32 14 39 16 L50 10 L46 22 Q52 28 50 38 Q48 48 32 48 Q16 48 14 38 Q12 28 18 22 Z" fill="#66c2a5"/>
+            <rect x="20" y="25" width="24" height="14" rx="7" fill="#f0b35a"/>
+            <circle cx="26" cy="32" r="2.5" fill="#1d1f23"/>
+            <circle cx="38" cy="32" r="2.5" fill="#1d1f23"/>
+          </svg>
 
-        <svg class="orbital-svg" viewBox="0 0 200 200" fill="none">
-          <circle class="ring-outer" cx="100" cy="100" r="88" stroke="#56b6c2" stroke-width="2" stroke-dasharray="42 18 12 24 65 20" opacity="0.8"/>
-          <circle class="ring-outer" cx="100" cy="100" r="81" stroke="#3e4451" stroke-width="1" stroke-dasharray="6 8"/>
-          <circle class="ring-mid" cx="100" cy="100" r="71" stroke="#f0b35a" stroke-width="4.5" stroke-dasharray="55 22 18 30 40 25" stroke-linecap="round"/>
-          <circle class="ring-inner" cx="100" cy="100" r="59" stroke="#e06c75" stroke-width="2.5" stroke-dasharray="35 28 16 40" stroke-linecap="round" opacity="0.88"/>
-          <circle cx="100" cy="100" r="50" fill="#21252b" stroke="#3e4451" stroke-width="1.5"/>
-          <g class="atom-core" stroke="#f5deb3" stroke-width="2.4" stroke-linecap="round">
-            <ellipse cx="100" cy="100" rx="25" ry="10" transform="rotate(30 100 100)"/>
-            <ellipse cx="100" cy="100" rx="25" ry="10" transform="rotate(-30 100 100)"/>
-            <ellipse cx="100" cy="100" rx="25" ry="10" transform="rotate(90 100 100)"/>
-            <circle cx="100" cy="100" r="3.5" fill="#f0b35a" stroke="none"/>
-          </g>
-        </svg>
+          <svg class="orbital-svg" viewBox="0 0 200 200" fill="none">
+            <circle class="ring-outer" cx="100" cy="100" r="88" stroke="#56b6c2" stroke-width="2" stroke-dasharray="42 18 12 24 65 20" opacity="0.8"/>
+            <circle class="ring-outer" cx="100" cy="100" r="81" stroke="#3e4451" stroke-width="1" stroke-dasharray="6 8"/>
+            <circle class="ring-mid" cx="100" cy="100" r="71" stroke="#f0b35a" stroke-width="4.5" stroke-dasharray="55 22 18 30 40 25" stroke-linecap="round"/>
+            <circle class="ring-inner" cx="100" cy="100" r="59" stroke="#e06c75" stroke-width="2.5" stroke-dasharray="35 28 16 40" stroke-linecap="round" opacity="0.88"/>
+            <circle cx="100" cy="100" r="50" fill="#21252b" stroke="#3e4451" stroke-width="1.5"/>
+            <g class="atom-core" stroke="#f5deb3" stroke-width="2.4" stroke-linecap="round">
+              <ellipse cx="100" cy="100" rx="25" ry="10" transform="rotate(30 100 100)"/>
+              <ellipse cx="100" cy="100" rx="25" ry="10" transform="rotate(-30 100 100)"/>
+              <ellipse cx="100" cy="100" rx="25" ry="10" transform="rotate(90 100 100)"/>
+              <circle cx="100" cy="100" r="3.5" fill="#f0b35a" stroke="none"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="atom-hero-info">
+          <div style="font-size: 0.78rem; color: var(--cyan); font-weight: 600; letter-spacing: 0.08em;">
+            ⚡ TRUE REAL-TIME PC ↔ PHONE STREAMING SYNC
+          </div>
+          <div class="atom-title-spaced">TRAVELLOG</div>
+          <p style="font-size: 0.84rem; color: var(--text-muted);">
+            Log visits naturally on your phone or laptop—updates stream live in &lt;0.3s across devices, attach location receipt proofs, and generate a formatted <code style="color: var(--accent);">.xlsx</code> sheet.
+          </p>
+        </div>
       </div>
 
-      <div class="atom-hero-info">
-        <div style="font-size: 0.78rem; color: var(--cyan); font-weight: 600; letter-spacing: 0.08em;">
-          ⚡ TRUE REAL-TIME PC ↔ PHONE STREAMING SYNC
+      <div class="atom-version-box">
+        <div style="font-size: 0.82rem; color: var(--text-muted); letter-spacing: 0.16em; text-transform: uppercase;">
+          Live Claim Summary
         </div>
-        <div class="atom-title-spaced">TRAVELLOG</div>
-        <p style="font-size: 0.84rem; color: var(--text-muted);">
-          Log visits naturally on your phone or laptop—updates stream live in &lt;0.3s across devices, attach location receipt proofs, and generate a formatted <code style="color: var(--accent);">.xlsx</code> sheet.
-        </p>
-        <div class="atom-version-box">
-          <div style="font-size: 0.76rem; color: var(--text-muted); letter-spacing: 0.14em; text-transform: uppercase;">
-            Live Claim Summary
-          </div>
-          <div style="font-size: 1.15rem; font-weight: 700; color: var(--text-main);" id="heroVersionStats">
-            0 Sessions • ₹0 Total
-          </div>
-          <button type="button" class="btn btn-emerald" id="btnHeroDownloadXlsx" style="width: 100%;">
-            ↓ Download .xlsx
-          </button>
+        <div style="font-size: 1.35rem; font-weight: 700; color: var(--text-main);" id="heroVersionStats">
+          0 Sessions • ₹0 Total
         </div>
+        <button type="button" class="btn btn-emerald" id="btnHeroDownloadXlsx" style="width: 100%; padding: 12px 18px; font-size: 0.94rem;">
+          ↓ Download .xlsx
+        </button>
       </div>
     </section>
 

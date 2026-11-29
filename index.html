@@ -1799,7 +1799,7 @@
     })();
 
     /* ==========================================================================
-       1. INITIAL SEED DATA & LOCAL STORAGE + CLOUD SYNC STATE MANAGEMENT
+       1. INITIAL SEED DATA & LOCAL STORAGE + CLOCK-PROOF CLOUD SYNC
        ========================================================================== */
     const STORAGE_KEY = "travellog_pro_state_v1";
     const CLOUD_CFG_KEY = "travellog_pro_cloud_cfg_v1";
@@ -1809,10 +1809,12 @@
       syncKey: "travellog-default",
       enabled: false
     };
-    let lastSyncedTimestamp = 0;
+    let lastSyncedRev = 0;
+    let highestSeenRev = 0;
     let cloudPollTimer = null;
     let cloudPushDebounce = null;
     let isCloudBusy = false;
+    let pendingPush = false;
 
     const DEFAULT_PRESETS = [
       { id: "p1", child: "Krit", time: "11:30 AM", track: "Infant", parent: "Bhavya Shah", mode: "Auto", location: "Mulund" },
@@ -1855,6 +1857,7 @@
     ];
 
     let appState = {
+      rev: 0,
       updatedAt: 0,
       billingPeriod: "From 26th Oct 2026 to 25th Nov 2026",
       senderEmail: "",
@@ -1905,20 +1908,30 @@
       return `${cleanUrl}/travellog_rooms/${encodeURIComponent(cleanKey)}.json`;
     }
 
-    async function pushToCloud(silent = true) {
+    async function pushToCloud(silent = true, forceOverwrite = false) {
       if (!cloudConfig.enabled || !cloudConfig.dbUrl) return;
-      if (isCloudBusy) return;
+      if (isCloudBusy && !forceOverwrite) {
+        pendingPush = true;
+        return;
+      }
       isCloudBusy = true;
+      pendingPush = false;
       updateCloudIndicator("syncing", "Syncing...");
       try {
-        if (!appState.updatedAt) appState.updatedAt = Date.now();
+        const nextRev = Math.max(Number(appState.rev) || 0, highestSeenRev) + 1;
+        appState.rev = nextRev;
+        appState.updatedAt = Date.now();
+        appState.entriesCount = Array.isArray(appState.entries) ? appState.entries.length : 0;
+        highestSeenRev = nextRev;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+
         const res = await fetch(getCloudEndpoint(), {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(appState)
         });
         if (!res.ok) throw new Error("HTTP " + res.status);
-        lastSyncedTimestamp = appState.updatedAt;
+        lastSyncedRev = appState.rev;
         const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
         updateCloudIndicator("connected", `Synced (${timeStr})`);
         if (!silent) showToast("Pushed latest entries to Cloud!");
@@ -1927,34 +1940,45 @@
         if (!silent) showToast("Cloud sync failed — check Database URL & Test Mode rules.", true);
       } finally {
         isCloudBusy = false;
+        if (pendingPush) {
+          pendingPush = false;
+          setTimeout(() => pushToCloud(true), 60);
+        }
       }
     }
 
     async function pullFromCloud(silent = true) {
       if (!cloudConfig.enabled || !cloudConfig.dbUrl) return;
-      if (isCloudBusy) return;
+      if (isCloudBusy || pendingPush) return;
       isCloudBusy = true;
       try {
-        const res = await fetch(getCloudEndpoint());
+        const res = await fetch(getCloudEndpoint(), { cache: "no-store" });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const remote = await res.json();
-        if (remote && Array.isArray(remote.entries)) {
-          const remoteTs = Number(remote.updatedAt) || 0;
-          const localTs = Number(appState.updatedAt) || 0;
-          if (remoteTs > localTs) {
+        if (pendingPush) return;
+        if (remote && typeof remote === "object") {
+          const remoteEntries = (remote.entriesCount === 0 || !Array.isArray(remote.entries)) ? [] : remote.entries;
+          const remoteRev = Number(remote.rev) || 0;
+          const localRev = Number(appState.rev) || 0;
+          if (remoteRev > highestSeenRev) highestSeenRev = remoteRev;
+
+          if (remoteRev > localRev && remoteRev !== lastSyncedRev) {
             appState = {
-              updatedAt: remoteTs,
+              rev: remoteRev,
+              updatedAt: Number(remote.updatedAt) || Date.now(),
+              entriesCount: remoteEntries.length,
               billingPeriod: remote.billingPeriod || appState.billingPeriod,
               senderEmail: remote.senderEmail || appState.senderEmail,
               gmailSlot: remote.gmailSlot || appState.gmailSlot,
               presets: Array.isArray(remote.presets) && remote.presets.length ? remote.presets : appState.presets,
-              entries: remote.entries,
+              entries: remoteEntries,
               proofs: remote.proofs || appState.proofs
             };
+            lastSyncedRev = remoteRev;
             localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
             renderAll();
             if (!silent) showToast("Updated from Cloud!");
-            else showToast("Synced new update from other device!");
+            else showToast("Synced update from other device!");
           } else if (!silent) {
             showToast("Already up to date with Cloud.");
           }
@@ -1962,7 +1986,7 @@
           updateCloudIndicator("connected", `Synced (${timeStr})`);
         } else if (!remote && !silent) {
           isCloudBusy = false;
-          await pushToCloud(false);
+          await pushToCloud(false, true);
           return;
         } else {
           const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
@@ -1986,7 +2010,7 @@
       pullFromCloud(true);
       cloudPollTimer = setInterval(() => {
         if (!document.hidden) pullFromCloud(true);
-      }, 4000);
+      }, 3000);
     }
 
     function loadState() {
@@ -1996,6 +2020,7 @@
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.entries)) {
             appState = {
+              rev: Number(parsed.rev) || 0,
               updatedAt: Number(parsed.updatedAt) || 0,
               billingPeriod: parsed.billingPeriod || appState.billingPeriod,
               senderEmail: parsed.senderEmail || "",
@@ -2004,6 +2029,7 @@
               entries: parsed.entries,
               proofs: parsed.proofs || appState.proofs
             };
+            highestSeenRev = appState.rev;
           }
         }
       } catch (e) {
@@ -2012,15 +2038,20 @@
     }
 
     function saveState(skipCloudPush = false) {
+      const nextRev = Math.max(Number(appState.rev) || 0, highestSeenRev) + 1;
+      appState.rev = nextRev;
       appState.updatedAt = Date.now();
+      appState.entriesCount = Array.isArray(appState.entries) ? appState.entries.length : 0;
+      highestSeenRev = nextRev;
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (e) {
         showToast("Storage limit reached for images — reduce image count if needed.", true);
       }
       if (!skipCloudPush && cloudConfig.enabled && cloudConfig.dbUrl) {
+        pendingPush = true;
         clearTimeout(cloudPushDebounce);
-        cloudPushDebounce = setTimeout(() => pushToCloud(true), 450);
+        cloudPushDebounce = setTimeout(() => pushToCloud(true), 80);
       }
     }
 
@@ -3204,18 +3235,15 @@
       const isMobileDevice = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
       const isStandalonePwa = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
 
-      // On Android/iOS standalone PWAs, blob downloads are often swallowed silently;
-      // use Native Share Sheet (Save to Files / Drive / Gmail / WhatsApp) first!
       if ((isMobileDevice || isStandalonePwa) && navigator.share && navigator.canShare) {
         try {
-          const shareFile = new File([zipBlob], fileName, { type: xlsxMime });
+          const shareFile = new File([zipBlob], fileName, { type: "application/octet-stream" });
           if (navigator.canShare({ files: [shareFile] })) {
             await navigator.share({
               files: [shareFile],
-              title: fileName,
-              text: `Travelling Expense Sheet (${appState.billingPeriod})`
+              title: fileName
             });
-            showToast(`Shared / Saved ${fileName}!`);
+            showToast(`Saved / Shared ${fileName}!`);
             return;
           }
         } catch (shareErr) {
@@ -3223,33 +3251,39 @@
         }
       }
 
-      // Standard Desktop & Mobile Browser Download (with Data-URI fallback for Android WebView/PWA)
-      if (isStandalonePwa && isMobileDevice) {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const a = document.createElement("a");
-          a.href = reader.result;
-          a.download = fileName;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-        };
-        reader.readAsDataURL(zipBlob);
-      } else {
-        const url = URL.createObjectURL(zipBlob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = fileName;
-        a.rel = "noopener";
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(() => {
-          URL.revokeObjectURL(url);
-          a.remove();
-        }, 4000);
-      }
+      const typedBlob = new Blob([zipBlob], { type: xlsxMime });
+      const url = URL.createObjectURL(typedBlob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fileName;
+      a.target = "_blank";
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
 
-      showToast(`Downloaded ${fileName} (${mediaFiles.length} embedded receipt image(s))!`);
+      const existingBar = document.getElementById("mobileDownloadFallbackBar");
+      if (existingBar) existingBar.remove();
+      const bar = document.createElement("div");
+      bar.id = "mobileDownloadFallbackBar";
+      bar.style.cssText = "position:fixed;bottom:16px;left:14px;right:14px;z-index:250;background:#21252b;border:1.5px solid #f0b35a;border-radius:12px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 12px 32px rgba(0,0,0,0.65);";
+      bar.innerHTML = `
+        <div style="font-size:0.8rem;color:#f3f4f6;line-height:1.35;">
+          <strong style="color:#ffd166;">Excel Ready:</strong> ${fileName}<br/>
+          <span style="color:#949ba8;font-size:0.72rem;">If it didn't auto-save, tap Save File below:</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-shrink:0;">
+          <a href="${url}" download="${fileName}" style="background:#f0b35a;color:#181a1f;font-weight:800;font-size:0.8rem;padding:8px 12px;border-radius:8px;text-decoration:none;">Save File</a>
+          <button type="button" onclick="this.closest('#mobileDownloadFallbackBar').remove()" style="background:transparent;border:1px solid #3a404c;color:#949ba8;padding:6px 10px;border-radius:8px;cursor:pointer;">✕</button>
+        </div>
+      `;
+      document.body.appendChild(bar);
+
+      setTimeout(() => {
+        URL.revokeObjectURL(url);
+      }, 60000);
+
+      showToast(`Generated ${fileName} (${mediaFiles.length} embedded receipt image(s))!`);
     }
 
     function strToUint8Array(str) {
@@ -3681,7 +3715,7 @@
     });
 
     document.getElementById("btnCloudPullNow").addEventListener("click", () => pullFromCloud(false));
-    document.getElementById("btnCloudPushNow").addEventListener("click", () => pushToCloud(false));
+    document.getElementById("btnCloudPushNow").addEventListener("click", () => pushToCloud(false, true));
 
     document.getElementById("btnCloudDisconnect").addEventListener("click", () => {
       cloudConfig.enabled = false;

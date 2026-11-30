@@ -2378,7 +2378,7 @@
 
       let rawRemark = "";
       const remarkMatch = text.match(
-        /(?:^|\s)(?:travelling\s+proof|proof\s+remark|action|acton|remark|remak|reason|note)\s*[:\-]?\s*(.+?)(?=\s+(?:date|time|track|trak|parents?|parants?|child|session|sesson|mode|amount|amout|cost|location|locaton|loc)(?:\s*[:\-]|\s|$)|$)/i
+        /(?:^|\s)(?:travelling\s+proof|proof\s+remark|action|acton|remark|remak|reason|note)\s*[:\-]?\s*(.+?)(?=\s+(?:date|time|track|trak|parents?|parants?|child|session|sesson|mode|amount|amout|cost|location|locaton|loc)(?:\s*[:\-]|\\s|$)|$)/i
       );
       if (remarkMatch) {
         rawRemark = remarkMatch[1].trim();
@@ -3845,7 +3845,8 @@ Summary:
 
 Travelling proofs have been linked inside the attached Excel sheet (and Proofs tab). Please let me know if any additional details are required.
 
-Warm regards,`;
+Warm regards,
+Parumalakha`;
       openModal("emailModalBackdrop");
     });
 

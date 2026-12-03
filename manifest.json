@@ -1,0 +1,19 @@
+{
+  "name": "TravelLog Pro",
+  "short_name": "TravelLog",
+  "description": "Monthly Travel Expense Sheet & Excel (.xlsx) Generator",
+  "start_url": "/travellog/",
+  "scope": "/travellog/",
+  "display": "standalone",
+  "background_color": "#1d1f23",
+  "theme_color": "#1d1f23",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='115' fill='%231d1f23'/%3E%3Ccircle cx='256' cy='256' r='195' fill='none' stroke='%2356b6c2' stroke-width='10' stroke-dasharray='90 40'/%3E%3Ccircle cx='256' cy='256' r='155' fill='none' stroke='%23f0b35a' stroke-width='16' stroke-dasharray='130 50'/%3E%3Cellipse cx='256' cy='256' rx='85' ry='34' transform='rotate(30 256 256)' fill='none' stroke='%23f5deb3' stroke-width='10'/%3E%3Cellipse cx='256' cy='256' rx='85' ry='34' transform='rotate(-30 256 256)' fill='none' stroke='%23f5deb3' stroke-width='10'/%3E%3Ccircle cx='256' cy='256' r='16' fill='%23f0b35a'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

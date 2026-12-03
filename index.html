@@ -8,6 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TravelLog Pro" />
+  <link rel="manifest" href="./manifest.json" />
   <title>TravelLog Pro — Monthly Travel Expense Sheet Generator</title>
   <style>
     /* ==========================================================================
@@ -1692,47 +1693,8 @@
     let deferredInstallPrompt = null;
 
     function initPwaInstallability() {
-      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="115" fill="#1d1f23"/><circle cx="256" cy="256" r="195" fill="none" stroke="#56b6c2" stroke-width="10" stroke-dasharray="90 40"/><circle cx="256" cy="256" r="155" fill="none" stroke="#f0b35a" stroke-width="16" stroke-dasharray="130 50"/><ellipse cx="256" cy="256" rx="85" ry="34" transform="rotate(30 256 256)" fill="none" stroke="#f5deb3" stroke-width="10"/><ellipse cx="256" cy="256" rx="85" ry="34" transform="rotate(-30 256 256)" fill="none" stroke="#f5deb3" stroke-width="10"/><circle cx="256" cy="256" r="16" fill="#f0b35a"/></svg>`;
-      const iconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgIcon);
-
-      const manifest = {
-        name: "TravelLog Pro",
-        short_name: "TravelLog",
-        description: "Travel Expense & Stylish Excel (.xlsx) Generator",
-        start_url: location.href,
-        display: "standalone",
-        background_color: "#1d1f23",
-        theme_color: "#1d1f23",
-        icons: [
-          { src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
-          { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
-        ]
-      };
-
-      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-      const manifestLink = document.createElement("link");
-      manifestLink.rel = "manifest";
-      manifestLink.href = URL.createObjectURL(manifestBlob);
-      document.head.appendChild(manifestLink);
-
       if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-        const swCode = `
-          const CACHE_NAME = 'travellog-pro-v5';
-          self.addEventListener('install', (e) => { self.skipWaiting(); });
-          self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });
-          self.addEventListener('fetch', (e) => {
-            if (e.request.method !== 'GET' || e.request.url.includes('firebaseio.com')) return;
-            e.respondWith(
-              fetch(e.request).then(res => {
-                const clone = res.clone();
-                caches.open(CACHE_NAME).then(c => c.put(e.request, clone));
-                return res;
-              }).catch(() => caches.match(e.request))
-            );
-          });
-        `;
-        const swBlob = new Blob([swCode], { type: "application/javascript" });
-        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
       }
 
       window.addEventListener("beforeinstallprompt", (e) => {

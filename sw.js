@@ -1,4 +1,4 @@
-const CACHE_NAME = 'travellog-pro-v7';
+const CACHE_NAME = 'travellog-pro-v8';
 const DB_NAME = 'TravelLogShareDB';
 const STORE_NAME = 'pendingShares';
 
@@ -62,12 +62,21 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (event.request.method !== 'GET' || event.request.url.includes('firebaseio.com')) return;
+  if (
+    event.request.method !== 'GET' ||
+    !url.protocol.startsWith('http') ||
+    url.hostname.includes('firebaseio.com')
+  ) {
+    return;
+  }
+
   event.respondWith(
     fetch(event.request)
       .then((res) => {
-        const clone = res.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        if (res && res.ok && res.type === 'basic') {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
+        }
         return res;
       })
       .catch(() => caches.match(event.request))

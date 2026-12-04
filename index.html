@@ -11,9 +11,6 @@
   <link rel="manifest" href="./manifest.json" />
   <title>TravelLog Pro — Monthly Travel Expense Sheet Generator</title>
   <style>
-    /* ==========================================================================
-       1. DESIGN SYSTEM & TOKENS (Atom-Inspired Obsidian Dark Theme)
-       ========================================================================== */
     :root {
       --bg-app: #1d1f23;
       --bg-card: #282c34;
@@ -69,9 +66,6 @@
       padding-bottom: 96px;
     }
 
-    /* ==========================================================================
-       2. TOP NAVIGATION BAR & ATOM ORBITAL HERO
-       ========================================================================== */
     .topbar {
       background: rgba(24, 26, 31, 0.94);
       backdrop-filter: blur(12px);
@@ -150,7 +144,6 @@
       align-items: center;
     }
 
-    /* Atom-Inspired Hero Showcase */
     .atom-hero {
       background: linear-gradient(180deg, #252932 0%, #1f2229 100%);
       border: 1px solid var(--border);
@@ -295,9 +288,6 @@
       50% { transform: translateY(-7px) rotate(4deg); }
     }
 
-    /* ==========================================================================
-       3. BUTTONS & CONTROLS
-       ========================================================================== */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -319,22 +309,14 @@
       transform: scale(0.97);
     }
 
-    .btn-primary {
+    .btn-primary,
+    .btn-emerald {
       background-color: var(--accent);
       color: #181a1f;
       font-weight: 700;
       box-shadow: 0 3px 12px rgba(240, 179, 90, 0.25);
     }
-    .btn-primary:hover {
-      background-color: var(--accent-hover);
-    }
-
-    .btn-emerald {
-      background-color: var(--accent);
-      color: #181a1f;
-      font-weight: 700;
-      box-shadow: 0 4px 14px rgba(240, 179, 90, 0.28);
-    }
+    .btn-primary:hover,
     .btn-emerald:hover {
       background-color: var(--accent-hover);
     }
@@ -411,9 +393,6 @@
       50% { opacity: 0.35; }
     }
 
-    /* ==========================================================================
-       4. LAYOUT CONTAINER & CARDS
-       ========================================================================== */
     .container {
       max-width: 1380px;
       margin: 18px auto 0;
@@ -442,22 +421,10 @@
       background: var(--bg-subtle);
     }
 
-    .card-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
     .card-body {
       padding: 16px;
     }
 
-    /* ==========================================================================
-       5. BILLING PERIOD & SUMMARY STRIP
-       ========================================================================== */
     .summary-grid {
       display: grid;
       grid-template-columns: 2fr 1fr 1fr;
@@ -532,9 +499,6 @@
       box-shadow: 0 0 0 3px rgba(240, 179, 90, 0.18);
     }
 
-    /* ==========================================================================
-       6. SMART NATURAL-LANGUAGE PROMPT PARSER BAR
-       ========================================================================== */
     .prompt-box {
       border: 1px solid var(--border);
       background: var(--bg-card);
@@ -610,9 +574,6 @@
       color: var(--accent);
     }
 
-    /* ==========================================================================
-       7. TABS (EXPENSE TABLE | STUDENT PRESETS | PROOF ATTACHMENTS)
-       ========================================================================== */
     .tabs-nav {
       display: flex;
       gap: 4px;
@@ -670,9 +631,6 @@
       display: block;
     }
 
-    /* ==========================================================================
-       8. EXPENSE TABLE (Desktop) & NATIVE MOBILE CARD LIST (Phone)
-       ========================================================================== */
     .table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -768,7 +726,6 @@
       padding: 12px 12px;
     }
 
-    /* Mobile-First Card Feed */
     .mobile-cards-list {
       display: none;
       flex-direction: column;
@@ -863,9 +820,6 @@
       }
     }
 
-    /* ==========================================================================
-       9. STUDENT PRESETS & PROOF CARDS
-       ========================================================================== */
     .presets-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
@@ -1027,9 +981,6 @@
       pointer-events: none;
     }
 
-    /* ==========================================================================
-       10. MODALS, FLOATING MOBILE FAB & TOASTS
-       ========================================================================== */
     .mobile-fab {
       display: none;
       position: fixed;
@@ -1201,9 +1152,6 @@
 </head>
 <body>
 
-  <!-- ========================================================================
-       TOP NAVIGATION BAR
-       ======================================================================== -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
@@ -1262,9 +1210,6 @@
   </header>
 
   <main class="container">
-    <!-- ======================================================================
-         ATOM-INSPIRED ORBITAL HERO BANNER
-         ====================================================================== -->
     <section class="atom-hero">
       <div class="atom-hero-left">
         <div class="atom-orbital-stage" aria-hidden="true">
@@ -1315,9 +1260,6 @@
       </div>
     </section>
 
-    <!-- ======================================================================
-         BILLING PERIOD & LIVE TOTALS STRIP
-         ====================================================================== -->
     <section class="summary-grid">
       <div class="stat-box billing-card-span">
         <span class="stat-label">Billing Period Header (Row 1 Banner)</span>
@@ -1337,9 +1279,6 @@
       </div>
     </section>
 
-    <!-- ======================================================================
-         SMART NATURAL-LANGUAGE PROMPT BAR
-         ====================================================================== -->
     <section class="card prompt-box">
       <div class="prompt-header">
         <h2>
@@ -1375,9 +1314,6 @@
       </div>
     </section>
 
-    <!-- ======================================================================
-         MAIN WORKSPACE TABS
-         ====================================================================== -->
     <section class="card">
       <div class="card-header" style="padding-bottom: 0; border-bottom: none;">
         <nav class="tabs-nav" role="tablist">
@@ -1393,7 +1329,6 @@
         </nav>
       </div>
 
-      <!-- TAB 1: EXPENSE TABLE (Desktop) + MOBILE CARDS (Phone) -->
       <div id="tabEntries" class="tab-panel active">
         <div style="padding: 12px 16px; background: var(--bg-subtle); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;">
           <span style="font-size: 0.81rem; color: var(--text-muted);">
@@ -1402,10 +1337,8 @@
           <button type="button" class="btn btn-outline btn-sm" id="btnSortChrono">Sort Chronologically</button>
         </div>
 
-        <!-- Mobile-Native Card View -->
         <div class="mobile-cards-list" id="mobileEntriesList"></div>
 
-        <!-- Desktop Full Spreadsheet Table -->
         <div class="table-wrap">
           <table>
             <thead>
@@ -1435,7 +1368,6 @@
         </div>
       </div>
 
-      <!-- TAB 2: STUDENT PRESETS MANAGER -->
       <div id="tabPresets" class="tab-panel">
         <div class="card-body">
           <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px;">
@@ -1449,7 +1381,6 @@
         </div>
       </div>
 
-      <!-- TAB 3: LOCATION PROOFS MANAGER -->
       <div id="tabProofs" class="tab-panel">
         <div class="card-body">
           <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px;">
@@ -1468,14 +1399,10 @@
     </section>
   </main>
 
-  <!-- Floating Mobile Quick-Add Button -->
   <button type="button" class="mobile-fab" id="btnMobileFab" aria-label="Log Visit">
     ＋ Log Visit
   </button>
 
-  <!-- ========================================================================
-       MODAL 1: EDIT / ADD EXPENSE ROW
-       ======================================================================== -->
   <div class="modal-backdrop" id="rowModalBackdrop">
     <div class="modal">
       <div class="modal-header">
@@ -1534,9 +1461,6 @@
     </div>
   </div>
 
-  <!-- ========================================================================
-       MODAL 2: ADD / EDIT STUDENT PRESET
-       ======================================================================== -->
   <div class="modal-backdrop" id="presetModalBackdrop">
     <div class="modal">
       <div class="modal-header">
@@ -1579,9 +1503,6 @@
     </div>
   </div>
 
-  <!-- ========================================================================
-       MODAL 3: SUBMISSION EMAIL GENERATOR
-       ======================================================================== -->
   <div class="modal-backdrop" id="emailModalBackdrop">
     <div class="modal">
       <div class="modal-header">
@@ -1642,9 +1563,6 @@
     </div>
   </div>
 
-  <!-- ========================================================================
-       MODAL 4: LIVE CLOUD SYNC (PC <-> PHONE REAL-TIME SSE STREAMING)
-       ======================================================================== -->
   <div class="modal-backdrop" id="cloudSyncModalBackdrop">
     <div class="modal">
       <div class="modal-header">
@@ -1687,9 +1605,6 @@
     </div>
   </div>
 
-  <!-- ========================================================================
-       MODAL 5: ANDROID SHARE TARGET SECTION / LOCATION PICKER
-       ======================================================================== -->
   <div class="modal-backdrop" id="shareTargetModalBackdrop">
     <div class="modal">
       <div class="modal-header">
@@ -1727,13 +1642,9 @@
     </div>
   </div>
 
-  <!-- Toast Notification Host -->
   <div class="toast-container" id="toastContainer"></div>
 
   <script>
-    /* ==========================================================================
-       0. PWA MANIFEST & SERVICE WORKER REGISTRATION (Installable App)
-       ========================================================================== */
     let deferredInstallPrompt = null;
 
     function initPwaInstallability() {
@@ -1763,9 +1674,6 @@
       }
     }
 
-    /* ==========================================================================
-       1. INITIAL SEED DATA & TRUE REAL-TIME SSE CLOUD SYNC
-       ========================================================================== */
     const STORAGE_KEY = "travellog_pro_state_v1";
     const CLOUD_CFG_KEY = "travellog_pro_cloud_cfg_v1";
 
@@ -2098,23 +2006,12 @@
       return prefix + "_" + Math.random().toString(36).slice(2, 9);
     }
 
-    /* ==========================================================================
-       2. DATE & LOCATION HELPERS
-       ========================================================================== */
     const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     const MONTH_MAP = {
-      jan: 0, january: 0,
-      feb: 1, february: 1,
-      mar: 2, march: 2,
-      apr: 3, april: 3,
-      may: 4,
-      jun: 5, june: 5,
-      jul: 6, july: 6,
-      aug: 7, august: 7,
-      sep: 8, sept: 8, september: 8,
-      oct: 9, october: 9,
-      nov: 10, november: 10,
-      dec: 11, december: 11
+      jan: 0, january: 0, feb: 1, february: 1, mar: 2, march: 2,
+      apr: 3, april: 3, may: 4, jun: 5, june: 5, jul: 6, july: 6,
+      aug: 7, august: 7, sep: 8, sept: 8, september: 8, oct: 9, october: 9,
+      nov: 10, november: 10, dec: 11, december: 11
     };
 
     function getCurrentBillingPeriodHeader(refDate = new Date()) {
@@ -2158,4 +2055,1868 @@
 
     function parseTimeToMinutes(timeStr) {
       if (!timeStr) return 0;
-      const m = String(timeStr).trim().match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)?
+      const m = String(timeStr).trim().match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)?$/i);
+      if (!m) return 0;
+      let hr = parseInt(m[1], 10);
+      const min = m[2] ? parseInt(m[2], 10) : 0;
+      const mer = (m[3] || "").toLowerCase();
+      if (mer === "pm" && hr < 12) hr += 12;
+      if (mer === "am" && hr === 12) hr = 0;
+      return hr * 60 + min;
+    }
+
+    function matchLocationProofKey(entryLocation) {
+      const loc = (entryLocation || "").toLowerCase();
+      if (!loc) return null;
+      const keys = Object.keys(appState.proofs);
+      const sortedKeys = [...keys].sort((a, b) => b.length - a.length);
+      for (const k of sortedKeys) {
+        const kl = k.toLowerCase();
+        if (loc.includes(kl)) return k;
+        if (kl.includes("dombivli") && loc.includes("dombivali")) return k;
+      }
+      return null;
+    }
+
+    function computeFirstLocationProofAssignments() {
+      const assignedLocations = new Set();
+      const map = {};
+      for (const entry of appState.entries) {
+        const key = matchLocationProofKey(entry.location);
+        if (!key || assignedLocations.has(key)) continue;
+        const proofObj = appState.proofs[key];
+        const hasProof = proofObj && ((proofObj.images && proofObj.images.length > 0) || (proofObj.driveLink && proofObj.driveLink.trim() !== ""));
+        if (hasProof) {
+          assignedLocations.add(key);
+          map[entry.id] = {
+            key,
+            label: proofObj.label || key,
+            hasImages: proofObj.images && proofObj.images.length > 0,
+            imageCount: proofObj.images ? proofObj.images.length : 0,
+            driveLink: (proofObj.driveLink || "").trim()
+          };
+        }
+      }
+      return map;
+    }
+
+    const FIELD_BOUNDARY_KEYWORDS = [
+      "date", "time", "track\\s+name", "trak\\s+name", "track", "trak",
+      "parents?\\s+name", "parants?\\s+name", "parents?", "parants?",
+      "child\\s+name", "child", "session\\s+no\\.?", "sesson\\s+no\\.?",
+      "session", "sesson", "sess", "mode\\s+of\\s+transportation",
+      "mode\\s+of\\s+transport", "mode", "cost\\s*\\(?amount\\)?",
+      "amount", "amout", "cost", "location", "locaton", "loc",
+      "travelling\\s+proof", "proof\\s+remark", "proof", "action",
+      "acton", "remark", "remak", "reason", "note", "cancelled", "canceled"
+    ].join("|");
+
+    function buildLabeledFieldRegex(labelPattern) {
+      return new RegExp(
+        `(?:^|\\s)(?:${labelPattern})\\s*[:\\-]?\\s*(.+?)(?=\\s+(?:${FIELD_BOUNDARY_KEYWORDS})(?:\\s*[:\\-]|\\s|$)|$)`,
+        "i"
+      );
+    }
+
+    function polishRemarkText(rawNote, isCancelledFlag) {
+      let note = String(rawNote || "").trim().replace(/^[.:\-\s]+|[.\s]+$/g, "");
+      const lower = note.toLowerCase();
+
+      if (!note && isCancelledFlag) {
+        return "Coach attended the session, but it had to be cancelled.";
+      }
+      if (!note) return "";
+
+      if (/\bsleeping\b/.test(lower)) {
+        if (isCancelledFlag) {
+          return "Coach attended the session, but it had to be cancelled because the child was sleeping at that time.";
+        }
+        return "Coach attended the session, but it could not be conducted as the child was sleeping at that time.";
+      }
+      if (/\b(sleepy|not engaged|unengaged)\b/.test(lower)) {
+        return "Coach attended the session, but it had to be cancelled because the child was feeling sleepy and could not stay engaged.";
+      }
+      if (/\b(child\s+(?:was\s+)?not\s+available|child\s+unavailable|not\s+at\s+home)\b/.test(lower)) {
+        return "Coach attended the session, but it could not be conducted as the child was unavailable.";
+      }
+      if (/\b(parent\s+(?:was\s+)?not\s+available|parent\s+unavailable)\b/.test(lower)) {
+        return "Coach attended the session, but it could not be conducted as the parent was unavailable.";
+      }
+      if (/\breschedul(e|ed|ing)\b/.test(lower)) {
+        return "Coach attended the session, and it was rescheduled at the parent's request.";
+      }
+
+      let cleaned = note
+        .replace(/\bi\b/g, "I")
+        .replace(/\bchild\s+was\s+sleep\b/gi, "child was sleeping")
+        .replace(/\bhe\s+was\s+sleep\b/gi, "he was sleeping")
+        .replace(/\bshe\s+was\s+sleep\b/gi, "she was sleeping")
+        .replace(/\s+/g, " ")
+        .trim();
+
+      cleaned = cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+      if (!/[.!?]$/.test(cleaned)) cleaned += ".";
+      return cleaned;
+    }
+
+    function normalizeLocationName(rawLoc) {
+      let loc = toTitleCase(String(rawLoc || "").trim().replace(/\s+/g, " "));
+      loc = loc.replace(/\bDombivali\b/gi, "Dombivli");
+      if (/^runwal\s+garden\s+dombivli\s+east$/i.test(loc)) return "Runwal Garden, Dombivli East";
+      if (/^runwal\s+garden\s+dombivli$/i.test(loc)) return "Runwal Garden, Dombivli";
+      if (/^kalyan\s+west\s+pisavli\s+village$/i.test(loc)) return "Kalyan West, Pisavli Village";
+      return loc;
+    }
+
+    function normalizeTimeString(rawTime) {
+      const m = String(rawTime || "").trim().match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)?$/i);
+      if (!m) return rawTime;
+      let hr = parseInt(m[1], 10);
+      const min = m[2] ? m[2] : "00";
+      let mer = (m[3] || "").toUpperCase();
+      if (!mer) {
+        if (hr >= 12) {
+          mer = "PM";
+          if (hr > 12) hr -= 12;
+        } else {
+          mer = "AM";
+        }
+      }
+      return `${hr}:${min} ${mer}`;
+    }
+
+    function parseNaturalPrompt(rawText) {
+      const lines = rawText.split(/\n+/).map(l => l.trim()).filter(Boolean);
+      const createdEntries = [];
+      const currentYear = new Date().getFullYear();
+
+      for (const line of lines) {
+        let formattedDate = "";
+        let workingText = line;
+
+        const dmyRegex = /\b(?:date\s*[:\-]?\s*)?(\d{1,2})\s*[-\/]?\s*(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s*[-\/]?\s*(\d{2,4})?\b/i;
+        const numDateRegex = /\b(?:date\s*[:\-]?\s*)?(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})\b/i;
+        const mdyRegex = /\b(?:date\s*[:\-]?\s*)?(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s*(\d{2,4}))?\b/i;
+
+        let dateMatch = workingText.match(dmyRegex);
+        if (dateMatch) {
+          const d = parseInt(dateMatch[1], 10);
+          const monIdx = MONTH_MAP[dateMatch[2].toLowerCase()] ?? 0;
+          let y = dateMatch[3] ? parseInt(dateMatch[3], 10) : currentYear;
+          if (y > 2000) y = y % 100;
+          formattedDate = `${d}-${MONTHS[monIdx]}-${String(y).padStart(2, "0")}`;
+          workingText = workingText.replace(dateMatch[0], " ");
+        } else if ((dateMatch = workingText.match(numDateRegex))) {
+          const d = parseInt(dateMatch[1], 10);
+          const monIdx = Math.max(0, Math.min(11, parseInt(dateMatch[2], 10) - 1));
+          let y = parseInt(dateMatch[3], 10);
+          if (y > 2000) y = y % 100;
+          formattedDate = `${d}-${MONTHS[monIdx]}-${String(y).padStart(2, "0")}`;
+          workingText = workingText.replace(dateMatch[0], " ");
+        } else if ((dateMatch = workingText.match(mdyRegex))) {
+          const monIdx = MONTH_MAP[dateMatch[1].toLowerCase()] ?? 0;
+          const d = parseInt(dateMatch[2], 10);
+          let y = dateMatch[3] ? parseInt(dateMatch[3], 10) : currentYear;
+          if (y > 2000) y = y % 100;
+          formattedDate = `${d}-${MONTHS[monIdx]}-${String(y).padStart(2, "0")}`;
+          workingText = workingText.replace(dateMatch[0], " ");
+        } else if (appState.entries.length > 0) {
+          formattedDate = appState.entries[appState.entries.length - 1].date;
+        } else {
+          const now = new Date();
+          formattedDate = `${now.getDate()}-${MONTHS[now.getMonth()]}-${String(now.getFullYear() % 100).padStart(2, "0")}`;
+        }
+
+        const hasActionClause = /\b(?:action|acton|remark|remak|reason|note|travelling\s+proof|proof)\b/i.test(workingText);
+        const segments = hasActionClause ? [workingText] : workingText.split(/\s+and\s+/i);
+
+        for (const seg of segments) {
+          const entry = parseSingleSegment(seg, formattedDate);
+          if (entry) createdEntries.push(entry);
+        }
+      }
+
+      return createdEntries;
+    }
+
+    function parseSingleSegment(segText, formattedDate) {
+      let text = " " + segText.trim().replace(/\s+/g, " ") + " ";
+
+      let rawRemark = "";
+      const remarkMatch = text.match(
+        /(?:^|\s)(?:travelling\s+proof|proof\s+remark|action|acton|remark|remak|reason|note)\s*[:\-]?\s*(.+?)(?=\s+(?:date|time|track|trak|parents?|parants?|child|session|sesson|mode|amount|amout|cost|location|locaton|loc)(?:\s*[:\-]|\s|$)|$)/i
+      );
+      if (remarkMatch) {
+        rawRemark = remarkMatch[1].trim();
+        text = text.replace(remarkMatch[0], " ");
+      }
+
+      const isCancelled = /\b(cancel|cancelled|canceled|sleepy|sleeping|not engaged|unavailable)\b/i.test(text + " " + rawRemark);
+      const keepSessionBlank = /\b(keep\s+session\s+(?:collum|coloum|column\s+)?blank|session\s+blank|no\s+session)\b/i.test(text);
+      text = text.replace(/\b(keep\s+session\s+(?:collum|coloum|column\s+)?blank|session\s+blank|no\s+session)\b/gi, " ");
+
+      let explicitParent = "";
+      const parentMatch = text.match(buildLabeledFieldRegex("parents?\\s+name|parants?\\s+name|parents?|parants?"));
+      if (parentMatch) {
+        explicitParent = toTitleCase(parentMatch[1].trim());
+        text = text.replace(parentMatch[0], " ");
+      }
+
+      let explicitChild = "";
+      const childMatch = text.match(buildLabeledFieldRegex("child\\s+name|child"));
+      if (childMatch) {
+        explicitChild = toTitleCase(childMatch[1].trim());
+        text = text.replace(childMatch[0], " ");
+      }
+
+      let explicitTrack = "";
+      const trackMatch = text.match(buildLabeledFieldRegex("track\\s+name|trak\\s+name|track|trak"));
+      if (trackMatch) {
+        explicitTrack = toTitleCase(trackMatch[1].trim());
+        text = text.replace(trackMatch[0], " ");
+      } else {
+        const standaloneTrack = text.match(/\b(pre-nursery\s*m3|cradle-starter|toddler\s*t3|toddler|infant)\b/i);
+        if (standaloneTrack) {
+          explicitTrack = toTitleCase(standaloneTrack[1].trim());
+          text = text.replace(standaloneTrack[0], " ");
+        }
+      }
+
+      let explicitMode = "";
+      const modeMatch = text.match(buildLabeledFieldRegex("mode\\s+of\\s+transportation|mode\\s+of\\s+transport|mode"));
+      if (modeMatch) {
+        explicitMode = toTitleCase(modeMatch[1].trim());
+        text = text.replace(modeMatch[0], " ");
+      } else {
+        const standaloneMode = text.match(/\b(?:by\s+)?(auto|cab|uber|rapido|ola|train|bus|metro)\b/i);
+        if (standaloneMode) {
+          explicitMode = toTitleCase(standaloneMode[1].trim());
+          text = text.replace(standaloneMode[0], " ");
+        }
+      }
+
+      let explicitLocation = "";
+      const locMatch = text.match(buildLabeledFieldRegex("location|locaton|loc"));
+      if (locMatch) {
+        explicitLocation = normalizeLocationName(locMatch[1]);
+        text = text.replace(locMatch[0], " ");
+      } else {
+        const knownLocRegex = /\b(runwal\s+garden(?:,?\s*dombiv[li]i(?:\s+east)?)?|kalyan\s+west(?:,?\s*pisavli\s+village)?|pisavli\s+village|dombiv[li]i\s+east|mulund|thane)\b/i;
+        const knownLocMatch = text.match(knownLocRegex);
+        if (knownLocMatch) {
+          explicitLocation = normalizeLocationName(knownLocMatch[1]);
+          text = text.replace(knownLocMatch[0], " ");
+        }
+      }
+
+      let explicitTime = "";
+      const labeledTimeMatch = text.match(/\btime\s*[:\-]?\s*(\d{1,2}(?::\d{2})?\s*(?:am|pm)?)\b/i);
+      if (labeledTimeMatch) {
+        explicitTime = normalizeTimeString(labeledTimeMatch[1]);
+        text = text.replace(labeledTimeMatch[0], " ");
+      } else {
+        const bareTimeMatch = text.match(/\b(?:at\s+)?(\d{1,2}(?::\d{2})?\s*(?:am|pm))\b/i);
+        if (bareTimeMatch) {
+          explicitTime = normalizeTimeString(bareTimeMatch[1]);
+          text = text.replace(bareTimeMatch[0], " ");
+        }
+      }
+
+      let cost = null;
+      const amtMatch = text.match(/\b(?:cost\s*\(?amount\)?|amount|amout|cost|rs\.?|₹)\s*[:\-]?\s*(\d+(?:\.\d+)?)\b/i);
+      if (amtMatch) {
+        cost = Math.round(parseFloat(amtMatch[1]));
+        text = text.replace(amtMatch[0], " ");
+      }
+
+      let sessionNo = null;
+      const sessMatch = text.match(/\b(?:session\s+no\.?|sesson\s+no\.?|session|sesson|sess)\s*[:\-]?\s*(starter|\d+)\b/i);
+      if (sessMatch) {
+        sessionNo = toTitleCase(sessMatch[1]);
+        text = text.replace(sessMatch[0], " ");
+      }
+
+      const remainingNums = [...text.matchAll(/\b(\d+)\b/g)].map(m => parseInt(m[1], 10));
+      if (cost === null && sessionNo === null) {
+        if (remainingNums.length >= 2) {
+          sessionNo = String(remainingNums[0]);
+          cost = remainingNums[1];
+        } else if (remainingNums.length === 1) {
+          cost = remainingNums[0];
+          if (isCancelled || keepSessionBlank) sessionNo = "";
+        }
+      } else if (cost === null && remainingNums.length >= 1) {
+        cost = remainingNums[remainingNums.length - 1];
+      } else if (sessionNo === null && !isCancelled && !keepSessionBlank && remainingNums.length >= 1) {
+        sessionNo = String(remainingNums[0]);
+      }
+
+      let matchedPreset = null;
+      const sortedPresets = [...appState.presets].sort((a, b) => b.child.length - a.child.length);
+      const searchTarget = (explicitChild || text).toLowerCase();
+      for (const p of sortedPresets) {
+        const firstName = p.child.split(/\s+/)[0].toLowerCase();
+        const fullName = p.child.toLowerCase();
+        if (searchTarget.includes(fullName) || new RegExp(`\\b${escapeRegExp(firstName)}\\b`, "i").test(searchTarget)) {
+          matchedPreset = p;
+          break;
+        }
+      }
+
+      let childName = explicitChild || (matchedPreset ? matchedPreset.child : "");
+      if (!childName) {
+        const cleanedName = text
+          .replace(new RegExp(`\\b(${FIELD_BOUNDARY_KEYWORDS})\\b`, "gi"), " ")
+          .replace(/\b(rest|all|same|as|before|previous|which|was|on|the|is|for|there|of|cancel|cancelled|canceled|sleepy|sleeping|at|that|he|she|it|in|to|from)\b/gi, " ")
+          .replace(/\d+/g, " ")
+          .replace(/[^a-zA-Z\s]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+        childName = cleanedName ? toTitleCase(cleanedName) : "Student";
+      }
+
+      if (cost === null) {
+        const prevSameChild = [...appState.entries].reverse().find(e => e.child.toLowerCase() === childName.toLowerCase());
+        cost = prevSameChild ? prevSameChild.cost : 0;
+      }
+
+      if (sessionNo === null) {
+        if (isCancelled || keepSessionBlank) {
+          sessionNo = "";
+        } else {
+          const prevSameChild = [...appState.entries].reverse().find(e => e.child.toLowerCase() === childName.toLowerCase() && /^\d+$/.test(String(e.session)));
+          sessionNo = prevSameChild ? String(parseInt(prevSameChild.session, 10) + 1) : "1";
+        }
+      }
+
+      const finalRemark = polishRemarkText(rawRemark, isCancelled);
+
+      return {
+        id: uid("row"),
+        date: formattedDate,
+        time: explicitTime || (matchedPreset ? matchedPreset.time : "11:00 AM"),
+        track: explicitTrack || (matchedPreset ? matchedPreset.track : "Infant"),
+        parent: explicitParent || (matchedPreset ? matchedPreset.parent : ""),
+        child: childName,
+        session: (isCancelled || keepSessionBlank) && !sessMatch ? "" : sessionNo,
+        mode: explicitMode || (matchedPreset ? matchedPreset.mode : "Auto"),
+        cost: cost,
+        location: explicitLocation || (matchedPreset ? matchedPreset.location : "Dombivli East"),
+        remark: finalRemark
+      };
+    }
+
+    function toTitleCase(str) {
+      return str.replace(/\w\S*/g, w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
+    }
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function renderAll() {
+      document.getElementById("billingPeriodInput").value = appState.billingPeriod;
+      renderQuickStudentChips();
+      renderEntriesTable();
+      renderPresetsGrid();
+      renderProofsGrid();
+      updateSummaryStats();
+    }
+
+    function getTodayShortDate() {
+      const now = new Date();
+      return `${now.getDate()}-${MONTHS[now.getMonth()]}-${String(now.getFullYear() % 100).padStart(2, "0")}`;
+    }
+
+    function openQuickAddFromPreset(presetId) {
+      const p = appState.presets.find(x => x.id === presetId);
+      if (!p) return;
+
+      const prevRows = appState.entries.filter(e => e.child.toLowerCase() === p.child.toLowerCase());
+      const lastRow = prevRows[prevRows.length - 1];
+      let nextSession = "1";
+      if (lastRow && /^\d+$/.test(String(lastRow.session))) {
+        nextSession = String(parseInt(lastRow.session, 10) + 1);
+      } else if (lastRow && lastRow.session) {
+        nextSession = lastRow.session;
+      }
+
+      document.getElementById("rowModalTitle").textContent = `Quick Add Session — ${p.child}`;
+      document.getElementById("editRowId").value = "";
+      document.getElementById("fieldDate").value = getTodayShortDate();
+      document.getElementById("fieldTime").value = p.time || "11:00 AM";
+      document.getElementById("fieldChild").value = p.child;
+      document.getElementById("fieldParent").value = p.parent || "";
+      document.getElementById("fieldTrack").value = p.track || "Infant";
+      document.getElementById("fieldSession").value = nextSession;
+      document.getElementById("fieldMode").value = p.mode || "Auto";
+      document.getElementById("fieldCost").value = lastRow ? lastRow.cost : "";
+      document.getElementById("fieldLocation").value = p.location || "";
+      document.getElementById("fieldRemark").value = "";
+      openModal("rowModalBackdrop");
+      setTimeout(() => document.getElementById("fieldCost").focus(), 60);
+    }
+
+    function insertPresetIntoPrompt(presetId) {
+      const p = appState.presets.find(x => x.id === presetId);
+      if (!p) return;
+
+      const prevRows = appState.entries.filter(e => e.child.toLowerCase() === p.child.toLowerCase());
+      const lastRow = prevRows[prevRows.length - 1];
+      const nextSession = (lastRow && /^\d+$/.test(String(lastRow.session)))
+        ? String(parseInt(lastRow.session, 10) + 1)
+        : "1";
+      const amtHint = lastRow && lastRow.cost ? ` amount ${lastRow.cost}` : " amount ";
+
+      const promptLine = `${getTodayShortDate().toLowerCase()} ${p.child.toLowerCase()} session ${nextSession}${amtHint}`;
+      const inp = document.getElementById("promptInput");
+      inp.value = inp.value.trim() ? inp.value.trim() + "\n" + promptLine : promptLine;
+
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach(panel => panel.classList.remove("active"));
+      document.querySelector('.tab-btn[data-tab="tabEntries"]').classList.add("active");
+      document.getElementById("tabEntries").classList.add("active");
+
+      inp.focus();
+      inp.setSelectionRange(inp.value.length, inp.value.length);
+      showToast(`Inserted ${p.child} into prompt — adjust session/amount and click Add!`);
+    }
+
+    function renderQuickStudentChips() {
+      const host = document.getElementById("quickStudentChips");
+      if (!host) return;
+      host.innerHTML = "";
+      appState.presets.forEach(p => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "student-quick-chip";
+        btn.dataset.quickPreset = p.id;
+        btn.title = `${p.track} • ${p.time} • ${p.location}`;
+        btn.innerHTML = `+ ${escapeHtml(p.child)} <span style="opacity: 0.65; font-weight: 500;">(${escapeHtml(p.location.split(",")[0])})</span>`;
+        host.appendChild(btn);
+      });
+    }
+
+    function updateSummaryStats() {
+      const total = appState.entries.reduce((sum, r) => sum + (Number(r.cost) || 0), 0);
+      const formatted = "₹" + total.toLocaleString("en-IN");
+      document.getElementById("statCount").textContent = appState.entries.length;
+      document.getElementById("statTotal").textContent = formatted;
+      document.getElementById("tableFooterTotal").textContent = formatted;
+      document.getElementById("badgeEntries").textContent = appState.entries.length;
+      document.getElementById("badgePresets").textContent = appState.presets.length;
+
+      const heroStats = document.getElementById("heroVersionStats");
+      if (heroStats) {
+        heroStats.textContent = `${appState.entries.length} Sessions • ${formatted} Total`;
+      }
+
+      let totalProofs = 0;
+      Object.values(appState.proofs).forEach(p => {
+        if ((p.images && p.images.length) || (p.driveLink && p.driveLink.trim())) totalProofs++;
+      });
+      document.getElementById("badgeProofs").textContent = totalProofs;
+    }
+
+    function renderEntriesTable() {
+      const tbody = document.getElementById("entriesTbody");
+      const mobileList = document.getElementById("mobileEntriesList");
+      tbody.innerHTML = "";
+      if (mobileList) mobileList.innerHTML = "";
+
+      const proofAssignments = computeFirstLocationProofAssignments();
+
+      if (appState.entries.length === 0) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td colspan="11" class="center" style="padding: 28px; color: var(--text-muted);">No sessions logged yet. Type a prompt above or click <strong>+ Add Row Manually</strong>.</td>`;
+        tbody.appendChild(tr);
+
+        if (mobileList) {
+          mobileList.innerHTML = `<div style="text-align: center; padding: 26px 14px; color: var(--text-muted); font-size: 0.88rem;">No sessions logged yet. Tap a student chip above or tap <strong>＋ Log Visit</strong>.</div>`;
+        }
+        return;
+      }
+
+      appState.entries.forEach((row) => {
+        const tr = document.createElement("tr");
+        const autoProof = proofAssignments[row.id];
+
+        let proofCellHtml = "";
+        if (row.remark && row.remark.trim()) {
+          proofCellHtml = `<span class="remark-text">${escapeHtml(row.remark)}</span>`;
+        } else if (autoProof) {
+          const tag = autoProof.hasImages
+            ? `View ${autoProof.label} Proof (${autoProof.imageCount} img)`
+            : `View ${autoProof.label} Link`;
+          proofCellHtml = `<button type="button" class="proof-badge" data-jump-proof="${escapeHtml(autoProof.key)}">📎 ${escapeHtml(tag)}</button>`;
+        } else {
+          proofCellHtml = `<span style="color: var(--text-muted);">—</span>`;
+        }
+
+        tr.innerHTML = `
+          <td class="center" style="white-space: nowrap; font-weight: 500;">${escapeHtml(row.date)}</td>
+          <td class="center" style="white-space: nowrap;">${escapeHtml(row.time)}</td>
+          <td>${escapeHtml(row.track)}</td>
+          <td>${escapeHtml(row.parent)}</td>
+          <td style="font-weight: 600; color: var(--text-main);">${escapeHtml(row.child)}</td>
+          <td class="center">${escapeHtml(row.session)}</td>
+          <td class="center">${escapeHtml(row.mode)}</td>
+          <td class="right amount-cell">₹${(Number(row.cost) || 0).toLocaleString("en-IN")}</td>
+          <td>${escapeHtml(row.location)}</td>
+          <td>${proofCellHtml}</td>
+          <td class="center" style="white-space: nowrap;">
+            <button type="button" class="btn btn-ghost btn-sm" data-edit-row="${row.id}" title="Edit row">Edit</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-dup-row="${row.id}" title="Duplicate row">Copy</button>
+            <button type="button" class="btn btn-danger-ghost btn-sm" data-del-row="${row.id}" title="Delete row">✕</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+
+        if (mobileList) {
+          const card = document.createElement("div");
+          card.className = "m-entry-card";
+          const sessionTag = row.session ? `Session: ${escapeHtml(row.session)}` : `Cancelled / No Session`;
+          const parentTag = row.parent ? ` &bull; Parent: ${escapeHtml(row.parent)}` : "";
+          card.innerHTML = `
+            <div class="m-entry-top">
+              <div>
+                <div class="m-entry-child">${escapeHtml(row.child)}</div>
+                <div class="m-entry-sub">${escapeHtml(row.date)} &bull; ${escapeHtml(row.time)}${parentTag}</div>
+              </div>
+              <div class="m-entry-cost">₹${(Number(row.cost) || 0).toLocaleString("en-IN")}</div>
+            </div>
+            <div class="m-entry-pills">
+              <span class="m-pill">${sessionTag}</span>
+              <span class="m-pill">📍 ${escapeHtml(row.location)}</span>
+              <span class="m-pill">${escapeHtml(row.track)}</span>
+              <span class="m-pill">${escapeHtml(row.mode)}</span>
+            </div>
+            ${(row.remark || autoProof) ? `<div style="font-size: 0.8rem;">${proofCellHtml}</div>` : ""}
+            <div class="m-entry-actions">
+              <button type="button" class="btn btn-ghost btn-sm" data-edit-row="${row.id}">Edit</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-dup-row="${row.id}">Copy</button>
+              <button type="button" class="btn btn-danger-ghost btn-sm" data-del-row="${row.id}">Delete</button>
+            </div>
+          `;
+          mobileList.appendChild(card);
+        }
+      });
+
+      if (mobileList) {
+        const total = appState.entries.reduce((sum, r) => sum + (Number(r.cost) || 0), 0);
+        const totalCard = document.createElement("div");
+        totalCard.className = "mobile-total-card";
+        totalCard.innerHTML = `
+          <div>
+            <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); font-weight: 700;">Total Travelling Expense</div>
+            <div style="font-size: 0.78rem; color: var(--text-muted);">${appState.entries.length} session(s) logged</div>
+          </div>
+          <div style="font-size: 1.35rem; font-weight: 800; color: var(--accent);">₹${total.toLocaleString("en-IN")}</div>
+        `;
+        mobileList.appendChild(totalCard);
+      }
+    }
+
+    function renderPresetsGrid() {
+      const grid = document.getElementById("presetsGrid");
+      grid.innerHTML = "";
+      appState.presets.forEach(p => {
+        const div = document.createElement("div");
+        div.className = "preset-card";
+        div.dataset.cardPreset = p.id;
+        div.title = "Click to Quick Add a session for " + p.child;
+        div.innerHTML = `
+          <div>
+            <div class="preset-card-top">
+              <span class="preset-name">${escapeHtml(p.child)}</span>
+              <span style="font-size: 0.74rem; background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(240, 179, 90, 0.35); padding: 2px 8px; border-radius: 999px; font-weight: 600;">${escapeHtml(p.track)}</span>
+            </div>
+            <div class="preset-meta" style="margin-top: 8px;">
+              <span><strong>Time:</strong> ${escapeHtml(p.time)} &bull; <strong>Mode:</strong> ${escapeHtml(p.mode)}</span>
+              <span><strong>Parent:</strong> ${p.parent ? escapeHtml(p.parent) : "<em>(blank)</em>"}</span>
+              <span><strong>Location:</strong> ${escapeHtml(p.location)}</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-light); padding-top: 10px;">
+            <div style="display: flex; gap: 6px;">
+              <button type="button" class="btn btn-primary btn-sm" data-use-preset="${p.id}">+ Quick Add</button>
+              <button type="button" class="btn btn-outline btn-sm" data-prompt-preset="${p.id}">To Prompt</button>
+            </div>
+            <div style="display: flex; gap: 4px;">
+              <button type="button" class="btn btn-ghost btn-sm" data-edit-preset="${p.id}">Edit</button>
+              <button type="button" class="btn btn-danger-ghost btn-sm" data-del-preset="${p.id}">Delete</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(div);
+      });
+    }
+
+    function renderProofsGrid() {
+      const grid = document.getElementById("proofsGrid");
+      grid.innerHTML = "";
+      Object.entries(appState.proofs).forEach(([key, proof], cardIdx) => {
+        const inputId = `proof_file_input_${cardIdx}`;
+        const card = document.createElement("div");
+        card.className = "proof-card";
+        const imgsHtml = (proof.images || []).map((img, idx) => `
+          <div class="proof-thumb-item">
+            <img src="${img.dataUrl}" alt="${escapeHtml(img.name)}" />
+            <button type="button" class="proof-thumb-del" data-del-proof-img="${escapeHtml(key)}|${idx}" title="Remove image">✕</button>
+          </div>
+        `).join("");
+
+        card.innerHTML = `
+          <div class="proof-card-header">
+            <span>📍 ${escapeHtml(proof.label || key)}</span>
+            <span style="font-size: 0.74rem; font-weight: 500; color: var(--text-muted);">${(proof.images || []).length} image(s)</span>
+          </div>
+          <div class="proof-card-body">
+            <div class="form-group">
+              <label>Google Drive / PDF Proof Link (optional)</label>
+              <input type="text" data-proof-link="${escapeHtml(key)}" value="${escapeHtml(proof.driveLink || "")}" placeholder="https://drive.google.com/file/d/..." />
+            </div>
+            <div>
+              <label style="font-size: 0.78rem; font-weight: 600; color: var(--text-secondary); display: block; margin-bottom: 6px;">Receipt Images (Embedded in Excel Proofs Sheet)</label>
+              <div class="proof-thumbs">${imgsHtml}</div>
+              <div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+                <input type="file" id="${inputId}" class="visually-hidden-file" accept="image/*" multiple data-upload-proof="${escapeHtml(key)}" />
+                <label for="${inputId}" class="btn btn-outline btn-sm" style="cursor: pointer;">
+                  + Upload Receipt Images
+                </label>
+                <button type="button" class="btn btn-danger-ghost btn-sm" data-del-proof-loc="${escapeHtml(key)}">Remove Location</button>
+              </div>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 760;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.72);
+            resolve({ name: file.name, dataUrl, width: w, height: h });
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function generateAndDownloadXlsx() {
+      if (appState.entries.length === 0) {
+        showToast("Add at least one row before downloading Excel.", true);
+        return;
+      }
+
+      const proofAssignments = computeFirstLocationProofAssignments();
+      const locationsWithImages = [];
+      const locationProofTargetCell = {};
+
+      let currentProofRow = 2;
+      Object.entries(appState.proofs).forEach(([key, proof]) => {
+        const hasImgs = proof.images && proof.images.length > 0;
+        const hasLink = proof.driveLink && proof.driveLink.trim() !== "";
+        if (hasImgs || hasLink) {
+          locationProofTargetCell[key] = `Proofs!A${currentProofRow}`;
+          locationsWithImages.push({
+            key,
+            label: proof.label || key,
+            driveLink: (proof.driveLink || "").trim(),
+            images: proof.images || [],
+            startRow: currentProofRow
+          });
+          currentProofRow += hasImgs ? 26 : 4;
+        }
+      });
+
+      const hasProofsSheet = locationsWithImages.length > 0;
+
+      const sharedStrings = [];
+      const sharedStringMap = new Map();
+      function sIdx(str) {
+        const s = String(str ?? "");
+        if (sharedStringMap.has(s)) return sharedStringMap.get(s);
+        const idx = sharedStrings.length;
+        sharedStrings.push(s);
+        sharedStringMap.set(s, idx);
+        return idx;
+      }
+
+      function colLetter(n) {
+        let s = "";
+        while (n > 0) {
+          const m = (n - 1) % 26;
+          s = String.fromCharCode(65 + m) + s;
+          n = Math.floor((n - 1) / 26);
+        }
+        return s;
+      }
+
+      function xmlEsc(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&apos;");
+      }
+
+      const headers = [
+        "Date of the session / Day",
+        "Time of the session",
+        "Track name",
+        "Parents Name",
+        "Child name",
+        "Session No.",
+        "Mode of transportation",
+        "Cost (Amount)",
+        "Location",
+        "Travelling proof"
+      ];
+
+      let sheet1RowsXml = "";
+      const hyperlinksXml = [];
+      const sheetRels = [];
+      let relCounter = 1;
+
+      const bannerIdx = sIdx(appState.billingPeriod);
+      sheet1RowsXml += `<row r="1" ht="30" customHeight="1">`;
+      sheet1RowsXml += `<c r="A1" t="s" s="1"><v>${bannerIdx}</v></c>`;
+      for (let c = 2; c <= 10; c++) {
+        sheet1RowsXml += `<c r="${colLetter(c)}1" s="1"/>`;
+      }
+      sheet1RowsXml += `</row>`;
+
+      sheet1RowsXml += `<row r="2" ht="26" customHeight="1">`;
+      headers.forEach((h, i) => {
+        const ref = `${colLetter(i + 1)}2`;
+        sheet1RowsXml += `<c r="${ref}" t="s" s="2"><v>${sIdx(h)}</v></c>`;
+      });
+      sheet1RowsXml += `</row>`;
+
+      appState.entries.forEach((entry, idx) => {
+        const rNum = idx + 3;
+        const isEven = idx % 2 === 1;
+        const sCenter = isEven ? 4 : 3;
+        const sLeft = isEven ? 6 : 5;
+        const sCurr = isEven ? 8 : 7;
+        const sLink = isEven ? 10 : 9;
+
+        const autoProof = proofAssignments[entry.id];
+        let proofText = "";
+        let proofStyle = sLeft;
+
+        if (entry.remark && entry.remark.trim()) {
+          proofText = entry.remark.trim();
+        } else if (autoProof) {
+          proofText = `View ${autoProof.label} Proof`;
+          proofStyle = sLink;
+          const cellRef = `J${rNum}`;
+          if (autoProof.hasImages && locationProofTargetCell[autoProof.key]) {
+            hyperlinksXml.push(`<hyperlink ref="${cellRef}" location="${xmlEsc(locationProofTargetCell[autoProof.key])}" display="${xmlEsc(proofText)}"/>`);
+          } else if (autoProof.driveLink) {
+            const rId = `rId${relCounter++}`;
+            sheetRels.push(`<Relationship Id="${rId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="${xmlEsc(autoProof.driveLink)}" TargetMode="External"/>`);
+            hyperlinksXml.push(`<hyperlink ref="${cellRef}" r:id="${rId}" display="${xmlEsc(proofText)}"/>`);
+          } else if (locationProofTargetCell[autoProof.key]) {
+            hyperlinksXml.push(`<hyperlink ref="${cellRef}" location="${xmlEsc(locationProofTargetCell[autoProof.key])}" display="${xmlEsc(proofText)}"/>`);
+          }
+        }
+
+        const sessStr = String(entry.session ?? "").trim();
+        const isSessNum = /^\d+$/.test(sessStr);
+
+        sheet1RowsXml += `<row r="${rNum}" ht="22" customHeight="1">`;
+        sheet1RowsXml += `<c r="A${rNum}" t="s" s="${sCenter}"><v>${sIdx(entry.date)}</v></c>`;
+        sheet1RowsXml += `<c r="B${rNum}" t="s" s="${sCenter}"><v>${sIdx(entry.time)}</v></c>`;
+        sheet1RowsXml += `<c r="C${rNum}" t="s" s="${sLeft}"><v>${sIdx(entry.track)}</v></c>`;
+        sheet1RowsXml += `<c r="D${rNum}" t="s" s="${sLeft}"><v>${sIdx(entry.parent)}</v></c>`;
+        sheet1RowsXml += `<c r="E${rNum}" t="s" s="${sLeft}"><v>${sIdx(entry.child)}</v></c>`;
+        if (isSessNum) {
+          sheet1RowsXml += `<c r="F${rNum}" s="${sCenter}"><v>${Number(sessStr)}</v></c>`;
+        } else {
+          sheet1RowsXml += `<c r="F${rNum}" t="s" s="${sCenter}"><v>${sIdx(sessStr)}</v></c>`;
+        }
+        sheet1RowsXml += `<c r="G${rNum}" t="s" s="${sCenter}"><v>${sIdx(entry.mode)}</v></c>`;
+        sheet1RowsXml += `<c r="H${rNum}" s="${sCurr}"><v>${Number(entry.cost) || 0}</v></c>`;
+        sheet1RowsXml += `<c r="I${rNum}" t="s" s="${sLeft}"><v>${sIdx(entry.location)}</v></c>`;
+        sheet1RowsXml += `<c r="J${rNum}" t="s" s="${proofStyle}"><v>${sIdx(proofText)}</v></c>`;
+        sheet1RowsXml += `</row>`;
+      });
+
+      const lastDataRow = appState.entries.length + 2;
+      const totalRow = lastDataRow + 1;
+      const totalSumVal = appState.entries.reduce((acc, r) => acc + (Number(r.cost) || 0), 0);
+
+      sheet1RowsXml += `<row r="${totalRow}" ht="25" customHeight="1">`;
+      sheet1RowsXml += `<c r="A${totalRow}" t="s" s="11"><v>${sIdx("TOTAL TRAVELLING EXPENSE")}</v></c>`;
+      for (let c = 2; c <= 7; c++) {
+        sheet1RowsXml += `<c r="${colLetter(c)}${totalRow}" s="11"/>`;
+      }
+      sheet1RowsXml += `<c r="H${totalRow}" s="12"><f>SUM(H3:H${lastDataRow})</f><v>${totalSumVal}</v></c>`;
+      sheet1RowsXml += `<c r="I${totalRow}" s="11"/>`;
+      sheet1RowsXml += `<c r="J${totalRow}" s="11"/>`;
+      sheet1RowsXml += `</row>`;
+
+      const sheet1Xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheetViews>
+    <sheetView workbookViewId="0">
+      <pane ySplit="2" topLeftCell="A3" activePane="bottomLeft" state="frozen"/>
+    </sheetView>
+  </sheetViews>
+  <sheetFormatPr defaultRowHeight="21"/>
+  <cols>
+    <col min="1" max="1" width="22" customWidth="1"/>
+    <col min="2" max="2" width="17" customWidth="1"/>
+    <col min="3" max="3" width="18" customWidth="1"/>
+    <col min="4" max="4" width="18" customWidth="1"/>
+    <col min="5" max="5" width="21" customWidth="1"/>
+    <col min="6" max="6" width="13" customWidth="1"/>
+    <col min="7" max="7" width="22" customWidth="1"/>
+    <col min="8" max="8" width="16" customWidth="1"/>
+    <col min="9" max="9" width="28" customWidth="1"/>
+    <col min="10" max="10" width="38" customWidth="1"/>
+  </cols>
+  <sheetData>${sheet1RowsXml}</sheetData>
+  <mergeCells count="2">
+    <mergeCell ref="A1:J1"/>
+    <mergeCell ref="A${totalRow}:G${totalRow}"/>
+  </mergeCells>
+  ${hyperlinksXml.length ? `<hyperlinks>${hyperlinksXml.join("")}</hyperlinks>` : ""}
+  <pageSetup paperSize="9" orientation="landscape"/>
+</worksheet>`;
+
+      let sheet2Xml = "";
+      let drawingXml = "";
+      let drawingRelsXml = "";
+      let sheet2RelsXml = "";
+      const mediaFiles = [];
+
+      if (hasProofsSheet) {
+        let s2Rows = "";
+        const s2Links = [];
+        const s2RelsList = [];
+        let s2RelId = 1;
+        const anchors = [];
+        let imgCounter = 1;
+
+        locationsWithImages.forEach(locBlock => {
+          const rHeader = locBlock.startRow;
+          s2Rows += `<row r="${rHeader}" ht="26" customHeight="1">`;
+          s2Rows += `<c r="A${rHeader}" t="s" s="1"><v>${sIdx("LOCATION PROOF: " + locBlock.label.toUpperCase())}</v></c>`;
+          for (let c = 2; c <= 8; c++) s2Rows += `<c r="${colLetter(c)}${rHeader}" s="1"/>`;
+          s2Rows += `</row>`;
+
+          const rSub = rHeader + 1;
+          s2Rows += `<row r="${rSub}" ht="21" customHeight="1">`;
+          s2Rows += `<c r="A${rSub}" t="s" s="9"><v>${sIdx("← Back to Travel Expense Sheet")}</v></c>`;
+          s2Links.push(`<hyperlink ref="A${rSub}" location="'Travel Expenses'!A1" display="Back to Travel Expense Sheet"/>`);
+
+          if (locBlock.driveLink) {
+            const rId = `rId${s2RelId++}`;
+            s2RelsList.push(`<Relationship Id="${rId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="${xmlEsc(locBlock.driveLink)}" TargetMode="External"/>`);
+            s2Rows += `<c r="D${rSub}" t="s" s="9"><v>${sIdx("Open Google Drive PDF / Folder Link")}</v></c>`;
+            s2Links.push(`<hyperlink ref="D${rSub}" r:id="${rId}" display="Open Google Drive PDF / Folder Link"/>`);
+          }
+          s2Rows += `</row>`;
+
+          locBlock.images.forEach((imgObj, iIdx) => {
+            const mediaName = `image${imgCounter}.jpg`;
+            const drawRelId = `rId${imgCounter}`;
+            imgCounter++;
+
+            const base64Data = imgObj.dataUrl.split(",")[1];
+            mediaFiles.push({ path: `xl/media/${mediaName}`, bytes: base64ToUint8Array(base64Data) });
+            drawingRelsXml += `<Relationship Id="${drawRelId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/${mediaName}"/>`;
+
+            const startCol = iIdx * 4;
+            const endCol = startCol + 3;
+            const startRowZeroBased = rHeader + 1;
+            const endRowZeroBased = startRowZeroBased + 22;
+
+            anchors.push(`
+              <xdr:twoCellAnchor editAs="oneCell">
+                <xdr:from><xdr:col>${startCol}</xdr:col><xdr:colOff>38100</xdr:colOff><xdr:row>${startRowZeroBased}</xdr:row><xdr:rowOff>38100</xdr:rowOff></xdr:from>
+                <xdr:to><xdr:col>${endCol}</xdr:col><xdr:colOff>571500</xdr:colOff><xdr:row>${endRowZeroBased}</xdr:row><xdr:rowOff>152400</xdr:rowOff></xdr:to>
+                <xdr:pic>
+                  <xdr:nvPicPr>
+                    <xdr:cNvPr id="${imgCounter + 10}" name="${xmlEsc(imgObj.name || mediaName)}"/>
+                    <xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr>
+                  </xdr:nvPicPr>
+                  <xdr:blipFill>
+                    <a:blip r:embed="${drawRelId}"/>
+                    <a:stretch><a:fillRect/></a:stretch>
+                  </xdr:blipFill>
+                  <xdr:spPr>
+                    <a:xfrm><a:off x="0" y="0"/><a:ext cx="2400000" cy="3200000"/></a:xfrm>
+                    <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                  </xdr:spPr>
+                </xdr:pic>
+                <xdr:clientData/>
+              </xdr:twoCellAnchor>
+            `);
+          });
+        });
+
+        const drawRelIdOnSheet = `rId${s2RelId++}`;
+        if (mediaFiles.length > 0) {
+          s2RelsList.push(`<Relationship Id="${drawRelIdOnSheet}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing" Target="../drawings/drawing1.xml"/>`);
+        }
+
+        const mergeList = locationsWithImages.map(b => `<mergeCell ref="A${b.startRow}:H${b.startRow}"/>`).join("");
+
+        sheet2Xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheetFormatPr defaultRowHeight="20"/>
+  <cols><col min="1" max="12" width="16" customWidth="1"/></cols>
+  <sheetData>${s2Rows}</sheetData>
+  <mergeCells count="${locationsWithImages.length}">${mergeList}</mergeCells>
+  ${s2Links.length ? `<hyperlinks>${s2Links.join("")}</hyperlinks>` : ""}
+  ${mediaFiles.length > 0 ? `<drawing r:id="${drawRelIdOnSheet}"/>` : ""}
+</worksheet>`;
+
+        if (s2RelsList.length > 0) {
+          sheet2RelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${s2RelsList.join("")}</Relationships>`;
+        }
+
+        if (mediaFiles.length > 0) {
+          drawingXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  ${anchors.join("")}
+</xdr:wsDr>`;
+          drawingRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${drawingRelsXml}</Relationships>`;
+        }
+      }
+
+      const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <numFmts count="1">
+    <numFmt numFmtId="164" formatCode="₹#,##0"/>
+  </numFmts>
+  <fonts count="6">
+    <font><sz val="11"/><color rgb="FF0F172A"/><name val="Calibri"/></font>
+    <font><b/><sz val="13"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>
+    <font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>
+    <font><b/><sz val="11"/><color rgb="FF0F172A"/><name val="Calibri"/></font>
+    <font><u/><sz val="11"/><color rgb="FF1D4ED8"/><name val="Calibri"/></font>
+    <font><b/><sz val="11"/><color rgb="FF065F46"/><name val="Calibri"/></font>
+  </fonts>
+  <fills count="6">
+    <fill><patternFill patternType="none"/></fill>
+    <fill><patternFill patternType="gray125"/></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF1E293B"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF334155"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFF8FAFC"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFE2E8F0"/></patternFill></fill>
+  </fills>
+  <borders count="3">
+    <border><left/><right/><top/><bottom/><diagonal/></border>
+    <border>
+      <left style="thin"><color rgb="FFCBD5E1"/></left>
+      <right style="thin"><color rgb="FFCBD5E1"/></right>
+      <top style="thin"><color rgb="FFCBD5E1"/></top>
+      <bottom style="thin"><color rgb="FFCBD5E1"/></bottom>
+    </border>
+    <border>
+      <left style="thin"><color rgb="FF94A3B8"/></left>
+      <right style="thin"><color rgb="FF94A3B8"/></right>
+      <top style="medium"><color rgb="FF1E293B"/></top>
+      <bottom style="double"><color rgb="FF1E293B"/></bottom>
+    </border>
+  </borders>
+  <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+  <cellXfs count="13">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+    <xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="2" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="4" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="4" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="164" fontId="3" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+    <xf numFmtId="164" fontId="3" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="4" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="4" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="3" fillId="5" borderId="2" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+    <xf numFmtId="164" fontId="5" fillId="5" borderId="2" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+  </cellXfs>
+</styleSheet>`;
+
+      const sharedStringsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" count="${sharedStrings.length}" uniqueCount="${sharedStrings.length}">
+  ${sharedStrings.map(s => `<si><t xml:space="preserve">${xmlEsc(s)}</t></si>`).join("")}
+</sst>`;
+
+      const workbookXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheets>
+    <sheet name="Travel Expenses" sheetId="1" r:id="rId1"/>
+    ${hasProofsSheet ? `<sheet name="Proofs" sheetId="2" r:id="rId2"/>` : ""}
+  </sheets>
+</workbook>`;
+
+      const workbookRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+  ${hasProofsSheet ? `<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/>` : ""}
+  <Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+  <Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings" Target="sharedStrings.xml"/>
+</Relationships>`;
+
+      const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`;
+
+      const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  ${mediaFiles.length > 0 ? `<Default Extension="jpg" ContentType="image/jpeg"/>` : ""}
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+  ${hasProofsSheet ? `<Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>` : ""}
+  ${mediaFiles.length > 0 ? `<Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>` : ""}
+  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+  <Override PartName="/xl/sharedStrings.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml"/>
+</Types>`;
+
+      const zipEntries = [
+        { name: "[Content_Types].xml", data: strToUint8Array(contentTypesXml) },
+        { name: "_rels/.rels", data: strToUint8Array(rootRelsXml) },
+        { name: "xl/workbook.xml", data: strToUint8Array(workbookXml) },
+        { name: "xl/_rels/workbook.xml.rels", data: strToUint8Array(workbookRelsXml) },
+        { name: "xl/styles.xml", data: strToUint8Array(stylesXml) },
+        { name: "xl/sharedStrings.xml", data: strToUint8Array(sharedStringsXml) },
+        { name: "xl/worksheets/sheet1.xml", data: strToUint8Array(sheet1Xml) }
+      ];
+
+      if (sheetRels.length > 0) {
+        const s1Rels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheetRels.join("")}</Relationships>`;
+        zipEntries.push({ name: "xl/worksheets/_rels/sheet1.xml.rels", data: strToUint8Array(s1Rels) });
+      }
+
+      if (hasProofsSheet) {
+        zipEntries.push({ name: "xl/worksheets/sheet2.xml", data: strToUint8Array(sheet2Xml) });
+        if (sheet2RelsXml) {
+          zipEntries.push({ name: "xl/worksheets/_rels/sheet2.xml.rels", data: strToUint8Array(sheet2RelsXml) });
+        }
+        if (mediaFiles.length > 0) {
+          zipEntries.push({ name: "xl/drawings/drawing1.xml", data: strToUint8Array(drawingXml) });
+          zipEntries.push({ name: "xl/drawings/_rels/drawing1.xml.rels", data: strToUint8Array(drawingRelsXml) });
+          mediaFiles.forEach(mf => zipEntries.push({ name: mf.path, data: mf.bytes }));
+        }
+      }
+
+      const zipBlob = buildZipBlob(zipEntries);
+      const safeName = appState.billingPeriod.replace(/[^a-zA-Z0-9]+/g, "_").replace(/^_|_$/g, "");
+      const fileName = `Travel_Expense_${safeName || "Sheet"}.xlsx`;
+      const isMobileDevice = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+      if (isMobileDevice && navigator.share && navigator.canShare) {
+        try {
+          const shareFile = new File([zipBlob], fileName, {
+            type: "application/octet-stream"
+          });
+          if (navigator.canShare({ files: [shareFile] })) {
+            await navigator.share({
+              files: [shareFile],
+              title: fileName,
+              text: `Travel Expense Sheet (${appState.billingPeriod})`
+            });
+            showToast(`Ready to save/share ${fileName}!`);
+            return;
+          }
+        } catch (shareErr) {
+          if (shareErr && shareErr.name === "AbortError") return;
+        }
+      }
+
+      const blobUrl = URL.createObjectURL(zipBlob);
+      const a = document.createElement("a");
+      a.href = blobUrl;
+      a.download = fileName;
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => a.remove(), 1000);
+
+      showToast(`Generated ${fileName} (${mediaFiles.length} embedded receipt image(s))!`);
+    }
+
+    function strToUint8Array(str) {
+      return new TextEncoder().encode(str);
+    }
+
+    function base64ToUint8Array(base64) {
+      const bin = atob(base64);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return arr;
+    }
+
+    const CRC32_TABLE = (() => {
+      const t = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+        t[i] = c;
+      }
+      return t;
+    })();
+
+    function crc32(bytes) {
+      let crc = 0xffffffff;
+      for (let i = 0; i < bytes.length; i++) {
+        crc = CRC32_TABLE[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+      }
+      return (crc ^ 0xffffffff) >>> 0;
+    }
+
+    function buildZipBlob(files) {
+      const localChunks = [];
+      const centralChunks = [];
+      let offset = 0;
+
+      for (const f of files) {
+        const nameBytes = strToUint8Array(f.name);
+        const data = f.data;
+        const crc = crc32(data);
+
+        const localHeader = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(localHeader.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true);
+        lv.setUint16(8, 0, true);
+        lv.setUint16(10, 0, true);
+        lv.setUint16(12, 0, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, data.length, true);
+        lv.setUint32(22, data.length, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lv.setUint16(28, 0, true);
+        localHeader.set(nameBytes, 30);
+
+        localChunks.push(localHeader, data);
+
+        const centralHeader = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(centralHeader.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, data.length, true);
+        cv.setUint32(24, data.length, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        centralHeader.set(nameBytes, 46);
+
+        centralChunks.push(centralHeader);
+        offset += localHeader.length + data.length;
+      }
+
+      const centralSize = centralChunks.reduce((s, c) => s + c.length, 0);
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, files.length, true);
+      ev.setUint16(10, files.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+
+      return new Blob([...localChunks, ...centralChunks, eocd], {
+        type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      });
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    document.querySelectorAll("[data-close]").forEach(btn => {
+      btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close")));
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.getAttribute("data-tab")).classList.add("active");
+      });
+    });
+
+    document.getElementById("billingPeriodInput").addEventListener("input", e => {
+      appState.billingPeriod = e.target.value;
+      saveState();
+    });
+
+    document.getElementById("quickStudentChips").addEventListener("click", e => {
+      const btn = e.target.closest("[data-quick-preset]");
+      if (btn) openQuickAddFromPreset(btn.dataset.quickPreset);
+    });
+
+    document.querySelectorAll(".chip[data-sample]").forEach(chip => {
+      chip.addEventListener("click", () => {
+        const inp = document.getElementById("promptInput");
+        inp.value = inp.value.trim() ? inp.value.trim() + "\n" + chip.dataset.sample : chip.dataset.sample;
+        inp.focus();
+      });
+    });
+
+    document.getElementById("btnParsePrompt").addEventListener("click", () => {
+      const text = document.getElementById("promptInput").value.trim();
+      if (!text) {
+        showToast("Type or paste a session prompt first.", true);
+        return;
+      }
+      const newRows = parseNaturalPrompt(text);
+      if (newRows.length === 0) {
+        showToast("Could not parse entries from prompt.", true);
+        return;
+      }
+      appState.entries.push(...newRows);
+      document.getElementById("promptInput").value = "";
+      saveState();
+      renderAll();
+      showToast(`Added ${newRows.length} session row(s)!`);
+    });
+
+    document.getElementById("promptInput").addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+        e.preventDefault();
+        document.getElementById("btnParsePrompt").click();
+      }
+    });
+
+    document.getElementById("btnSortChrono").addEventListener("click", () => {
+      appState.entries.sort((a, b) => {
+        const da = parseDateToTimestamp(a.date);
+        const db = parseDateToTimestamp(b.date);
+        if (da !== db) return da - db;
+        return parseTimeToMinutes(a.time) - parseTimeToMinutes(b.time);
+      });
+      saveState();
+      renderAll();
+      showToast("Sorted rows chronologically by Date & Time!");
+    });
+
+    function openNewRowModal() {
+      document.getElementById("rowModalTitle").textContent = "Add Expense Entry";
+      document.getElementById("editRowId").value = "";
+      document.getElementById("fieldDate").value = appState.entries.length ? appState.entries[appState.entries.length - 1].date : getTodayShortDate();
+      document.getElementById("fieldTime").value = "11:00 AM";
+      document.getElementById("fieldChild").value = "";
+      document.getElementById("fieldParent").value = "";
+      document.getElementById("fieldTrack").value = "Infant";
+      document.getElementById("fieldSession").value = "1";
+      document.getElementById("fieldMode").value = "Auto";
+      document.getElementById("fieldCost").value = "";
+      document.getElementById("fieldLocation").value = "";
+      document.getElementById("fieldRemark").value = "";
+      openModal("rowModalBackdrop");
+    }
+
+    document.getElementById("btnManualAdd").addEventListener("click", openNewRowModal);
+    const mobileFab = document.getElementById("btnMobileFab");
+    if (mobileFab) mobileFab.addEventListener("click", openNewRowModal);
+
+    document.getElementById("btnSaveRow").addEventListener("click", () => {
+      const id = document.getElementById("editRowId").value;
+      const rowData = {
+        id: id || uid("row"),
+        date: document.getElementById("fieldDate").value.trim(),
+        time: document.getElementById("fieldTime").value.trim(),
+        track: document.getElementById("fieldTrack").value.trim(),
+        parent: document.getElementById("fieldParent").value.trim(),
+        child: document.getElementById("fieldChild").value.trim() || "Student",
+        session: document.getElementById("fieldSession").value.trim(),
+        mode: document.getElementById("fieldMode").value.trim() || "Auto",
+        cost: Number(document.getElementById("fieldCost").value) || 0,
+        location: document.getElementById("fieldLocation").value.trim(),
+        remark: document.getElementById("fieldRemark").value.trim()
+      };
+
+      if (id) {
+        const idx = appState.entries.findIndex(r => r.id === id);
+        if (idx !== -1) appState.entries[idx] = rowData;
+      } else {
+        appState.entries.push(rowData);
+      }
+
+      saveState();
+      renderAll();
+      closeModal("rowModalBackdrop");
+      showToast(id ? "Entry updated!" : "New entry added!");
+    });
+
+    function handleRowActionClick(e) {
+      const editBtn = e.target.closest("[data-edit-row]");
+      const dupBtn = e.target.closest("[data-dup-row]");
+      const delBtn = e.target.closest("[data-del-row]");
+      const jumpBtn = e.target.closest("[data-jump-proof]");
+
+      if (editBtn) {
+        const row = appState.entries.find(r => r.id === editBtn.dataset.editRow);
+        if (!row) return;
+        document.getElementById("rowModalTitle").textContent = "Edit Expense Entry";
+        document.getElementById("editRowId").value = row.id;
+        document.getElementById("fieldDate").value = row.date;
+        document.getElementById("fieldTime").value = row.time;
+        document.getElementById("fieldChild").value = row.child;
+        document.getElementById("fieldParent").value = row.parent;
+        document.getElementById("fieldTrack").value = row.track;
+        document.getElementById("fieldSession").value = row.session;
+        document.getElementById("fieldMode").value = row.mode;
+        document.getElementById("fieldCost").value = row.cost;
+        document.getElementById("fieldLocation").value = row.location;
+        document.getElementById("fieldRemark").value = row.remark;
+        openModal("rowModalBackdrop");
+      } else if (dupBtn) {
+        const row = appState.entries.find(r => r.id === dupBtn.dataset.dupRow);
+        if (!row) return;
+        const copy = { ...row, id: uid("row") };
+        appState.entries.push(copy);
+        saveState();
+        renderAll();
+        showToast(`Copied ${row.child}'s row!`);
+      } else if (delBtn) {
+        const id = delBtn.dataset.delRow;
+        appState.entries = appState.entries.filter(r => r.id !== id);
+        saveState();
+        renderAll();
+        showToast("Row deleted.");
+      } else if (jumpBtn) {
+        document.querySelector('[data-tab="tabProofs"]').click();
+      }
+    }
+
+    document.getElementById("entriesTbody").addEventListener("click", handleRowActionClick);
+    const mobileListEl = document.getElementById("mobileEntriesList");
+    if (mobileListEl) mobileListEl.addEventListener("click", handleRowActionClick);
+
+    document.getElementById("btnAddPreset").addEventListener("click", () => {
+      document.getElementById("presetModalTitle").textContent = "Add New Student Preset";
+      document.getElementById("editPresetId").value = "";
+      document.getElementById("presetChild").value = "";
+      document.getElementById("presetTime").value = "11:00 AM";
+      document.getElementById("presetTrack").value = "Infant";
+      document.getElementById("presetParent").value = "";
+      document.getElementById("presetMode").value = "Auto";
+      document.getElementById("presetLocation").value = "";
+      openModal("presetModalBackdrop");
+    });
+
+    document.getElementById("btnSavePreset").addEventListener("click", () => {
+      const id = document.getElementById("editPresetId").value;
+      const child = document.getElementById("presetChild").value.trim();
+      if (!child) {
+        showToast("Please enter the child's name.", true);
+        return;
+      }
+      const presetData = {
+        id: id || uid("preset"),
+        child,
+        time: document.getElementById("presetTime").value.trim() || "11:00 AM",
+        track: document.getElementById("presetTrack").value.trim() || "Infant",
+        parent: document.getElementById("presetParent").value.trim(),
+        mode: document.getElementById("presetMode").value.trim() || "Auto",
+        location: document.getElementById("presetLocation").value.trim()
+      };
+
+      if (id) {
+        const idx = appState.presets.findIndex(p => p.id === id);
+        if (idx !== -1) appState.presets[idx] = presetData;
+      } else {
+        appState.presets.push(presetData);
+      }
+      saveState();
+      renderAll();
+      closeModal("presetModalBackdrop");
+      showToast("Student preset saved!");
+    });
+
+    document.getElementById("presetsGrid").addEventListener("click", e => {
+      const useBtn = e.target.closest("[data-use-preset]");
+      const promptBtn = e.target.closest("[data-prompt-preset]");
+      const editBtn = e.target.closest("[data-edit-preset]");
+      const delBtn = e.target.closest("[data-del-preset]");
+      const cardEl = e.target.closest("[data-card-preset]");
+
+      if (useBtn) {
+        openQuickAddFromPreset(useBtn.dataset.usePreset);
+      } else if (promptBtn) {
+        insertPresetIntoPrompt(promptBtn.dataset.promptPreset);
+      } else if (editBtn) {
+        const p = appState.presets.find(x => x.id === editBtn.dataset.editPreset);
+        if (!p) return;
+        document.getElementById("presetModalTitle").textContent = "Edit Student Preset";
+        document.getElementById("editPresetId").value = p.id;
+        document.getElementById("presetChild").value = p.child;
+        document.getElementById("presetTime").value = p.time;
+        document.getElementById("presetTrack").value = p.track;
+        document.getElementById("presetParent").value = p.parent;
+        document.getElementById("presetMode").value = p.mode;
+        document.getElementById("presetLocation").value = p.location;
+        openModal("presetModalBackdrop");
+      } else if (delBtn) {
+        appState.presets = appState.presets.filter(x => x.id !== delBtn.dataset.delPreset);
+        saveState();
+        renderAll();
+        showToast("Student preset removed.");
+      } else if (cardEl) {
+        openQuickAddFromPreset(cardEl.dataset.cardPreset);
+      }
+    });
+
+    document.getElementById("btnAddProofLocation").addEventListener("click", () => {
+      const inp = document.getElementById("newProofLocName");
+      const name = inp.value.trim();
+      if (!name) return;
+      if (!appState.proofs[name]) {
+        appState.proofs[name] = { label: name, driveLink: "", images: [] };
+      }
+      inp.value = "";
+      saveState();
+      renderAll();
+      showToast(`Added location "${name}" to proofs.`);
+    });
+
+    document.getElementById("proofsGrid").addEventListener("input", e => {
+      if (e.target.matches("[data-proof-link]")) {
+        const key = e.target.dataset.proofLink;
+        if (appState.proofs[key]) {
+          appState.proofs[key].driveLink = e.target.value;
+          saveState();
+          renderEntriesTable();
+          updateSummaryStats();
+        }
+      }
+    });
+
+    document.getElementById("proofsGrid").addEventListener("change", async e => {
+      if (e.target.matches("[data-upload-proof]")) {
+        const key = e.target.dataset.uploadProof;
+        const files = Array.from(e.target.files || []);
+        e.target.value = "";
+        if (!files.length || !appState.proofs[key]) return;
+        if (!Array.isArray(appState.proofs[key].images)) {
+          appState.proofs[key].images = [];
+        }
+        let addedCount = 0;
+        for (const f of files) {
+          try {
+            const compressed = await compressImageFile(f);
+            appState.proofs[key].images.push(compressed);
+            addedCount++;
+          } catch (err) {
+            showToast(`Could not load ${f.name}`, true);
+          }
+        }
+        if (addedCount > 0) {
+          saveState();
+          renderAll();
+          showToast(`Attached ${addedCount} receipt image(s) to ${key}!`);
+        }
+      }
+    });
+
+    document.getElementById("proofsGrid").addEventListener("click", e => {
+      const delImg = e.target.closest("[data-del-proof-img]");
+      const delLoc = e.target.closest("[data-del-proof-loc]");
+      if (delImg) {
+        const [key, idxStr] = delImg.dataset.delProofImg.split("|");
+        const idx = parseInt(idxStr, 10);
+        if (appState.proofs[key]) {
+          appState.proofs[key].images.splice(idx, 1);
+          saveState();
+          renderAll();
+        }
+      } else if (delLoc) {
+        const key = delLoc.dataset.delProofLoc;
+        delete appState.proofs[key];
+        saveState();
+        renderAll();
+        showToast(`Removed location "${key}".`);
+      }
+    });
+
+    document.getElementById("btnCloudSyncModal").addEventListener("click", () => {
+      document.getElementById("cloudDbUrl").value = cloudConfig.dbUrl || "";
+      document.getElementById("cloudSyncKey").value = cloudConfig.syncKey || "travellog-default";
+      openModal("cloudSyncModalBackdrop");
+    });
+
+    document.getElementById("btnSaveCloudSync").addEventListener("click", async () => {
+      const urlVal = document.getElementById("cloudDbUrl").value.trim().replace(/\/+$/, "");
+      const keyVal = document.getElementById("cloudSyncKey").value.trim().replace(/[^a-zA-Z0-9_-]/g, "_") || "travellog-default";
+      if (!urlVal || !urlVal.startsWith("https://")) {
+        showToast("Please paste your valid https:// Firebase Realtime Database URL.", true);
+        return;
+      }
+      cloudConfig = { dbUrl: urlVal, syncKey: keyVal, enabled: true };
+      saveCloudConfig();
+      startCloudAutoSync();
+      await pullFromCloud(false);
+      closeModal("cloudSyncModalBackdrop");
+    });
+
+    document.getElementById("btnCloudPullNow").addEventListener("click", () => pullFromCloud(false));
+    document.getElementById("btnCloudPushNow").addEventListener("click", () => pushToCloud(false));
+
+    document.getElementById("btnCloudDisconnect").addEventListener("click", () => {
+      cloudConfig.enabled = false;
+      saveCloudConfig();
+      stopCloudStreams();
+      updateCloudIndicator("", "Cloud Sync");
+      showToast("Disconnected from Cloud Sync (Offline mode active).");
+    });
+
+    document.getElementById("btnLoadSample").addEventListener("click", () => {
+      appState.billingPeriod = "From 26th Oct 2026 to 25th Nov 2026";
+      appState.entries = SAMPLE_OCT_NOV_ENTRIES.map(e => ({ ...e, id: uid("e") }));
+      saveState();
+      renderAll();
+      showToast("Loaded 26 sample sessions (Oct–Nov 2026)!");
+    });
+
+    document.getElementById("btnNewMonth").addEventListener("click", () => {
+      appState.entries = [];
+      appState.billingPeriod = getCurrentBillingPeriodHeader();
+      saveState();
+      renderAll();
+      showToast(`Started new month (${appState.billingPeriod})! Student presets kept.`);
+    });
+
+    document.getElementById("btnExportBackup").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `TravelLog_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Exported JSON backup!");
+    });
+
+    document.getElementById("btnImportBackup").addEventListener("click", () => {
+      document.getElementById("importBackupFile").click();
+    });
+
+    document.getElementById("importBackupFile").addEventListener("change", e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed && Array.isArray(parsed.entries)) {
+            appState = parsed;
+            saveState();
+            renderAll();
+            showToast("Backup restored successfully!");
+          } else {
+            showToast("Invalid backup file format.", true);
+          }
+        } catch (err) {
+          showToast("Could not read backup JSON.", true);
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("btnEmailModal").addEventListener("click", () => {
+      const total = appState.entries.reduce((s, r) => s + (Number(r.cost) || 0), 0);
+      const period = appState.billingPeriod;
+      document.getElementById("emailFromAddress").value = appState.senderEmail || "";
+      document.getElementById("emailAccountSlot").value = appState.gmailSlot || "chooser";
+      document.getElementById("emailSubject").value = `Travelling Expense Sheet — ${period}`;
+      document.getElementById("emailBody").value =
+`Dear Ma'am / Sir,
+
+Please find attached the Travelling Expense Sheet for the billing period ${period}.
+
+Summary:
+- Total Sessions Logged: ${appState.entries.length}
+- Total Travelling Expense Claim: ₹${total.toLocaleString("en-IN")}
+
+Travelling proofs have been linked inside the attached Excel sheet (and Proofs tab). Please let me know if any additional details are required.
+
+Warm regards,
+Parumalakha`;
+      openModal("emailModalBackdrop");
+    });
+
+    document.getElementById("emailFromAddress").addEventListener("input", e => {
+      appState.senderEmail = e.target.value.trim();
+      saveState();
+    });
+
+    document.getElementById("emailAccountSlot").addEventListener("change", e => {
+      appState.gmailSlot = e.target.value;
+      saveState();
+    });
+
+    document.getElementById("btnCopyEmail").addEventListener("click", () => {
+      const text = document.getElementById("emailBody").value;
+      navigator.clipboard?.writeText(text);
+      showToast("Email text copied to clipboard!");
+    });
+
+    function buildGmailComposeUrl() {
+      const to = encodeURIComponent(document.getElementById("emailTo").value.trim());
+      const cc = encodeURIComponent(document.getElementById("emailCc").value.trim());
+      const su = encodeURIComponent(document.getElementById("emailSubject").value.trim());
+      const body = encodeURIComponent(document.getElementById("emailBody").value);
+      const senderEmail = document.getElementById("emailFromAddress").value.trim();
+      const slot = document.getElementById("emailAccountSlot").value || "chooser";
+
+      const composePath = `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&cc=${cc}&su=${su}&body=${body}`;
+
+      if (senderEmail) {
+        return `https://accounts.google.com/AccountChooser?Email=${encodeURIComponent(senderEmail)}&continue=${encodeURIComponent(composePath)}`;
+      }
+      if (slot === "chooser") {
+        return `https://accounts.google.com/AccountChooser?service=mail&continue=${encodeURIComponent(composePath)}`;
+      }
+      return `https://mail.google.com/mail/u/${encodeURIComponent(slot)}/?view=cm&fs=1&to=${to}&cc=${cc}&su=${su}&body=${body}`;
+    }
+
+    document.getElementById("btnOpenGmail").addEventListener("click", () => {
+      window.open(buildGmailComposeUrl(), "_blank", "noopener");
+      showToast("Opening Gmail — select your sender account and attach the .xlsx file!");
+    });
+
+    document.getElementById("btnOpenGmailQuick").addEventListener("click", () => {
+      const slot = document.getElementById("emailAccountSlot").value || "chooser";
+      const baseInbox = slot === "chooser"
+        ? "https://mail.google.com/mail/u/0/#inbox?compose=new"
+        : `https://mail.google.com/mail/u/${encodeURIComponent(slot)}/#inbox?compose=new`;
+      window.open(baseInbox, "_blank", "noopener");
+      showToast("Opened Gmail Inbox with account switcher in top-right corner!");
+    });
+
+    document.getElementById("btnOpenMailto").addEventListener("click", () => {
+      const to = encodeURIComponent(document.getElementById("emailTo").value);
+      const cc = encodeURIComponent(document.getElementById("emailCc").value);
+      const su = encodeURIComponent(document.getElementById("emailSubject").value);
+      const body = encodeURIComponent(document.getElementById("emailBody").value);
+      window.open(`mailto:${to}?cc=${cc}&subject=${su}&body=${body}`, "_blank");
+    });
+
+    document.getElementById("btnDownloadXlsx").addEventListener("click", generateAndDownloadXlsx);
+    const heroDownloadBtn = document.getElementById("btnHeroDownloadXlsx");
+    if (heroDownloadBtn) heroDownloadBtn.addEventListener("click", generateAndDownloadXlsx);
+
+    (function wireShareTargetModal() {
+      const DB_NAME = "TravelLogShareDB";
+      const STORE_NAME = "pendingShares";
+
+      function readAndClearSharedFile() {
+        return new Promise((resolve) => {
+          if (!("indexedDB" in window)) return resolve(null);
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            if (!req.result.objectStoreNames.contains(STORE_NAME)) {
+              req.result.createObjectStore(STORE_NAME);
+            }
+          };
+          req.onsuccess = () => {
+            const db = req.result;
+            const tx = db.transaction(STORE_NAME, "readwrite");
+            const store = tx.objectStore(STORE_NAME);
+            const getReq = store.get("latest");
+            getReq.onsuccess = () => {
+              const val = getReq.result || null;
+              store.delete("latest");
+              resolve(val);
+            };
+            getReq.onerror = () => resolve(null);
+          };
+          req.onerror = () => resolve(null);
+        });
+      }
+
+      function fileToRawDataUrl(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      window.addEventListener("DOMContentLoaded", async () => {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("shared") !== "1") return;
+
+        window.history.replaceState({}, document.title, window.location.pathname);
+        const payload = await readAndClearSharedFile();
+        if (!payload || !payload.file) return;
+
+        const previewBox = document.getElementById("sharePreviewBox");
+        const sectionBtnsHost = document.getElementById("shareSectionButtons");
+        const costInput = document.getElementById("shareCostInput");
+        const childInput = document.getElementById("shareChildInput");
+        const remarkInput = document.getElementById("shareRemarkInput");
+        const saveBtn = document.getElementById("btnConfirmShareSave");
+
+        const combinedText = `${payload.title || ""} ${payload.text || ""}`.trim();
+        const amtMatch = combinedText.match(/(?:₹|rs\.?|inr)\s*(\d+(?:\.\d{1,2})?)/i);
+        costInput.value = amtMatch ? Math.round(parseFloat(amtMatch[1])) : "";
+        childInput.value = "";
+        remarkInput.value = "";
+
+        let compressedImg = null;
+        if ((payload.fileType || "").startsWith("image/") && typeof compressImageFile === "function") {
+          try {
+            compressedImg = await compressImageFile(payload.file);
+            previewBox.innerHTML = `<img src="${compressedImg.dataUrl}" alt="Shared Receipt" style="max-height: 145px; max-width: 100%; border-radius: 6px; object-fit: contain;" />`;
+          } catch (e) {
+            const rawUrl = await fileToRawDataUrl(payload.file);
+            compressedImg = { name: payload.fileName, dataUrl: rawUrl };
+            previewBox.innerHTML = `<img src="${rawUrl}" alt="Shared Receipt" style="max-height: 145px; max-width: 100%; border-radius: 6px; object-fit: contain;" />`;
+          }
+        } else {
+          previewBox.innerHTML = `<div style="padding: 14px; color: var(--cyan); font-weight: 600;">📄 ${escapeHtml(payload.fileName)}</div>`;
+        }
+
+        const sectionKeys = Object.keys(appState.proofs || {});
+        if (!sectionKeys.includes("Viraj")) {
+          sectionKeys.unshift("Viraj");
+        }
+
+        let selectedKey = "";
+        sectionBtnsHost.innerHTML = "";
+        saveBtn.disabled = true;
+        saveBtn.textContent = "Select a Section First";
+
+        sectionKeys.forEach((key) => {
+          const label = (appState.proofs[key] && appState.proofs[key].label) || key;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn btn-outline btn-sm";
+          btn.style.justifyContent = "center";
+          btn.style.padding = "10px 8px";
+          btn.textContent = label;
+          btn.addEventListener("click", () => {
+            selectedKey = key;
+            sectionBtnsHost.querySelectorAll("button").forEach((b) => {
+              b.className = "btn btn-outline btn-sm";
+              b.style.justifyContent = "center";
+              b.style.padding = "10px 8px";
+            });
+            btn.className = "btn btn-primary btn-sm";
+            btn.style.justifyContent = "center";
+            btn.style.padding = "10px 8px";
+            saveBtn.disabled = false;
+            saveBtn.textContent = `Save to ${label}`;
+          });
+          sectionBtnsHost.appendChild(btn);
+        });
+
+        saveBtn.onclick = () => {
+          if (!selectedKey) return;
+
+          if (!appState.proofs[selectedKey]) {
+            appState.proofs[selectedKey] = { label: selectedKey, driveLink: "", images: [] };
+          }
+          if (!Array.isArray(appState.proofs[selectedKey].images)) {
+            appState.proofs[selectedKey].images = [];
+          }
+
+          if (compressedImg) {
+            appState.proofs[selectedKey].images.push(compressedImg);
+          }
+
+          const locLabel = appState.proofs[selectedKey].label || selectedKey;
+          const lastEntry = appState.entries[appState.entries.length - 1];
+          const newEntry = {
+            id: uid("row"),
+            date: typeof getTodayShortDate === "function" ? getTodayShortDate() : (lastEntry ? lastEntry.date : ""),
+            time: lastEntry ? lastEntry.time : "11:00 AM",
+            track: lastEntry ? lastEntry.track : "Infant",
+            parent: lastEntry ? lastEntry.parent : "",
+            child: childInput.value.trim() || locLabel,
+            session: "",
+            mode: lastEntry ? lastEntry.mode : "Auto",
+            cost: Number(costInput.value) || 0,
+            location: locLabel,
+            remark: remarkInput.value.trim()
+          };
+
+          appState.entries.push(newEntry);
+          saveState();
+          renderAll();
+          closeModal("shareTargetModalBackdrop");
+          showToast(`Saved receipt to ${locLabel} and synced!`);
+        };
+
+        openModal("shareTargetModalBackdrop");
+      });
+    })();
+
+    initPwaInstallability();
+    loadState();
+    loadCloudConfig();
+    renderAll();
+    startCloudAutoSync();
+  </script>
+</body>
+</html>
